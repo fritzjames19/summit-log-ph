@@ -534,6 +534,22 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
 .gi-x:hover{background:rgba(0,0,0,0.08); color:var(--brick);}
 .gi-leave{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:10px; border:1px solid var(--brick); border-radius:10px; background:transparent; color:var(--brick); font-weight:700; font-size:13px; cursor:pointer;}
 .gi-leave:hover{background:var(--brick-tint);}
+/* ===== Photos in chat ===== */
+.dm-bubble.has-img{padding:5px 5px 7px;}
+.dm-bubble.has-img .dm-text{padding:6px 8px 0;}
+.dm-bubble.has-img .dm-time, .dm-bubble.has-img .gm-sender{padding-left:8px; padding-right:8px;}
+.chat-img{display:block; width:240px; max-width:100%; max-height:300px; object-fit:cover; border-radius:10px; cursor:zoom-in; background:rgba(0,0,0,0.08); min-height:90px;}
+.chat-img-ph{width:200px; max-width:100%; height:140px; border-radius:10px; background:rgba(0,0,0,0.08); display:flex; align-items:center; justify-content:center; color:rgba(0,0,0,0.35);}
+.chat-attach{width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--ink-soft); flex-shrink:0;}
+.chat-attach:hover{background:rgba(0,0,0,0.07); color:var(--ink);}
+.chat-attach input{display:none;}
+.chat-attach.disabled{opacity:0.4; pointer-events:none;}
+.chat-attach-strip{display:flex; gap:8px; padding:8px 10px 0; background:var(--canvas); overflow-x:auto; flex-shrink:0;}
+.chat-attach-thumb{position:relative; width:58px; height:58px; border-radius:10px; overflow:hidden; flex-shrink:0; box-shadow:0 0 0 1px rgba(0,0,0,0.14); background:#e8dcb8;}
+.chat-attach-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+.chat-attach-x{position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; border:none; background:rgba(20,28,22,0.82); color:#fff; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;}
+.chat-sending{padding:6px 12px 0; font-size:11.5px; color:var(--ink-soft); background:var(--canvas); flex-shrink:0;}
+.chat-send:disabled{opacity:0.5; cursor:default;}
 /* ===== Messenger dock: conversation list + floating chat windows ===== */
 .chat-dock{position:fixed; bottom:0; right:18px; z-index:55; display:flex; flex-direction:row-reverse; align-items:flex-end; gap:12px; pointer-events:none;}
 .chat-dock > *{pointer-events:auto;}
@@ -1649,6 +1665,29 @@ function renderGallery(){
   </div>`;
 }
 
+app.addEventListener("paste", (e) => {
+  const t = e.target;
+  if(!t || !t.classList || !t.classList.contains("chat-input")) return;
+  const files = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type));
+  if(!files.length) return;
+  e.preventDefault();
+  addChatAttachments(findChat(t.dataset.chat), files);
+});
+app.addEventListener("load", (e) => {
+  const t = e.target;
+  if(t && t.classList && t.classList.contains("chat-img")){ const body = t.closest("[data-chat-body]"); if(body && body.dataset.stick === "1") body.scrollTop = body.scrollHeight; }
+}, true);
+app.addEventListener("scroll", (e) => {
+  const t = e.target;
+  if(t && t.dataset && t.dataset.chatBody !== undefined) t.dataset.stick = (t.scrollHeight - t.scrollTop - t.clientHeight < 8) ? "1" : "0";
+}, true);
+app.addEventListener("error", (e) => {
+  const t = e.target;
+  if(!t || !t.classList || !t.classList.contains("chat-img")) return;
+  const p = t.dataset.path;
+  if(!p || Date.now() - (chatImageTried[p] || 0) < 30000) return;
+  chatImageTried[p] = Date.now(); delete chatImageCache[p]; ensureChatImageUrls([p]);
+}, true);
 document.addEventListener("keydown", (e) => {
   if(!state.gallery) return;
   if(e.key === "ArrowRight"){ e.preventDefault(); galleryStep(1); }
@@ -1766,10 +1805,10 @@ function computeStreakWeeks(hikedDatesMap){
 
 // ---- Direct messages ----
 async function loadConversations(){
-  const { data, error } = await sb.from("direct_messages")
-    .select("id, sender_id, recipient_id, content, created_at, read_at")
+  const { data, error } = await withPhotoFallback(() => sb.from("direct_messages")
+    .select(dmCols())
     .or(`sender_id.eq.${state.user.id},recipient_id.eq.${state.user.id}`)
-    .order("created_at", { ascending:false });
+    .order("created_at", { ascending:false }));
   if(error){ state.conversations = []; state.unreadDm = 0; recomputeUnread(); return; }
   const byPartner = {};
   (data||[]).forEach(m=>{
@@ -1841,7 +1880,7 @@ async function loadGroups(){
   if(ids.length){
     const mRes = await sb.from("chat_group_members").select("group_id, user_id, role, joined_at, profiles(display_name, avatar_url)").in("group_id", ids);
     members = mRes.data || [];
-    const gRes = await sb.from("chat_group_messages").select("id, group_id, sender_id, content, created_at").in("group_id", ids).order("created_at", { ascending:false }).limit(300);
+    const gRes = await withPhotoFallback(() => sb.from("chat_group_messages").select(gmCols()).in("group_id", ids).order("created_at", { ascending:false }).limit(300));
     msgs = gRes.data || [];
   }
   state.groups = rows.map(r => {
@@ -1877,7 +1916,7 @@ async function openGroupChat(gid){
   await refreshGroupChat(w);
 }
 async function refreshGroupChat(w){
-  const { data } = await sb.from("chat_group_messages").select("id, group_id, sender_id, content, created_at").eq("group_id", w.groupId).order("created_at", { ascending:false }).limit(500);
+  const { data } = await withPhotoFallback(() => sb.from("chat_group_messages").select(gmCols()).eq("group_id", w.groupId).order("created_at", { ascending:false }).limit(500));
   w.messages = (data || []).slice().reverse();
   w.loaded = true;
   if(!state.chatWindows.includes(w)) return;
@@ -1889,19 +1928,6 @@ async function markGroupRead(w, force){
   if(!g || (g.unread === 0 && !force)) return;
   g.unread = 0; recountGroupUnread(); render();
   await sb.rpc("mark_chat_group_read", { gid: w.groupId });
-}
-async function sendGroupMessage(w){
-  const input = document.getElementById("chat-input-" + w.partnerId);
-  const content = (input ? input.value : (w.draft || "")).trim();
-  if(!content) return;
-  if(content.length > 2000){ showToast("Messages can be up to 2000 characters."); return; }
-  w.draft = ""; if(input) input.value = "";
-  const { data, error } = await sb.from("chat_group_messages").insert({ group_id: w.groupId, sender_id: state.user.id, content }).select().single();
-  if(error){ showToast("Could not send message: " + error.message); w.draft = content; render(); return; }
-  if(!w.messages.some(m => m.id === data.id)) w.messages.push(data);
-  const g = state.groups.find(x => x.id === w.groupId);
-  if(g){ g.lastMessage = data; sortGroups(); }
-  render(); focusChatInput(w.partnerId);
 }
 async function handleIncomingGroupMessage(msg){
   if(!msg || !msg.group_id) return;
@@ -2021,6 +2047,127 @@ function renderGroupInfo(w, g){
   </div>`;
 }
 
+// ---- Photos in chat (private storage, short-lived links) ----
+let chatPhotoOk = true;   // flips to false if the database doesn't have the photo column yet (migration not run)
+const MAX_CHAT_PHOTOS = 6;
+const dmCols = () => "id, sender_id, recipient_id, content, created_at, read_at" + (chatPhotoOk ? ", photo_path" : "");
+const gmCols = () => "id, group_id, sender_id, content, created_at" + (chatPhotoOk ? ", photo_path" : "");
+async function withPhotoFallback(run){
+  let r = await run();
+  if(r && r.error && chatPhotoOk && /photo_path/i.test(r.error.message || "")){ chatPhotoOk = false; r = await run(); }
+  return r;
+}
+const chatImageCache = {};   // photo path -> { url, exp }   (exp = when the link stops working; Infinity for photos I just sent from this device)
+const chatImageTried = {};   // photo path -> last time a link was requested (avoids hammering)
+let pendingChatImagePaths = [];
+
+function chatImageUrl(path){
+  const e = chatImageCache[path];
+  return e && e.exp > Date.now() + 60000 ? e.url : null;
+}
+function msgPreview(m, max){
+  const text = esc(String((m && m.content) || "").slice(0, max));
+  return m && m.photo_path ? `${icon("image",12)} ${text || "Photo"}` : text;
+}
+async function ensureChatImageUrls(paths){
+  const need = [...new Set(paths)].filter(p => p && !chatImageUrl(p));
+  if(!need.length) return;
+  const { data, error } = await sb.storage.from("chat-images").createSignedUrls(need, 3600);
+  if(error || !data) return;
+  let changed = false;
+  data.forEach(r => { if(r && r.signedUrl && !r.error){ chatImageCache[r.path] = { url: r.signedUrl, exp: Date.now() + 3600*1000 }; changed = true; } });
+  if(changed) render();
+}
+function flushChatImageRequests(){
+  const now = Date.now();
+  const paths = [...new Set(pendingChatImagePaths)].filter(p => !chatImageUrl(p) && (!chatImageTried[p] || now - chatImageTried[p] > 30000));
+  pendingChatImagePaths = [];
+  if(!paths.length) return;
+  paths.forEach(p => { chatImageTried[p] = now; });
+  ensureChatImageUrls(paths);
+}
+function chatImgHtml(m, key){
+  const u = chatImageUrl(m.photo_path);
+  if(u) return `<img class="chat-img" src="${esc(u)}" alt="Photo" draggable="false" data-action="chat-view-image" data-key="${esc(key)}" data-path="${esc(m.photo_path)}">`;
+  pendingChatImagePaths.push(m.photo_path);
+  return `<div class="chat-img-ph" aria-label="Loading photo">${icon("image",22)}</div>`;
+}
+function bubbleInner(m, key){
+  return (m.photo_path ? chatImgHtml(m, key) : "") + (m.content ? `<div class="dm-text">${esc(m.content)}</div>` : "");
+}
+
+function addChatAttachments(w, fileList){
+  if(!w || w.sending) return;
+  w.attachments = w.attachments || [];
+  let notImage = 0, tooBig = 0, over = 0;
+  Array.from(fileList || []).forEach(f => {
+    const isImage = f.type ? /^image\//.test(f.type) : /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name || "");
+    if(!isImage){ notImage++; return; }
+    if(f.size > 15*1024*1024){ tooBig++; return; }
+    if(w.attachments.length >= MAX_CHAT_PHOTOS){ over++; return; }
+    let previewUrl = ""; try{ previewUrl = URL.createObjectURL(f); }catch(err){}
+    w.attachments.push({ file: f, previewUrl });
+  });
+  const notes = [];
+  if(over) notes.push(`You can send up to ${MAX_CHAT_PHOTOS} photos at a time — ${over} not added.`);
+  if(tooBig) notes.push(`${tooBig} photo${tooBig!==1?'s were':' was'} over 15 MB and skipped.`);
+  if(notImage) notes.push(`${notImage} file${notImage!==1?'s were':' was'} not a picture and skipped.`);
+  render(); focusChatInput(w.partnerId);
+  if(notes.length) showToast(notes.join(" "));
+}
+function removeChatAttachment(key, i){
+  const w = findChat(key);
+  if(!w || w.sending || !w.attachments || !w.attachments[i]) return;
+  try{ if(w.attachments[i].previewUrl) URL.revokeObjectURL(w.attachments[i].previewUrl); }catch(err){}
+  w.attachments.splice(i, 1);
+  render(); focusChatInput(key);
+}
+async function uploadChatImage(file){
+  const prepared = await prepareImageForUpload(file, 1600, 0.86);
+  const converted = prepared !== file;
+  const ext = converted ? "jpg" : ((file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg");
+  const path = `${state.user.id}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const { error } = await sb.storage.from("chat-images").upload(path, prepared, { contentType: converted ? "image/jpeg" : (file.type || undefined) });
+  return error ? { error } : { path };
+}
+
+async function sendChatPayload(w, text, atts){
+  const me = state.user.id;
+  w.draft = "";
+  const input = document.getElementById("chat-input-" + w.partnerId); if(input) input.value = "";
+  w.sending = true; w.sendProgress = atts.length ? `Sending photo 1/${atts.length}…` : "";
+  render();
+  const items = atts.length ? atts.map((a, i) => ({ att: a, caption: i === 0 ? text : "" })) : [{ att: null, caption: text }];
+  let sent = 0, failed = null;
+  for(const it of items){
+    let path = null;
+    if(it.att){
+      w.sendProgress = `Sending photo ${sent + 1}/${items.length}…`; render();
+      const up = await uploadChatImage(it.att.file);
+      if(up.error){ failed = up.error.message; break; }
+      path = up.path;
+    }
+    const row = w.isGroup
+      ? { group_id: w.groupId, sender_id: me, content: it.caption || null }
+      : { sender_id: me, recipient_id: w.partnerId, content: it.caption || "" };
+    if(path) row.photo_path = path;
+    const { data, error } = await sb.from(w.isGroup ? "chat_group_messages" : "direct_messages").insert(row).select().single();
+    if(error){ failed = error.message; break; }
+    if(path && it.att.previewUrl) chatImageCache[path] = { url: it.att.previewUrl, exp: Infinity };
+    if(!w.messages.some(m => m.id === data.id)) w.messages.push(data);
+    if(w.isGroup){ const g = state.groups.find(x => x.id === w.groupId); if(g){ g.lastMessage = data; sortGroups(); } }
+    sent++;
+  }
+  w.attachments = atts.slice(sent);
+  w.sending = false; w.sendProgress = "";
+  if(failed){
+    if(sent === 0 && text) w.draft = text;
+    showToast(atts.length ? `Could not send photo ${sent + 1} of ${atts.length}: ${failed}. The rest are still here — press Send to try again.` : `Could not send message: ${failed}`);
+  }
+  render(); focusChatInput(w.partnerId);
+  if(!w.isGroup){ await loadConversations(); render(); }
+}
+
 async function openChat(partnerId, partnerName){
   let w = findChat(partnerId);
   if(w){
@@ -2042,10 +2189,10 @@ async function refreshChat(w){
   if(w.isGroup) return refreshGroupChat(w);
   const { data: profRow } = await sb.from("profiles").select("avatar_url").eq("id", w.partnerId).single();
   if(profRow) w.partnerAvatar = profRow.avatar_url;
-  const { data } = await sb.from("direct_messages")
-    .select("id, sender_id, recipient_id, content, created_at, read_at")
+  const { data } = await withPhotoFallback(() => sb.from("direct_messages")
+    .select(dmCols())
     .or(`sender_id.eq.${state.user.id},recipient_id.eq.${state.user.id}`)
-    .order("created_at", { ascending:true });
+    .order("created_at", { ascending:true }));
   w.messages = (data||[]).filter(m =>
     (m.sender_id===state.user.id && m.recipient_id===w.partnerId) ||
     (m.sender_id===w.partnerId && m.recipient_id===state.user.id)
@@ -2081,22 +2228,13 @@ async function toggleMinChat(pid){
 
 async function sendChatMessage(pid){
   const w = findChat(pid);
-  if(!w) return;
-  if(w.isGroup) return sendGroupMessage(w);
-  const input = document.getElementById("chat-input-"+pid);
-  const content = (input ? input.value : (w.draft||"")).trim();
-  if(!content) return;
-  w.draft = "";
-  if(input) input.value = "";
-  const { data, error } = await sb.from("direct_messages").insert({
-    sender_id: state.user.id, recipient_id: pid, content
-  }).select().single();
-  if(error){ showToast("Could not send message: "+error.message); w.draft = content; render(); return; }
-  w.messages.push(data);
-  render();
-  focusChatInput(pid);
-  await loadConversations();
-  render();
+  if(!w || w.sending) return;
+  const input = document.getElementById("chat-input-" + pid);
+  const text = (input ? input.value : (w.draft || "")).trim();
+  const atts = (w.attachments || []).slice();
+  if(!text && !atts.length) return;
+  if(text.length > 2000){ showToast("Messages can be up to 2000 characters."); return; }
+  await sendChatPayload(w, text, atts);
 }
 
 // ---- Realtime: push new messages in instantly, no polling ----
@@ -2387,6 +2525,7 @@ function render(){
   app.querySelectorAll("[data-chat-body]").forEach(el=>{
     const s = chatScroll[el.dataset.chatBody];
     el.scrollTop = (!s || s.atBottom) ? el.scrollHeight : s.top;
+    el.dataset.stick = (!s || s.atBottom) ? "1" : "0";
   });
   const newList = app.querySelector(".chat-list");
   if(newList && listTop) newList.scrollTop = listTop;
@@ -2399,6 +2538,7 @@ function render(){
     }
   }
   updateChatFullscreenClass();
+  flushChatImageRequests();
   document.documentElement.classList.toggle("gallery-open", !!state.gallery);
   const activeThumb = app.querySelector(".lb-thumbs img.active");
   if(activeThumb && activeThumb.scrollIntoView) activeThumb.scrollIntoView({ inline: "center", block: "nearest" });
@@ -2836,9 +2976,9 @@ function renderBottomNav(){
 function renderMessengerPanel(){
   const open = state.messenger.open;
   const firstName = id => { for(const g of (state.groups || [])){ const m = g.members.find(x => x.userId === id); if(m) return m.name.split(" ")[0]; } return "Someone"; };
-  const dmRow = cv => `<div class="chat-row ${cv.unread>0?'unread':''}" data-action="open-chat" data-user="${cv.partnerId}" data-name="${esc(cv.partnerName)}">${renderAvatar(cv.partnerName, cv.partnerAvatar, 40)}<div class="chat-row-main"><div class="chat-row-name">${esc(cv.partnerName)}</div><div class="chat-row-prev">${cv.lastMessage.sender_id===state.user.id ? "You: " : ""}${esc((cv.lastMessage.content||"").slice(0,48))} · ${timeAgo(cv.lastMessage.created_at)}</div></div>${cv.unread>0 ? `<span class="chat-dot"></span>` : ``}</div>`;
+  const dmRow = cv => `<div class="chat-row ${cv.unread>0?'unread':''}" data-action="open-chat" data-user="${cv.partnerId}" data-name="${esc(cv.partnerName)}">${renderAvatar(cv.partnerName, cv.partnerAvatar, 40)}<div class="chat-row-main"><div class="chat-row-name">${esc(cv.partnerName)}</div><div class="chat-row-prev">${cv.lastMessage.sender_id===state.user.id ? "You: " : ""}${msgPreview(cv.lastMessage, 48)} · ${timeAgo(cv.lastMessage.created_at)}</div></div>${cv.unread>0 ? `<span class="chat-dot"></span>` : ``}</div>`;
   const personRow = p => `<div class="chat-row" data-action="open-chat" data-user="${p.id}" data-name="${esc(p.name)}">${renderAvatar(p.name, p.avatarUrl, 40)}<div class="chat-row-main"><div class="chat-row-name">${esc(p.name)}</div><div class="chat-row-prev">${p.peakCount} peak${p.peakCount!==1?'s':''} badged</div></div></div>`;
-  const groupRow = g => `<div class="chat-row ${g.unread>0?'unread':''}" data-action="open-group" data-group="${g.id}"><div class="group-avatar">${icon("users",20)}</div><div class="chat-row-main"><div class="chat-row-name">${esc(g.name)}</div><div class="chat-row-prev">${g.lastMessage ? `${g.lastMessage.sender_id===state.user.id ? "You" : esc(firstName(g.lastMessage.sender_id))}: ${esc((g.lastMessage.content||"").slice(0,40))} · ${timeAgo(g.lastMessage.created_at)}` : `${g.members.length} people · no messages yet`}</div></div>${g.unread>0 ? `<span class="chat-dot"></span>` : ``}</div>`;
+  const groupRow = g => `<div class="chat-row ${g.unread>0?'unread':''}" data-action="open-group" data-group="${g.id}"><div class="group-avatar">${icon("users",20)}</div><div class="chat-row-main"><div class="chat-row-name">${esc(g.name)}</div><div class="chat-row-prev">${g.lastMessage ? `${g.lastMessage.sender_id===state.user.id ? "You" : esc(firstName(g.lastMessage.sender_id))}: ${msgPreview(g.lastMessage, 40)} · ${timeAgo(g.lastMessage.created_at)}` : `${g.members.length} people · no messages yet`}</div></div>${g.unread>0 ? `<span class="chat-dot"></span>` : ``}</div>`;
   let body = "";
   if(open){
     const q = (state.messenger.search||"").trim().toLowerCase();
@@ -2872,6 +3012,7 @@ function renderChatWindow(w){
   const isG = !!w.isGroup;
   const g = isG ? state.groups.find(x => x.id === w.groupId) : null;
   const key = w.partnerId;
+  const atts = w.attachments || [];
   let msgs, unreadHere;
   if(isG){
     const nameOf = id => { const m = g && g.members.find(x => x.userId === id); return m ? m.name : "Former member"; };
@@ -2880,11 +3021,11 @@ function renderChatWindow(w){
       const mine = m.sender_id === state.user.id;
       const showName = !mine && (!prev || prev.sender_id !== m.sender_id || (new Date(m.created_at) - new Date(prev.created_at)) > 5*60000);
       prev = m;
-      return `<div class="dm-bubble ${mine?'mine':'theirs'}">${showName ? `<div class="gm-sender">${esc(nameOf(m.sender_id))}</div>` : ``}<div class="dm-text">${esc(m.content)}</div><div class="dm-time">${timeAgo(m.created_at)}</div></div>`;
+      return `<div class="dm-bubble ${mine?'mine':'theirs'} ${m.photo_path?'has-img':''}">${showName ? `<div class="gm-sender">${esc(nameOf(m.sender_id))}</div>` : ``}${bubbleInner(m, key)}<div class="dm-time">${timeAgo(m.created_at)}</div></div>`;
     }).join("") || `<div class="chat-empty">${w.loaded ? `No messages yet.<br>Say hello and start planning the climb!` : `Loading…`}</div>`;
     unreadHere = g ? g.unread : 0;
   } else {
-    msgs = w.messages.map(m=>`<div class="dm-bubble ${m.sender_id===state.user.id?'mine':'theirs'}"><div class="dm-text">${esc(m.content)}</div><div class="dm-time">${timeAgo(m.created_at)}</div></div>`).join("")
+    msgs = w.messages.map(m=>`<div class="dm-bubble ${m.sender_id===state.user.id?'mine':'theirs'} ${m.photo_path?'has-img':''}">${bubbleInner(m, key)}<div class="dm-time">${timeAgo(m.created_at)}</div></div>`).join("")
       || `<div class="chat-empty">${w.loaded ? `Say hello to ${esc(w.partnerName)}!` : `Loading…`}</div>`;
     unreadHere = w.messages.filter(m=>m.recipient_id===state.user.id && !m.read_at).length;
   }
@@ -2894,6 +3035,8 @@ function renderChatWindow(w){
     : `<div class="chat-win-who">${renderAvatar(w.partnerName, w.partnerAvatar, 28)}<span>${esc(w.partnerName)}</span>${w.minimized ? badgeCount(unreadHere) : ``}</div>`;
   const infoBtn = isG ? `<button class="chat-hbtn ${w.view === "info" ? "on" : ""}" data-action="group-info" data-user="${key}" title="Group info and members" aria-label="Group info">${icon("info",18)}</button>` : ``;
   const showInfo = isG && w.view === "info";
+  const strip = atts.length ? `<div class="chat-attach-strip">${atts.map((a, i) => `<div class="chat-attach-thumb"><img src="${esc(a.previewUrl)}" alt="Photo to send ${i + 1}">${w.sending ? `` : `<button type="button" class="chat-attach-x" data-action="remove-chat-attachment" data-key="${key}" data-index="${i}" aria-label="Remove photo ${i + 1}">${icon("x",12)}</button>`}</div>`).join("")}</div>` : ``;
+  const attachBtn = chatPhotoOk ? `<label class="chat-attach ${w.sending ? "disabled" : ""}" title="Send photos" aria-label="Send photos">${icon("image",19)}<input type="file" accept="image/*" multiple id="chat-file-${key}" data-chat="${key}"></label>` : ``;
   return `<section class="chat-win ${w.minimized?'min':''}" data-chat="${key}">
     <header class="chat-win-head" data-action="toggle-min-chat" data-user="${key}">
       ${who}
@@ -2902,9 +3045,12 @@ function renderChatWindow(w){
       <button class="chat-hbtn" data-action="close-chat" data-user="${key}" title="Close">${icon("x",18)}</button>
     </header>
     ${w.minimized ? `` : showInfo ? renderGroupInfo(w, g) : `<div class="chat-body" data-chat-body="${key}">${msgs}</div>
+    ${w.sending && w.sendProgress ? `<div class="chat-sending">${esc(w.sendProgress)}</div>` : ``}
+    ${strip}
     <div class="chat-input-row">
+      ${attachBtn}
       <input type="text" class="chat-input" id="chat-input-${key}" data-chat="${key}" maxlength="2000" placeholder="${isG ? "Message the group…" : "Write a message…"}" value="${esc(w.draft||"")}" autocomplete="off">
-      <button class="chat-send" data-action="send-chat" data-user="${key}" title="Send">${icon("send",16)}</button>
+      <button class="chat-send" data-action="send-chat" data-user="${key}" title="Send" ${w.sending ? "disabled" : ""}>${icon("send",16)}</button>
     </div>`}
   </section>`;
 }
@@ -3600,7 +3746,7 @@ async function submitNewPassword(){
 async function signOutUser(){
   await sb.auth.signOut();
   unsubscribeFromMessages();
-  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0;
+  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true;
   state.user = null;
   state.profile = null;
   state.hiked = new Set();
@@ -3679,6 +3825,13 @@ app.addEventListener("input", (e)=>{
 });
 
 app.addEventListener("change", (e)=>{
+  if(e.target.id && e.target.id.startsWith("chat-file-")){
+    const picked = Array.from(e.target.files || []);
+    const cw = findChat(e.target.dataset.chat);
+    e.target.value = "";
+    addChatAttachments(cw, picked);
+    return;
+  }
   if(e.target.id === "post-photo"){
     const picked = Array.from(e.target.files || []);
     e.target.value = "";
@@ -3816,6 +3969,20 @@ app.addEventListener("click", async (e)=>{
     return;
   }
 
+  const rmChatAtt = e.target.closest('[data-action="remove-chat-attachment"]');
+  if(rmChatAtt){ removeChatAttachment(rmChatAtt.dataset.key, parseInt(rmChatAtt.dataset.index, 10)); return; }
+  const chatImg = e.target.closest('[data-action="chat-view-image"]');
+  if(chatImg){
+    const cw = findChat(chatImg.dataset.key);
+    if(cw){
+      const paths = cw.messages.filter(m => m.photo_path).map(m => m.photo_path);
+      await ensureChatImageUrls(paths);
+      const urls = []; let at = 0;
+      paths.forEach(p => { if(chatImageUrl(p)){ if(p === chatImg.dataset.path) at = urls.length; urls.push(chatImageUrl(p)); } });
+      openGallery(urls, at);
+    }
+    return;
+  }
   if(e.target.closest('[data-action="new-group"]')){ openGroupComposer(); return; }
   const gcToggle = e.target.closest('[data-action="gc-toggle"]');
   if(gcToggle){ toggleGroupMember(gcToggle.dataset.user); return; }
@@ -4203,7 +4370,7 @@ app.addEventListener("click", async (e)=>{
     }
     if(event === "SIGNED_OUT"){
       unsubscribeFromMessages();
-      state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0;
+      state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true;
       state.user = null;
       state.profile = null;
       state.hiked = new Set();
