@@ -408,7 +408,7 @@ body.auth-mode #app{position:relative; z-index:1;}
 .modal-box .pw-wrap{margin-bottom:16px;}
 
 /* ===== Green theme: which surfaces are cream (dark text) vs green (light text) ===== */
-.card, .post-card, .post-composer, .conv-row, .dm-bubble.theirs, .modal-box, .onboard, .toast, .celebration-card, .fb-widget, .fb-account-menu, .fb-search-results, .chat-panel, .chat-win{
+.card, .post-card, .post-composer, .conv-row, .dm-bubble.theirs, .modal-box, .onboard, .toast, .celebration-card, .fb-widget, .fb-account-menu, .fb-search-results, .chat-panel, .chat-win, .msg-menu{
   --ink:#2a2f22; --ink-soft:#5b5c47; color:var(--ink);
 }
 /* dark-surface tints (these were flipped for the white theme) */
@@ -550,6 +550,51 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
 .chat-attach-x{position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; border:none; background:rgba(20,28,22,0.82); color:#fff; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;}
 .chat-sending{padding:6px 12px 0; font-size:11.5px; color:var(--ink-soft); background:var(--canvas); flex-shrink:0;}
 .chat-send:disabled{opacity:0.5; cursor:default;}
+/* ===== Messaging tools ===== */
+.chat-day{display:flex; align-items:center; justify-content:center; margin:8px 0 2px;}
+.chat-day span{font-size:10.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); background:rgba(0,0,0,0.06); padding:3px 10px; border-radius:20px;}
+.dm-row{display:flex; align-items:flex-end; gap:4px; max-width:88%; position:relative;}
+.dm-row.mine{align-self:flex-end; flex-direction:row-reverse;}
+.dm-row.theirs{align-self:flex-start;}
+.dm-row .dm-bubble{max-width:100%; min-width:0;}
+.chat-body .dm-row .dm-bubble{max-width:100%;}
+.dm-row.flash .dm-bubble{animation:msg-flash 1.4s ease;}
+@keyframes msg-flash{0%,60%{box-shadow:0 0 0 3px rgba(201,162,39,0.85);} 100%{box-shadow:none;}}
+.dm-more{width:28px; height:28px; border-radius:50%; border:none; background:transparent; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex-shrink:0; opacity:0; transition:opacity .12s;}
+.dm-row:hover .dm-more, .dm-more:focus-visible{opacity:1;}
+.dm-more:hover{background:rgba(0,0,0,0.08); color:var(--ink);}
+@media (hover:none){ .dm-more{opacity:0.55;} }
+.dm-quote{border-left:3px solid var(--gold); background:rgba(0,0,0,0.08); border-radius:6px; padding:4px 8px; margin-bottom:6px; cursor:pointer; font-size:12px; min-width:0;}
+.dm-quote b{display:block; font-size:11px;}
+.dm-quote span{display:block; opacity:0.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.dm-quote.dim{cursor:default; opacity:0.7;}
+.dm-bubble.mine .dm-quote{background:rgba(0,0,0,0.2); border-left-color:#fff3e9;}
+.dm-fwd{display:flex; align-items:center; gap:4px; font-size:11px; font-style:italic; opacity:0.75; margin-bottom:3px;}
+.dm-bubble.deleted{background:transparent !important; color:var(--ink-soft) !important; border:1px dashed rgba(0,0,0,0.25); box-shadow:none !important;}
+.dm-deleted{font-style:italic;}
+.dm-seen{align-self:flex-end; display:flex; align-items:center; gap:4px; font-size:11px; color:var(--ink-soft); margin:-3px 6px 2px 0;}
+.chat-replybar{display:flex; align-items:center; gap:8px; padding:7px 10px; background:var(--canvas); border-top:1px solid rgba(0,0,0,0.08); flex-shrink:0;}
+.chat-replybar .rb-text{flex:1; min-width:0; border-left:3px solid var(--gold); padding-left:8px; font-size:12px;}
+.chat-replybar .rb-text b{display:block; font-size:11px;}
+.chat-replybar .rb-text span{display:block; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rb-x{width:26px; height:26px; border-radius:50%; border:none; background:rgba(0,0,0,0.08); color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex-shrink:0;}
+.msg-menu{position:fixed; z-index:80; background:var(--canvas); border-radius:12px; box-shadow:var(--shadow-lg); padding:6px; border:1px solid rgba(0,0,0,0.1);}
+.msg-menu-item{display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; border:none; border-radius:8px; background:transparent; color:var(--ink); font-size:14px; font-weight:600; cursor:pointer; text-align:left;}
+.msg-menu-item:hover{background:rgba(0,0,0,0.06);}
+.msg-menu-item.danger{color:var(--brick);}
+.del-opt{display:block; width:100%; text-align:left; padding:12px 14px; margin-bottom:8px; border:1px solid rgba(0,0,0,0.16); border-radius:10px; background:#fffdf4; color:var(--ink); cursor:pointer;}
+.del-opt b{display:block; font-size:14px;}
+.del-opt span{display:block; font-size:12px; color:var(--ink-soft); margin-top:2px; font-weight:400;}
+.del-opt:hover{background:#f6efd9;}
+.del-opt[data-action="del-all"] b{color:var(--brick);}
+.fwd-preview{background:rgba(0,0,0,0.06); border-radius:10px; padding:8px 10px; font-size:13px; margin-bottom:10px; max-height:64px; overflow:hidden;}
+.chat-row{position:relative;}
+.chat-row-act{width:30px; height:30px; border-radius:50%; border:none; background:transparent; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; flex-shrink:0; opacity:0;}
+.chat-row:hover .chat-row-act, .chat-row-act:focus-visible{opacity:1;}
+.chat-row-act:hover{background:rgba(0,0,0,0.09); color:var(--ink);}
+@media (hover:none){ .chat-row-act{opacity:0.6;} }
+.chat-archived-toggle{display:flex; align-items:center; justify-content:center; gap:8px; width:calc(100% - 12px); margin:8px 6px 4px; padding:9px; border:none; border-radius:10px; background:rgba(0,0,0,0.05); color:var(--ink-soft); font-size:13px; font-weight:600; cursor:pointer;}
+.chat-archived-toggle:hover{background:rgba(0,0,0,0.09);}
 /* ===== Messenger dock: conversation list + floating chat windows ===== */
 .chat-dock{position:fixed; bottom:0; right:18px; z-index:55; display:flex; flex-direction:row-reverse; align-items:flex-end; gap:12px; pointer-events:none;}
 .chat-dock > *{pointer-events:auto;}
@@ -1139,7 +1184,7 @@ function badgeSVG(m, size){
   </svg>`;
 }
 
-let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", replyingTo:null, conversations:[], messenger:{open:false, search:""}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0 };
+let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", replyingTo:null, conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null };
 const app = document.getElementById("app");
 
 const HEX = {
@@ -1689,6 +1734,13 @@ app.addEventListener("error", (e) => {
   chatImageTried[p] = Date.now(); delete chatImageCache[p]; ensureChatImageUrls([p]);
 }, true);
 document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape" && !state.gallery){
+    if(state.forwardDraft){ state.forwardDraft = null; render(); return; }
+    if(state.deleteDialog){ state.deleteDialog = null; render(); return; }
+    if(state.msgMenu){ state.msgMenu = null; render(); return; }
+  }
+});
+document.addEventListener("keydown", (e) => {
   if(!state.gallery) return;
   if(e.key === "ArrowRight"){ e.preventDefault(); galleryStep(1); }
   else if(e.key === "ArrowLeft"){ e.preventDefault(); galleryStep(-1); }
@@ -1811,11 +1863,11 @@ async function loadConversations(){
     .order("created_at", { ascending:false }));
   if(error){ state.conversations = []; state.unreadDm = 0; recomputeUnread(); return; }
   const byPartner = {};
-  (data||[]).forEach(m=>{
+  (data||[]).filter(m => !isHiddenMsg(false, m.id)).forEach(m=>{
     const partnerId = m.sender_id === state.user.id ? m.recipient_id : m.sender_id;
     if(!byPartner[partnerId]) byPartner[partnerId] = { partnerId, messages:[], unread:0 };
     byPartner[partnerId].messages.push(m);
-    if(m.recipient_id === state.user.id && !m.read_at) byPartner[partnerId].unread++;
+    if(m.recipient_id === state.user.id && !m.read_at && !m.deleted_at) byPartner[partnerId].unread++;
   });
   const partnerIds = Object.keys(byPartner);
   let names = {}, avatars = {};
@@ -1828,11 +1880,12 @@ async function loadConversations(){
     partnerName: names[c.partnerId] || "Hiker",
     partnerAvatar: avatars[c.partnerId] || null,
     lastMessage: c.messages[0],
-    unread: c.unread
+    unread: c.unread,
+    archived: state.archived.has("dm:" + c.partnerId)
   }));
   list.sort((a,b)=> new Date(b.lastMessage.created_at) - new Date(a.lastMessage.created_at));
   state.conversations = list;
-  state.unreadDm = list.reduce((s,c)=>s+c.unread,0);
+  state.unreadDm = list.filter(c => !c.archived).reduce((s,c)=>s+c.unread,0);
   recomputeUnread();
 }
 
@@ -1867,7 +1920,7 @@ function focusChatInput(pid){ const el = document.getElementById("chat-input-"+p
 function recomputeUnread(){ state.unreadMessageCount = (state.unreadDm || 0) + (state.unreadGroups || 0); }
 function groupActivity(g){ return new Date(g.lastMessage ? g.lastMessage.created_at : g.createdAt).getTime() || 0; }
 function sortGroups(){ state.groups.sort((a,b) => groupActivity(b) - groupActivity(a)); }
-function recountGroupUnread(){ state.unreadGroups = state.groups.reduce((s,g) => s + g.unread, 0); recomputeUnread(); }
+function recountGroupUnread(){ state.unreadGroups = state.groups.filter(g => !g.archived).reduce((s,g) => s + g.unread, 0); recomputeUnread(); }
 
 async function loadGroups(){
   const { data: mine, error } = await sb.from("chat_group_members")
@@ -1878,19 +1931,20 @@ async function loadGroups(){
   const ids = rows.map(r => r.group_id);
   let members = [], msgs = [];
   if(ids.length){
-    const mRes = await sb.from("chat_group_members").select("group_id, user_id, role, joined_at, profiles(display_name, avatar_url)").in("group_id", ids);
+    const mRes = await sb.from("chat_group_members").select("group_id, user_id, role, joined_at, last_read_at, profiles(display_name, avatar_url)").in("group_id", ids);
     members = mRes.data || [];
     const gRes = await withPhotoFallback(() => sb.from("chat_group_messages").select(gmCols()).in("group_id", ids).order("created_at", { ascending:false }).limit(300));
-    msgs = gRes.data || [];
+    msgs = (gRes.data || []).filter(m => !isHiddenMsg(true, m.id));
   }
   state.groups = rows.map(r => {
     const g = r.chat_groups, gm = msgs.filter(m => m.group_id === g.id);
     const lastRead = new Date(r.last_read_at || 0).getTime();
     return {
       id: g.id, name: g.name, createdBy: g.created_by, createdAt: g.created_at, myRole: r.role,
-      members: members.filter(m => m.group_id === g.id).map(m => ({ userId: m.user_id, role: m.role, joinedAt: m.joined_at, name: m.profiles ? m.profiles.display_name : "Hiker", avatar: m.profiles ? m.profiles.avatar_url : null })),
+      archived: state.archived.has("group:" + g.id),
+      members: members.filter(m => m.group_id === g.id).map(m => ({ userId: m.user_id, role: m.role, joinedAt: m.joined_at, lastReadAt: m.last_read_at, name: m.profiles ? m.profiles.display_name : "Hiker", avatar: m.profiles ? m.profiles.avatar_url : null })),
       lastMessage: gm[0] || null,
-      unread: gm.filter(m => m.sender_id !== state.user.id && new Date(m.created_at).getTime() > lastRead).length
+      unread: gm.filter(m => m.sender_id !== state.user.id && !m.deleted_at && new Date(m.created_at).getTime() > lastRead).length
     };
   });
   sortGroups(); recountGroupUnread();
@@ -1917,8 +1971,9 @@ async function openGroupChat(gid){
 }
 async function refreshGroupChat(w){
   const { data } = await withPhotoFallback(() => sb.from("chat_group_messages").select(gmCols()).eq("group_id", w.groupId).order("created_at", { ascending:false }).limit(500));
-  w.messages = (data || []).slice().reverse();
+  w.messages = (data || []).slice().reverse().filter(m => !isHiddenMsg(true, m.id));
   w.loaded = true;
+  await refreshGroupMembers(w.groupId);
   if(!state.chatWindows.includes(w)) return;
   render();
   if(!w.minimized) await markGroupRead(w);
@@ -1933,8 +1988,9 @@ async function handleIncomingGroupMessage(msg){
   if(!msg || !msg.group_id) return;
   let g = state.groups.find(x => x.id === msg.group_id);
   if(!g){ await loadGroups(); g = state.groups.find(x => x.id === msg.group_id); if(!g){ render(); return; } }
+  if(msg.sender_id !== state.user.id && state.archived.has("group:" + msg.group_id)){ await setArchivedRemote("group", msg.group_id, false); g.archived = false; recountGroupUnread(); }
   const w = findChat("g:" + msg.group_id);
-  if(w && !w.messages.some(m => m.id === msg.id)) w.messages.push(msg);
+  if(w && !w.messages.some(m => m.id === msg.id) && !isHiddenMsg(true, msg.id)) w.messages.push(msg);
   if(!g.lastMessage || new Date(msg.created_at) >= new Date(g.lastMessage.created_at)) g.lastMessage = msg;
   sortGroups();
   if(msg.sender_id === state.user.id){ render(); return; }
@@ -2049,12 +2105,20 @@ function renderGroupInfo(w, g){
 
 // ---- Photos in chat (private storage, short-lived links) ----
 let chatPhotoOk = true;   // flips to false if the database doesn't have the photo column yet (migration not run)
+let chatToolsOk = true;   // reply / forward / delete columns present?
+let archiveOk = true;     // archive table present?
 const MAX_CHAT_PHOTOS = 6;
-const dmCols = () => "id, sender_id, recipient_id, content, created_at, read_at" + (chatPhotoOk ? ", photo_path" : "");
-const gmCols = () => "id, group_id, sender_id, content, created_at" + (chatPhotoOk ? ", photo_path" : "");
+const dmCols = () => "id, sender_id, recipient_id, content, created_at, read_at" + (chatPhotoOk ? ", photo_path" : "") + (chatToolsOk ? ", reply_to, forwarded, deleted_at" : "");
+const gmCols = () => "id, group_id, sender_id, content, created_at" + (chatPhotoOk ? ", photo_path" : "") + (chatToolsOk ? ", reply_to, forwarded, deleted_at" : "");
 async function withPhotoFallback(run){
   let r = await run();
-  if(r && r.error && chatPhotoOk && /photo_path/i.test(r.error.message || "")){ chatPhotoOk = false; r = await run(); }
+  for(let i = 0; i < 2 && r && r.error; i++){
+    const msg = r.error.message || "";
+    if(chatPhotoOk && /photo_path/i.test(msg)) chatPhotoOk = false;
+    else if(chatToolsOk && /reply_to|forwarded|deleted_at/i.test(msg)) chatToolsOk = false;
+    else break;
+    r = await run();
+  }
   return r;
 }
 const chatImageCache = {};   // photo path -> { url, exp }   (exp = when the link stops working; Infinity for photos I just sent from this device)
@@ -2066,6 +2130,7 @@ function chatImageUrl(path){
   return e && e.exp > Date.now() + 60000 ? e.url : null;
 }
 function msgPreview(m, max){
+  if(m && m.deleted_at) return `<i>Message deleted</i>`;
   const text = esc(String((m && m.content) || "").slice(0, max));
   return m && m.photo_path ? `${icon("image",12)} ${text || "Photo"}` : text;
 }
@@ -2151,6 +2216,7 @@ async function sendChatPayload(w, text, atts){
       ? { group_id: w.groupId, sender_id: me, content: it.caption || null }
       : { sender_id: me, recipient_id: w.partnerId, content: it.caption || "" };
     if(path) row.photo_path = path;
+    if(w.replyTo && sent === 0) row.reply_to = w.replyTo.id;
     const { data, error } = await sb.from(w.isGroup ? "chat_group_messages" : "direct_messages").insert(row).select().single();
     if(error){ failed = error.message; break; }
     if(path && it.att.previewUrl) chatImageCache[path] = { url: it.att.previewUrl, exp: Infinity };
@@ -2159,6 +2225,7 @@ async function sendChatPayload(w, text, atts){
     sent++;
   }
   w.attachments = atts.slice(sent);
+  if(sent > 0) w.replyTo = null;
   w.sending = false; w.sendProgress = "";
   if(failed){
     if(sent === 0 && text) w.draft = text;
@@ -2166,6 +2233,254 @@ async function sendChatPayload(w, text, atts){
   }
   render(); focusChatInput(w.partnerId);
   if(!w.isGroup){ await loadConversations(); render(); }
+}
+
+// ---- Message tools: reply, forward, delete (for me / for everyone), archive, seen ----
+const hiddenKey = (isG, id) => (isG ? "group:" : "dm:") + id;
+const isHiddenMsg = (isG, id) => state.hiddenMsgs.has(hiddenKey(isG, id));
+
+async function loadMessageExtras(){
+  const me = state.user.id;
+  const h = await sb.from("chat_hidden_messages").select("kind, message_id").eq("user_id", me);
+  state.hiddenMsgs = new Set(h.error ? [] : (h.data || []).map(r => r.kind + ":" + r.message_id));
+  const a = await sb.from("chat_archived").select("kind, target_id").eq("user_id", me);
+  archiveOk = !a.error;
+  state.archived = new Set(a.error ? [] : (a.data || []).map(r => r.kind + ":" + r.target_id));
+}
+
+function dayLabel(iso){
+  const d = new Date(iso), now = new Date(), y = new Date(); y.setDate(now.getDate() - 1);
+  if(d.toDateString() === now.toDateString()) return "Today";
+  if(d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+function senderName(w, id){
+  if(id === state.user.id) return "You";
+  if(w.isGroup){ const g = state.groups.find(x => x.id === w.groupId); const m = g && g.members.find(x => x.userId === id); return m ? m.name : "Former member"; }
+  return w.partnerName;
+}
+function snippetHtml(m, max){
+  if(m.deleted_at) return `<i>Message deleted</i>`;
+  const t = esc(String(m.content || "").slice(0, max));
+  return m.photo_path ? `${icon("image",12)} ${t || "Photo"}` : t;
+}
+function findMsg(key, id){ const w = findChat(key); return { w, m: w ? w.messages.find(x => x.id === id) : null }; }
+
+// -- seen status
+async function refreshGroupMembers(gid){
+  const g = state.groups.find(x => x.id === gid);
+  if(!g) return;
+  const { data } = await sb.from("chat_group_members").select("user_id, last_read_at").eq("group_id", gid);
+  (data || []).forEach(r => { const m = g.members.find(x => x.userId === r.user_id); if(m) m.lastReadAt = r.last_read_at; });
+}
+function handleMemberUpdate(row){
+  if(!row) return;
+  const g = state.groups.find(x => x.id === row.group_id);
+  const mem = g && g.members.find(x => x.userId === row.user_id);
+  if(mem){ mem.lastReadAt = row.last_read_at; render(); }
+}
+let pendingMsgUpdates = [], msgUpdateTimer = null;
+function queueMessageUpdate(isG, row){
+  if(!row) return;
+  pendingMsgUpdates.push({ isG, row });
+  if(msgUpdateTimer) return;
+  msgUpdateTimer = setTimeout(async () => {
+    const batch = pendingMsgUpdates; pendingMsgUpdates = []; msgUpdateTimer = null;
+    let dm = false, gr = false;
+    batch.forEach(({ isG, row }) => {
+      const w = isG ? findChat("g:" + row.group_id) : findChat(row.sender_id === state.user.id ? row.recipient_id : row.sender_id);
+      const m = w && w.messages.find(x => x.id === row.id);
+      if(m) ["read_at", "deleted_at", "content", "photo_path"].forEach(k => { if(k in row) m[k] = row[k]; });
+      if(isG) gr = true; else dm = true;
+    });
+    if(dm) await loadConversations();
+    if(gr) await loadGroups();
+    render();
+  }, 150);
+}
+
+// -- archive
+async function setArchivedRemote(kind, id, on){
+  const key = kind + ":" + id;
+  if(on){
+    const { error } = await sb.from("chat_archived").insert({ user_id: state.user.id, kind, target_id: id });
+    if(error) return error;
+    state.archived.add(key);
+  } else {
+    await sb.from("chat_archived").delete().eq("user_id", state.user.id).eq("kind", kind).eq("target_id", id);
+    state.archived.delete(key);
+  }
+  return null;
+}
+async function archiveConversation(kind, id){
+  if(!archiveOk){ showToast("Archiving isn't set up yet."); return; }
+  if(kind === "dm") await markDmReadRemote(id, null); else await sb.rpc("mark_chat_group_read", { gid: id });
+  const err = await setArchivedRemote(kind, id, true);
+  if(err){ showToast("Could not archive: " + err.message); return; }
+  state.chatWindows = state.chatWindows.filter(w => w.partnerId !== (kind === "dm" ? id : "g:" + id));
+  await Promise.all([loadConversations(), loadGroups()]);
+  render(); showToast("Archived. It comes back on its own when someone writes.");
+}
+async function unarchiveConversation(kind, id){
+  await setArchivedRemote(kind, id, false);
+  await Promise.all([loadConversations(), loadGroups()]);
+  render();
+}
+
+// -- reply
+function startReply(key, id){
+  const { w, m } = findMsg(key, id);
+  if(!w || !m || m.deleted_at) return;
+  w.replyTo = { id, name: senderName(w, m.sender_id), html: snippetHtml(m, 90) };
+  w.view = "chat"; state.msgMenu = null;
+  render(); focusChatInput(key);
+}
+function gotoMessage(key, id){
+  const body = document.querySelector(`[data-chat-body="${CSS.escape(key)}"]`);
+  const row = body && body.querySelector(`[data-msg-id="${CSS.escape(id)}"]`);
+  if(!row) return;
+  body.dataset.stick = "0";
+  row.scrollIntoView({ block: "center", behavior: "smooth" });
+  row.classList.add("flash");
+  setTimeout(() => row.classList.remove("flash"), 1500);
+}
+
+// -- delete
+async function deleteForMe(key, id){
+  const { w } = findMsg(key, id);
+  if(!w) return;
+  const { error } = await sb.from("chat_hidden_messages").insert({ user_id: state.user.id, kind: w.isGroup ? "group" : "dm", message_id: id });
+  if(error){ showToast("Could not remove it: " + error.message); return; }
+  state.hiddenMsgs.add(hiddenKey(w.isGroup, id));
+  w.messages = w.messages.filter(x => x.id !== id);
+  if(w.replyTo && w.replyTo.id === id) w.replyTo = null;
+  state.deleteDialog = null;
+  await Promise.all([loadConversations(), loadGroups()]);
+  render(); showToast("Removed for you.");
+}
+async function deleteForEveryone(key, id){
+  const { w, m } = findMsg(key, id);
+  if(!w || !m) return;
+  const { data, error } = await sb.rpc("unsend_chat_message", { kind: w.isGroup ? "group" : "dm", mid: id });
+  if(error){ showToast("Could not delete it: " + error.message); return; }
+  const oldPath = m.photo_path;
+  m.deleted_at = new Date().toISOString(); m.content = null; m.photo_path = null;
+  if(oldPath) delete chatImageCache[oldPath];
+  if(data){ try{ await sb.storage.from("chat-images").remove([data]); }catch(e){} }
+  if(w.replyTo && w.replyTo.id === id) w.replyTo = null;
+  state.deleteDialog = null;
+  await Promise.all([loadConversations(), loadGroups()]);
+  render(); showToast("Message deleted for everyone.");
+}
+async function copyMessageText(key, id){
+  const { m } = findMsg(key, id);
+  state.msgMenu = null;
+  try{ await navigator.clipboard.writeText((m && m.content) || ""); render(); showToast("Copied."); }catch(e){ render(); showToast("Could not copy."); }
+}
+
+// -- forward
+function openForward(key, id){
+  const { m } = findMsg(key, id);
+  if(!m || m.deleted_at) return;
+  state.msgMenu = null;
+  state.forwardDraft = { key, id, search: "", selected: [], busy: false };
+  render();
+  const el = document.getElementById("fwd-search"); if(el) el.focus();
+}
+function toggleForwardTarget(kind, id, name){
+  const fd = state.forwardDraft; if(!fd || fd.busy) return;
+  const i = fd.selected.findIndex(s => s.kind === kind && s.id === id);
+  if(i >= 0) fd.selected.splice(i, 1);
+  else if(fd.selected.length >= 5){ showToast("You can forward to up to 5 chats at once."); return; }
+  else fd.selected.push({ kind, id, name });
+  render();
+}
+async function sendForward(){
+  const fd = state.forwardDraft; if(!fd || fd.busy) return;
+  if(!fd.selected.length){ showToast("Pick at least one chat."); return; }
+  const { m } = findMsg(fd.key, fd.id);
+  if(!m || m.deleted_at){ state.forwardDraft = null; render(); return; }
+  fd.busy = true; render();
+  const me = state.user.id; let okCount = 0; const failed = [];
+  for(const t of fd.selected){
+    let path = null;
+    if(m.photo_path){
+      const dest = `${me}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}-fwd.${(m.photo_path.split(".").pop() || "jpg").replace(/[^a-z0-9]/gi, "") || "jpg"}`;
+      const cp = await sb.storage.from("chat-images").copy(m.photo_path, dest);
+      if(cp.error){ failed.push(t.name); continue; }
+      path = dest;
+    }
+    const row = t.kind === "group"
+      ? { group_id: t.id, sender_id: me, content: m.content || null, forwarded: true }
+      : { sender_id: me, recipient_id: t.id, content: m.content || "", forwarded: true };
+    if(path) row.photo_path = path;
+    const { data, error } = await sb.from(t.kind === "group" ? "chat_group_messages" : "direct_messages").insert(row).select().single();
+    if(error){ failed.push(t.name); continue; }
+    okCount++;
+    const tw = findChat(t.kind === "group" ? "g:" + t.id : t.id);
+    if(tw && !tw.messages.some(x => x.id === data.id)) tw.messages.push(data);
+  }
+  state.forwardDraft = null;
+  await Promise.all([loadConversations(), loadGroups()]);
+  render();
+  showToast(failed.length ? (okCount ? `Forwarded to ${okCount}, but couldn't send to ${failed.join(", ")}.` : `Could not forward to ${failed.join(", ")}.`) : `Forwarded to ${okCount} chat${okCount !== 1 ? "s" : ""}.`);
+}
+
+// -- drawing
+function renderMsgMenu(){
+  const mm = state.msgMenu;
+  if(!mm) return "";
+  const { m } = findMsg(mm.key, mm.id);
+  if(!m) return "";
+  const items = [];
+  if(!m.deleted_at){ items.push(["msg-reply", "reply", "Reply"], ["msg-forward", "forward", "Forward"]); if(m.content) items.push(["msg-copy", "copy", "Copy text"]); }
+  items.push(["msg-delete", "trash", "Delete…"]);
+  const W = 196, H = items.length * 42 + 12;
+  let left = mm.mine ? mm.x - W : mm.x; left = Math.max(8, Math.min(left, window.innerWidth - W - 8));
+  let top = mm.y + 6; if(top + H > window.innerHeight - 8) top = Math.max(8, mm.y - H - 34);
+  return `<div class="msg-menu" role="menu" style="left:${Math.round(left)}px; top:${Math.round(top)}px; width:${W}px;">${items.map(it => `<button class="msg-menu-item ${it[0] === "msg-delete" ? "danger" : ""}" role="menuitem" data-action="${it[0]}" data-key="${esc(mm.key)}" data-id="${esc(mm.id)}">${icon(it[1],16)}<span>${it[2]}</span></button>`).join("")}</div>`;
+}
+function renderForwardDialog(fd){
+  const { m } = findMsg(fd.key, fd.id);
+  if(!m) return "";
+  const q = (fd.search || "").trim().toLowerCase();
+  const rows = []
+    .concat((state.conversations || []).map(c => ({ kind: "dm", id: c.partnerId, name: c.partnerName, av: renderAvatar(c.partnerName, c.partnerAvatar, 34), t: new Date(c.lastMessage.created_at).getTime() })))
+    .concat((state.groups || []).map(g => ({ kind: "group", id: g.id, name: g.name, av: `<div class="group-avatar" style="width:34px;height:34px;">${icon("users",16)}</div>`, t: groupActivity(g) })))
+    .sort((a, b) => b.t - a.t);
+  const known = new Set(rows.filter(r => r.kind === "dm").map(r => r.id));
+  const people = (state.people || []).filter(p => !known.has(p.id)).map(p => ({ kind: "dm", id: p.id, name: p.name, av: renderAvatar(p.name, p.avatarUrl, 34), t: 0 }));
+  const list = rows.concat(people).filter(r => !q || r.name.toLowerCase().includes(q)).slice(0, 40);
+  const on = r => fd.selected.some(s => s.kind === r.kind && s.id === r.id);
+  return `<div class="modal-backdrop"><div class="modal-box group-composer">
+    <h3 style="margin-bottom:10px;">Forward message</h3>
+    <div class="fwd-preview">${snippetHtml(m, 140)}</div>
+    <input type="text" id="fwd-search" placeholder="Search chats or people" value="${esc(fd.search || "")}" autocomplete="off" style="margin-bottom:8px;">
+    <div class="gc-list" data-keep-scroll="fwd-list">${list.map(r => `<div class="gc-row ${on(r) ? "on" : ""}" data-action="fwd-toggle" data-kind="${r.kind}" data-id="${esc(r.id)}" data-name="${esc(r.name)}">${r.av}<span class="gc-name">${esc(r.name)}</span><span class="gc-check">${on(r) ? icon("check",16) : ""}</span></div>`).join("") || `<div class="chat-empty">Nothing matches "${esc(fd.search)}".</div>`}</div>
+    <div class="modal-actions">
+      <button class="toggle-btn" data-action="fwd-cancel">Cancel</button>
+      <button class="btn" data-action="fwd-send" ${fd.busy ? "disabled" : ""}>${fd.busy ? "Sending…" : `Forward${fd.selected.length ? " (" + fd.selected.length + ")" : ""}`}</button>
+    </div>
+  </div></div>`;
+}
+function renderMsgDialogs(){
+  let html = "";
+  const dd = state.deleteDialog;
+  if(dd){
+    const { m } = findMsg(dd.key, dd.id);
+    if(m){
+      const mine = m.sender_id === state.user.id && !m.deleted_at;
+      html += `<div class="modal-backdrop"><div class="modal-box">
+        <h3 style="margin-bottom:6px;">Delete message?</h3>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--ink-soft);">Choose how to remove it.</p>
+        ${mine ? `<button class="del-opt" data-action="del-all"><b>Delete for everyone</b><span>Removes it for everyone in this chat. They will see "This message was deleted".</span></button>` : ``}
+        <button class="del-opt" data-action="del-me"><b>Delete for me</b><span>Only removes it from your view. Everyone else still sees it.</span></button>
+        <div class="modal-actions"><button class="toggle-btn" data-action="del-cancel">Cancel</button></div>
+      </div></div>`;
+    }
+  }
+  if(state.forwardDraft) html += renderForwardDialog(state.forwardDraft);
+  return html;
 }
 
 async function openChat(partnerId, partnerName){
@@ -2194,8 +2509,8 @@ async function refreshChat(w){
     .or(`sender_id.eq.${state.user.id},recipient_id.eq.${state.user.id}`)
     .order("created_at", { ascending:true }));
   w.messages = (data||[]).filter(m =>
-    (m.sender_id===state.user.id && m.recipient_id===w.partnerId) ||
-    (m.sender_id===w.partnerId && m.recipient_id===state.user.id)
+    ((m.sender_id===state.user.id && m.recipient_id===w.partnerId) ||
+    (m.sender_id===w.partnerId && m.recipient_id===state.user.id)) && !isHiddenMsg(false, m.id)
   );
   w.loaded = true;
   if(!state.chatWindows.includes(w)) return;
@@ -2205,12 +2520,18 @@ async function refreshChat(w){
 
 async function markChatRead(w){
   if(w.isGroup) return markGroupRead(w);
-  const unread = w.messages.filter(m=>m.recipient_id===state.user.id && !m.read_at);
-  for(const m of unread){
-    m.read_at = new Date().toISOString();
-    await sb.from("direct_messages").update({ read_at: m.read_at }).eq("id", m.id);
+  const unread = w.messages.filter(m => m.recipient_id === state.user.id && !m.read_at && !m.deleted_at);
+  if(!unread.length) return;
+  const stamp = new Date().toISOString();
+  unread.forEach(m => { m.read_at = stamp; });
+  await markDmReadRemote(w.partnerId, unread);
+  await loadConversations(); render();
+}
+async function markDmReadRemote(partnerId, msgs){
+  const r = await sb.rpc("mark_chat_read", { partner: partnerId });
+  if(r && r.error && msgs){   // database without the newer function: mark one by one
+    for(const m of msgs) await sb.from("direct_messages").update({ read_at: m.read_at }).eq("id", m.id);
   }
-  if(unread.length){ await loadConversations(); render(); }
 }
 
 function closeChat(pid){
@@ -2241,30 +2562,32 @@ async function sendChatMessage(pid){
 function subscribeToMessages(){
   if(!state.user || typeof sb.channel !== "function") return;
   unsubscribeFromMessages();
+  const me = state.user.id;
   messagesChannel = sb
-    .channel("direct-messages-"+state.user.id)
-    .on("postgres_changes", {
-      event: "INSERT",
-      schema: "public",
-      table: "direct_messages",
-      filter: `recipient_id=eq.${state.user.id}`
-    }, (payload) => { handleIncomingMessage(payload.new); })
+    .channel("direct-messages-"+me)
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "direct_messages", filter: `recipient_id=eq.${me}` }, (payload) => { handleIncomingMessage(payload.new); })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "direct_messages", filter: `sender_id=eq.${me}` }, (payload) => { queueMessageUpdate(false, payload.new); })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "direct_messages", filter: `recipient_id=eq.${me}` }, (payload) => { queueMessageUpdate(false, payload.new); })
     .subscribe();
   groupsChannel = sb
-    .channel("chat-groups-"+state.user.id)
+    .channel("chat-groups-"+me)
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_group_messages" }, (payload) => { handleIncomingGroupMessage(payload.new); })
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_group_members", filter: `user_id=eq.${state.user.id}` }, async () => { await loadGroups(); render(); })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "chat_group_messages" }, (payload) => { queueMessageUpdate(true, payload.new); })
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "chat_group_members" }, (payload) => { handleMemberUpdate(payload.new); })
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_group_members", filter: `user_id=eq.${me}` }, async () => { await loadGroups(); render(); })
     .subscribe();
 }
 
 async function handleIncomingMessage(msg){
+  if(!msg) return;
+  if(state.archived.has("dm:" + msg.sender_id)){ await setArchivedRemote("dm", msg.sender_id, false); }
   const w = findChat(msg.sender_id);
   if(w){
-    if(!w.messages.some(m=>m.id===msg.id)) w.messages.push(msg);
+    if(!w.messages.some(m=>m.id===msg.id) && !isHiddenMsg(false, msg.id)) w.messages.push(msg);
     if(!w.minimized){
       render();
       msg.read_at = new Date().toISOString();
-      try{ await sb.from("direct_messages").update({ read_at: msg.read_at }).eq("id", msg.id); }catch(e){}
+      await markDmReadRemote(msg.sender_id, [msg]);
     }
   }
   await loadConversations();
@@ -2518,6 +2841,8 @@ function render(){
     + (state.toast ? `<div class="toast">${esc(state.toast)}</div>` : ``)
     + renderModal()
     + renderGroupComposer()
+    + renderMsgDialogs()
+    + renderMsgMenu()
     + renderCelebration()
     + (state.lightboxUrl ? `<div class="photo-lightbox"><img src="${esc(state.lightboxUrl)}"></div>` : ``)
     + renderGallery();
@@ -2812,6 +3137,14 @@ const ICONS = {
   "award": '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
   "chevron-up": '<path d="m18 15-6-6-6 6"/>',
   "chevron-down": '<path d="m6 9 6 6 6-6"/>',
+  "reply": '<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+  "forward": '<polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/>',
+  "trash": '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+  "archive": '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h14"/><path d="M20 8v11a2 2 0 0 1-2 2"/><path d="M10 12h4"/>',
+  "more": '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  "copy": '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  "check-check": '<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
+  "inbox": '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
   "user-plus": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
   "info": '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
   "chevron-left": '<path d="m15 18-6-6 6-6"/>',
@@ -2975,10 +3308,16 @@ function renderBottomNav(){
 
 function renderMessengerPanel(){
   const open = state.messenger.open;
+  const showArch = !!state.messenger.showArchived;
   const firstName = id => { for(const g of (state.groups || [])){ const m = g.members.find(x => x.userId === id); if(m) return m.name.split(" ")[0]; } return "Someone"; };
-  const dmRow = cv => `<div class="chat-row ${cv.unread>0?'unread':''}" data-action="open-chat" data-user="${cv.partnerId}" data-name="${esc(cv.partnerName)}">${renderAvatar(cv.partnerName, cv.partnerAvatar, 40)}<div class="chat-row-main"><div class="chat-row-name">${esc(cv.partnerName)}</div><div class="chat-row-prev">${cv.lastMessage.sender_id===state.user.id ? "You: " : ""}${msgPreview(cv.lastMessage, 48)} · ${timeAgo(cv.lastMessage.created_at)}</div></div>${cv.unread>0 ? `<span class="chat-dot"></span>` : ``}</div>`;
+  const act = (kind, id, archived) => archiveOk ? `<button class="chat-row-act" data-action="${archived ? "unarchive-conv" : "archive-conv"}" data-kind="${kind}" data-id="${esc(id)}" title="${archived ? "Move back to chats" : "Archive"}" aria-label="${archived ? "Unarchive" : "Archive"}">${icon(archived ? "inbox" : "archive",16)}</button>` : ``;
+  const dmRow = cv => `<div class="chat-row ${cv.unread>0?'unread':''}" data-action="open-chat" data-user="${cv.partnerId}" data-name="${esc(cv.partnerName)}">${renderAvatar(cv.partnerName, cv.partnerAvatar, 40)}<div class="chat-row-main"><div class="chat-row-name">${esc(cv.partnerName)}</div><div class="chat-row-prev">${cv.lastMessage.sender_id===state.user.id ? "You: " : ""}${msgPreview(cv.lastMessage, 48)} · ${timeAgo(cv.lastMessage.created_at)}</div></div>${cv.unread>0 ? `<span class="chat-dot"></span>` : ``}${act("dm", cv.partnerId, cv.archived)}</div>`;
   const personRow = p => `<div class="chat-row" data-action="open-chat" data-user="${p.id}" data-name="${esc(p.name)}">${renderAvatar(p.name, p.avatarUrl, 40)}<div class="chat-row-main"><div class="chat-row-name">${esc(p.name)}</div><div class="chat-row-prev">${p.peakCount} peak${p.peakCount!==1?'s':''} badged</div></div></div>`;
-  const groupRow = g => `<div class="chat-row ${g.unread>0?'unread':''}" data-action="open-group" data-group="${g.id}"><div class="group-avatar">${icon("users",20)}</div><div class="chat-row-main"><div class="chat-row-name">${esc(g.name)}</div><div class="chat-row-prev">${g.lastMessage ? `${g.lastMessage.sender_id===state.user.id ? "You" : esc(firstName(g.lastMessage.sender_id))}: ${msgPreview(g.lastMessage, 40)} · ${timeAgo(g.lastMessage.created_at)}` : `${g.members.length} people · no messages yet`}</div></div>${g.unread>0 ? `<span class="chat-dot"></span>` : ``}</div>`;
+  const groupRow = g => `<div class="chat-row ${g.unread>0?'unread':''}" data-action="open-group" data-group="${g.id}"><div class="group-avatar">${icon("users",20)}</div><div class="chat-row-main"><div class="chat-row-name">${esc(g.name)}</div><div class="chat-row-prev">${g.lastMessage ? `${g.lastMessage.sender_id===state.user.id ? "You" : esc(firstName(g.lastMessage.sender_id))}: ${msgPreview(g.lastMessage, 40)} · ${timeAgo(g.lastMessage.created_at)}` : `${g.members.length} people · no messages yet`}</div></div>${g.unread>0 ? `<span class="chat-dot"></span>` : ``}${act("group", g.id, g.archived)}</div>`;
+  const items = wantArchived => []
+    .concat((state.conversations||[]).filter(cv => !!cv.archived === wantArchived).map(cv => ({ t: new Date(cv.lastMessage.created_at).getTime(), html: dmRow(cv) })))
+    .concat((state.groups||[]).filter(g => !!g.archived === wantArchived).map(g => ({ t: groupActivity(g), html: groupRow(g) })))
+    .sort((a,b) => b.t - a.t);
   let body = "";
   if(open){
     const q = (state.messenger.search||"").trim().toLowerCase();
@@ -2987,22 +3326,27 @@ function renderMessengerPanel(){
       const gm = (state.groups||[]).filter(g => g.name.toLowerCase().includes(q));
       const ppl = (state.people||[]).filter(p=>p.name.toLowerCase().includes(q)).slice(0,8);
       rows = gm.map(groupRow).join("") + ppl.map(personRow).join("") || `<div class="chat-empty">No hikers or groups match "${esc(state.messenger.search)}".</div>`;
+    } else if(showArch){
+      const arch = items(true);
+      rows = arch.length ? arch.map(i => i.html).join("") : `<div class="chat-empty">Nothing archived.<br>Archive a chat to tuck it away without deleting it.</div>`;
     } else {
-      const items = []
-        .concat((state.conversations||[]).map(cv => ({ t: new Date(cv.lastMessage.created_at).getTime(), html: dmRow(cv) })))
-        .concat((state.groups||[]).map(g => ({ t: groupActivity(g), html: groupRow(g) })))
-        .sort((a,b) => b.t - a.t);
-      rows = items.length ? items.map(i => i.html).join("") : `<div class="chat-empty">No chats yet.<br>Search for a hiker above to say hello, or start a group chat to plan a climb.</div>`;
+      const main = items(false);
+      rows = main.length ? main.map(i => i.html).join("") : `<div class="chat-empty">No chats yet.<br>Search for a hiker above to say hello, or start a group chat to plan a climb.</div>`;
+      const nArch = items(true).length;
+      if(archiveOk && nArch) rows += `<button class="chat-archived-toggle" data-action="toggle-archived">${icon("inbox",15)} Archived (${nArch})</button>`;
     }
+    const topBtn = showArch && !q
+      ? `<button class="chat-newgroup" data-action="toggle-archived">${icon("chevron-left",16)} Back to chats</button>`
+      : `<button class="chat-newgroup" data-action="new-group">${icon("user-plus",16)} New group chat</button>`;
     body = `<div class="chat-panel-body">
-      <div class="chat-panel-search"><input type="text" id="messenger-search" placeholder="Search people or groups" value="${esc(state.messenger.search||"")}" autocomplete="off"></div>
-      <button class="chat-newgroup" data-action="new-group">${icon("user-plus",16)} New group chat</button>
+      <div class="chat-panel-search"><input type="text" id="messenger-search" placeholder="${showArch && !q ? "Archived chats" : "Search people or groups"}" value="${esc(state.messenger.search||"")}" autocomplete="off"></div>
+      ${topBtn}
       <div class="chat-list">${rows}</div>
     </div>`;
   }
   return `<section class="chat-panel ${open?'open':'collapsed'}">
     <header class="chat-panel-head" data-action="toggle-messenger">
-      <div class="chat-win-who">${icon("message",18)}<span>Messenger</span>${badgeCount(state.unreadMessageCount)}</div>
+      <div class="chat-win-who">${icon("message",18)}<span>${open && showArch ? "Archived" : "Messenger"}</span>${badgeCount(state.unreadMessageCount)}</div>
       <button class="chat-hbtn" data-action="toggle-messenger" title="${open?'Collapse':'Open'}">${icon(open?"chevron-down":"chevron-up",18)}</button>
     </header>${body}
   </section>`;
@@ -3011,41 +3355,71 @@ function renderMessengerPanel(){
 function renderChatWindow(w){
   const isG = !!w.isGroup;
   const g = isG ? state.groups.find(x => x.id === w.groupId) : null;
-  const key = w.partnerId;
+  const key = w.partnerId, me = state.user.id;
   const atts = w.attachments || [];
-  let msgs, unreadHere;
-  if(isG){
-    const nameOf = id => { const m = g && g.members.find(x => x.userId === id); return m ? m.name : "Former member"; };
-    let prev = null;
-    msgs = w.messages.map(m => {
-      const mine = m.sender_id === state.user.id;
-      const showName = !mine && (!prev || prev.sender_id !== m.sender_id || (new Date(m.created_at) - new Date(prev.created_at)) > 5*60000);
-      prev = m;
-      return `<div class="dm-bubble ${mine?'mine':'theirs'} ${m.photo_path?'has-img':''}">${showName ? `<div class="gm-sender">${esc(nameOf(m.sender_id))}</div>` : ``}${bubbleInner(m, key)}<div class="dm-time">${timeAgo(m.created_at)}</div></div>`;
-    }).join("") || `<div class="chat-empty">${w.loaded ? `No messages yet.<br>Say hello and start planning the climb!` : `Loading…`}</div>`;
-    unreadHere = g ? g.unread : 0;
-  } else {
-    msgs = w.messages.map(m=>`<div class="dm-bubble ${m.sender_id===state.user.id?'mine':'theirs'} ${m.photo_path?'has-img':''}">${bubbleInner(m, key)}<div class="dm-time">${timeAgo(m.created_at)}</div></div>`).join("")
-      || `<div class="chat-empty">${w.loaded ? `Say hello to ${esc(w.partnerName)}!` : `Loading…`}</div>`;
-    unreadHere = w.messages.filter(m=>m.recipient_id===state.user.id && !m.read_at).length;
+
+  // who has seen my latest message
+  let seenId = null, seenText = "";
+  if(!isG){
+    for(let i = w.messages.length - 1; i >= 0; i--){ const m = w.messages[i]; if(m.sender_id === me && m.read_at && !m.deleted_at){ seenId = m.id; seenText = `Seen ${timeAgo(m.read_at)}`; break; } }
+  } else if(g){
+    for(let i = w.messages.length - 1; i >= 0; i--){
+      const m = w.messages[i];
+      if(m.sender_id !== me || m.deleted_at) continue;
+      const seenBy = g.members.filter(x => x.userId !== me && x.lastReadAt && new Date(x.lastReadAt) >= new Date(m.created_at));
+      if(seenBy.length){
+        seenId = m.id;
+        seenText = seenBy.length >= g.members.length - 1 ? "Seen by everyone" : "Seen by " + seenBy.slice(0,3).map(x => x.name.split(" ")[0]).join(", ") + (seenBy.length > 3 ? " +" + (seenBy.length - 3) : "");
+        break;
+      }
+    }
   }
+
+  let prev = null, lastDay = "";
+  const rows = w.messages.map(m => {
+    const mine = m.sender_id === me, deleted = !!m.deleted_at;
+    const day = dayLabel(m.created_at);
+    const sep = day !== lastDay ? `<div class="chat-day"><span>${esc(day)}</span></div>` : ``;
+    lastDay = day;
+    const showName = isG && !mine && (!prev || prev.sender_id !== m.sender_id || (new Date(m.created_at) - new Date(prev.created_at)) > 5*60000);
+    prev = m;
+    let quote = "";
+    if(m.reply_to && !deleted){
+      const orig = w.messages.find(x => x.id === m.reply_to);
+      quote = orig
+        ? `<div class="dm-quote" data-action="goto-msg" data-key="${esc(key)}" data-id="${esc(orig.id)}"><b>${esc(senderName(w, orig.sender_id))}</b><span>${snippetHtml(orig, 80)}</span></div>`
+        : `<div class="dm-quote dim"><span>Original message isn't available</span></div>`;
+    }
+    const fwd = m.forwarded && !deleted ? `<div class="dm-fwd">${icon("forward",12)} Forwarded</div>` : ``;
+    const inner = deleted ? `<div class="dm-text dm-deleted">This message was deleted</div>` : bubbleInner(m, key);
+    const bubble = `<div class="dm-bubble ${mine?'mine':'theirs'} ${m.photo_path?'has-img':''} ${deleted?'deleted':''}">${showName ? `<div class="gm-sender">${esc(senderName(w, m.sender_id))}</div>` : ``}${fwd}${quote}${inner}<div class="dm-time">${timeAgo(m.created_at)}</div></div>`;
+    const more = chatToolsOk ? `<button class="dm-more" data-action="msg-more" data-key="${esc(key)}" data-id="${esc(m.id)}" aria-label="Message options" title="Options">${icon("more",16)}</button>` : ``;
+    const seen = m.id === seenId ? `<div class="dm-seen">${icon("check-check",13)} ${esc(seenText)}</div>` : ``;
+    return `${sep}<div class="dm-row ${mine?'mine':'theirs'}" data-msg-id="${esc(m.id)}">${bubble}${more}</div>${seen}`;
+  }).join("") || `<div class="chat-empty">${w.loaded ? (isG ? `No messages yet.<br>Say hello and start planning the climb!` : `Say hello to ${esc(w.partnerName)}!`) : `Loading…`}</div>`;
+
+  const unreadHere = isG ? (g ? g.unread : 0) : w.messages.filter(m => m.recipient_id === me && !m.read_at && !m.deleted_at).length;
   const title = isG ? (g ? g.name : w.partnerName) : w.partnerName;
   const who = isG
     ? `<div class="chat-win-who"><div class="group-avatar sm">${icon("users",16)}</div><div class="gw-text"><span>${esc(title)}</span><small class="gw-sub">${g ? g.members.length : "…"} people</small></div>${w.minimized ? badgeCount(unreadHere) : ``}</div>`
     : `<div class="chat-win-who">${renderAvatar(w.partnerName, w.partnerAvatar, 28)}<span>${esc(w.partnerName)}</span>${w.minimized ? badgeCount(unreadHere) : ``}</div>`;
   const infoBtn = isG ? `<button class="chat-hbtn ${w.view === "info" ? "on" : ""}" data-action="group-info" data-user="${key}" title="Group info and members" aria-label="Group info">${icon("info",18)}</button>` : ``;
+  const archBtn = archiveOk && (!isG || g) ? `<button class="chat-hbtn" data-action="archive-conv" data-kind="${isG ? "group" : "dm"}" data-id="${esc(isG ? w.groupId : w.partnerId)}" title="Archive this chat" aria-label="Archive">${icon("archive",18)}</button>` : ``;
   const showInfo = isG && w.view === "info";
+  const replybar = w.replyTo ? `<div class="chat-replybar"><div class="rb-text"><b>Replying to ${esc(w.replyTo.name)}</b><span>${w.replyTo.html}</span></div><button type="button" class="rb-x" data-action="reply-cancel" data-key="${esc(key)}" aria-label="Cancel reply">${icon("x",14)}</button></div>` : ``;
   const strip = atts.length ? `<div class="chat-attach-strip">${atts.map((a, i) => `<div class="chat-attach-thumb"><img src="${esc(a.previewUrl)}" alt="Photo to send ${i + 1}">${w.sending ? `` : `<button type="button" class="chat-attach-x" data-action="remove-chat-attachment" data-key="${key}" data-index="${i}" aria-label="Remove photo ${i + 1}">${icon("x",12)}</button>`}</div>`).join("")}</div>` : ``;
   const attachBtn = chatPhotoOk ? `<label class="chat-attach ${w.sending ? "disabled" : ""}" title="Send photos" aria-label="Send photos">${icon("image",19)}<input type="file" accept="image/*" multiple id="chat-file-${key}" data-chat="${key}"></label>` : ``;
   return `<section class="chat-win ${w.minimized?'min':''}" data-chat="${key}">
     <header class="chat-win-head" data-action="toggle-min-chat" data-user="${key}">
       ${who}
       ${infoBtn}
+      ${archBtn}
       <button class="chat-hbtn" data-action="toggle-min-chat" data-user="${key}" title="${w.minimized?'Expand':'Minimize'}">${icon("minus",18)}</button>
       <button class="chat-hbtn" data-action="close-chat" data-user="${key}" title="Close">${icon("x",18)}</button>
     </header>
-    ${w.minimized ? `` : showInfo ? renderGroupInfo(w, g) : `<div class="chat-body" data-chat-body="${key}">${msgs}</div>
+    ${w.minimized ? `` : showInfo ? renderGroupInfo(w, g) : `<div class="chat-body" data-chat-body="${key}">${rows}</div>
     ${w.sending && w.sendProgress ? `<div class="chat-sending">${esc(w.sendProgress)}</div>` : ``}
+    ${replybar}
     ${strip}
     <div class="chat-input-row">
       ${attachBtn}
@@ -3746,7 +4120,7 @@ async function submitNewPassword(){
 async function signOutUser(){
   await sb.auth.signOut();
   unsubscribeFromMessages();
-  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true;
+  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true;
   state.user = null;
   state.profile = null;
   state.hiked = new Set();
@@ -3778,6 +4152,7 @@ async function handleSignedIn(user){
   await loadLeaderboard();
   await loadFollowing();
   await loadPeople();
+  await loadMessageExtras();
   await loadConversations();
   await loadGroups();
   await refreshNotificationCount();
@@ -3788,6 +4163,7 @@ async function handleSignedIn(user){
 }
 
 app.addEventListener("input", (e)=>{
+  if(e.target.id === "fwd-search" && state.forwardDraft){ state.forwardDraft.search = e.target.value; render(); }
   if(e.target.id === "gc-name" && state.groupComposer){ state.groupComposer.name = e.target.value; }
   if(e.target.id === "gc-search" && state.groupComposer){ state.groupComposer.search = e.target.value; render(); }
   if(e.target.id && e.target.id.startsWith("gi-add-search-")){
@@ -3906,6 +4282,7 @@ app.addEventListener("keydown", (e)=>{
 });
 
 app.addEventListener("click", async (e)=>{
+  if(state.msgMenu && !e.target.closest(".msg-menu") && !e.target.closest('[data-action="msg-more"]')){ state.msgMenu = null; render(); }
   const pwEye = e.target.closest('[data-action="toggle-pw"]');
   if(pwEye){
     const pwInput = document.getElementById(pwEye.dataset.target);
@@ -3969,6 +4346,40 @@ app.addEventListener("click", async (e)=>{
     return;
   }
 
+  const msgMore = e.target.closest('[data-action="msg-more"]');
+  if(msgMore){
+    const same = state.msgMenu && state.msgMenu.id === msgMore.dataset.id;
+    if(same){ state.msgMenu = null; }
+    else {
+      const r = msgMore.getBoundingClientRect(), mine = !!msgMore.closest(".dm-row.mine");
+      state.msgMenu = { key: msgMore.dataset.key, id: msgMore.dataset.id, x: mine ? r.right : r.left, y: r.bottom, mine };
+    }
+    render(); return;
+  }
+  const mReply = e.target.closest('[data-action="msg-reply"]');
+  if(mReply){ startReply(mReply.dataset.key, mReply.dataset.id); return; }
+  const mFwd = e.target.closest('[data-action="msg-forward"]');
+  if(mFwd){ openForward(mFwd.dataset.key, mFwd.dataset.id); return; }
+  const mCopy = e.target.closest('[data-action="msg-copy"]');
+  if(mCopy){ await copyMessageText(mCopy.dataset.key, mCopy.dataset.id); return; }
+  const mDel = e.target.closest('[data-action="msg-delete"]');
+  if(mDel){ state.msgMenu = null; state.deleteDialog = { key: mDel.dataset.key, id: mDel.dataset.id }; render(); return; }
+  if(e.target.closest('[data-action="del-all"]')){ const dd = state.deleteDialog; if(dd) await deleteForEveryone(dd.key, dd.id); return; }
+  if(e.target.closest('[data-action="del-me"]')){ const dd = state.deleteDialog; if(dd) await deleteForMe(dd.key, dd.id); return; }
+  if(e.target.closest('[data-action="del-cancel"]')){ state.deleteDialog = null; render(); return; }
+  const fwdToggle = e.target.closest('[data-action="fwd-toggle"]');
+  if(fwdToggle){ toggleForwardTarget(fwdToggle.dataset.kind, fwdToggle.dataset.id, fwdToggle.dataset.name); return; }
+  if(e.target.closest('[data-action="fwd-send"]')){ await sendForward(); return; }
+  if(e.target.closest('[data-action="fwd-cancel"]')){ state.forwardDraft = null; render(); return; }
+  const replyCancel = e.target.closest('[data-action="reply-cancel"]');
+  if(replyCancel){ const rw = findChat(replyCancel.dataset.key); if(rw){ rw.replyTo = null; render(); focusChatInput(rw.partnerId); } return; }
+  const gotoMsg = e.target.closest('[data-action="goto-msg"]');
+  if(gotoMsg){ gotoMessage(gotoMsg.dataset.key, gotoMsg.dataset.id); return; }
+  const archConv = e.target.closest('[data-action="archive-conv"]');
+  if(archConv){ await archiveConversation(archConv.dataset.kind, archConv.dataset.id); return; }
+  const unarchConv = e.target.closest('[data-action="unarchive-conv"]');
+  if(unarchConv){ await unarchiveConversation(unarchConv.dataset.kind, unarchConv.dataset.id); return; }
+  if(e.target.closest('[data-action="toggle-archived"]')){ state.messenger.showArchived = !state.messenger.showArchived; state.messenger.search = ""; render(); return; }
   const rmChatAtt = e.target.closest('[data-action="remove-chat-attachment"]');
   if(rmChatAtt){ removeChatAttachment(rmChatAtt.dataset.key, parseInt(rmChatAtt.dataset.index, 10)); return; }
   const chatImg = e.target.closest('[data-action="chat-view-image"]');
@@ -4370,7 +4781,7 @@ app.addEventListener("click", async (e)=>{
     }
     if(event === "SIGNED_OUT"){
       unsubscribeFromMessages();
-      state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true;
+      state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true;
       state.user = null;
       state.profile = null;
       state.hiked = new Set();
