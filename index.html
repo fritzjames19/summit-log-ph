@@ -288,13 +288,6 @@ h1,h2,h3{font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spaci
 .post-like-btn, .post-comment-btn{background:none; border:none; cursor:pointer; font-size:13px; color:var(--ink-soft); font-family:'Inter',sans-serif; padding:4px 6px; border-radius:6px;}
 .post-like-btn:hover, .post-comment-btn:hover{background:rgba(0,0,0,0.05);}
 .post-like-btn.liked{color:var(--rust); font-weight:600;}
-.comments-list{margin-top:10px; padding-top:10px; border-top:1px solid rgba(0,0,0,0.08); display:flex; flex-direction:column; gap:6px;}
-.comment-row{font-size:12.5px; line-height:1.5;}
-.comment-row b{font-family:'Oswald',sans-serif; font-weight:600; margin-right:4px;}
-.comment-input-row{display:flex; gap:8px; margin-top:6px;}
-.comment-input-row input{flex:1; padding:8px 11px; font-size:12.5px; border:1px solid rgba(0,0,0,0.12); border-radius:var(--radius-sm); background:#fffdf4; color:var(--ink); font-family:'Inter',sans-serif;}
-.comment-input-row input:focus{border-color:var(--rust); box-shadow:0 0 0 3px rgba(181,80,46,0.12); outline:none;}
-.comment-input-row .btn{padding:7px 14px; font-size:11px;}
 /* composer photos */
 .composer-previews{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px;}
 .composer-thumb{position:relative; width:76px; height:76px; border-radius:10px; overflow:hidden; box-shadow:0 0 0 1px rgba(0,0,0,0.14); background:#e8dcb8;}
@@ -550,6 +543,43 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
 .chat-attach-x{position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; border:none; background:rgba(20,28,22,0.82); color:#fff; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;}
 .chat-sending{padding:6px 12px 0; font-size:11.5px; color:var(--ink-soft); background:var(--canvas); flex-shrink:0;}
 .chat-send:disabled{opacity:0.5; cursor:default;}
+/* ===== Comments and replies ===== */
+.cm-section{margin-top:12px; padding-top:12px; border-top:1px solid rgba(0,0,0,0.09);}
+.cm-thread{margin-bottom:14px;}
+.cm{display:flex; gap:9px; align-items:flex-start;}
+.cm-av{flex-shrink:0; cursor:pointer;}
+.cm-main{min-width:0; flex:1;}
+.cm-bubble{display:inline-block; max-width:100%; background:rgba(0,0,0,0.055); border-radius:16px; padding:8px 13px 9px;}
+.cm-head{display:flex; align-items:center; gap:6px; margin-bottom:1px;}
+.cm-name{font-family:'Oswald',sans-serif; font-size:13.5px; font-weight:600; cursor:pointer;}
+.cm-name:hover{text-decoration:underline;}
+.cm-tag{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--moss-d); background:var(--moss-tint); padding:1px 7px; border-radius:20px;}
+.cm-replying{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:600; color:var(--moss-d); margin:1px 0 2px;}
+.cm-text{font-size:14px; line-height:1.4; overflow-wrap:anywhere; white-space:pre-wrap;}
+.cm-meta{display:flex; align-items:center; flex-wrap:wrap; gap:0 14px; padding:2px 6px 0; color:var(--ink-soft);}
+.cm-time{font-size:12px;}
+.cm-act{display:inline-flex; align-items:center; gap:5px; border:none; background:none; padding:6px 0; min-height:30px; font-size:12px; font-weight:700; color:#46472f; cursor:pointer; font-family:'Inter',sans-serif;}
+.cm-act:hover{color:var(--ink);}
+.cm-act.on{color:#9c3f1f;}
+.cm-act.danger:hover{color:var(--brick);}
+.cm-replies{margin:2px 0 0 17px; padding-left:14px; border-left:2px solid rgba(0,0,0,0.1);}
+.cm-replies .cm{margin-top:8px;}
+.cm-thread-toggle, .cm-more{display:inline-flex; align-items:center; gap:6px; border:none; background:none; padding:6px 2px; min-height:30px; font-size:12.5px; font-weight:700; color:var(--moss-d); cursor:pointer; font-family:'Inter',sans-serif;}
+.cm-thread-toggle:hover, .cm-more:hover{text-decoration:underline;}
+.cm-more{margin-bottom:8px;}
+.cm-composer{margin-top:8px;}
+.cm-composer.inline{margin-top:10px;}
+.cm-row{display:flex; align-items:center; gap:9px;}
+.cm-input{flex:1; min-width:0; border:1px solid rgba(0,0,0,0.15); border-radius:20px; background:#fffdf4; padding:9px 15px; font-size:14px; color:var(--ink); font-family:'Inter',sans-serif;}
+.cm-input:focus{outline:none; border-color:var(--rust); box-shadow:0 0 0 3px rgba(181,80,46,0.12);}
+.cm-send{width:36px; height:36px; border-radius:50%; border:none; background:var(--rust); color:#fff3e9; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; padding:0;}
+.cm-send:hover{background:#9c4426;}
+.cm-send:disabled{opacity:0.5; cursor:default;}
+.cm-replychip{display:flex; align-items:center; gap:6px; margin:0 0 6px 4px; font-size:12px; color:var(--ink-soft);}
+.cm-replychip b{color:var(--ink);}
+.cm-replychip button{display:flex; align-items:center; justify-content:center; width:22px; height:22px; border:none; border-radius:50%; background:rgba(0,0,0,0.08); color:var(--ink); cursor:pointer; padding:0;}
+.cm-empty{font-size:13px; color:var(--ink-soft); text-align:center; padding:4px 0 12px;}
+@media (max-width:760px){ .cm-replies{margin-left:13px; padding-left:10px;} .cm-bubble{padding:8px 12px 9px;} }
 /* ===== Messaging tools ===== */
 .chat-day{display:flex; align-items:center; justify-content:center; margin:8px 0 2px;}
 .chat-day span{font-size:10.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); background:rgba(0,0,0,0.06); padding:3px 10px; border-radius:20px;}
@@ -732,6 +762,8 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let MOUNTAINS = []; // loaded from Supabase at runtime
 let messagesChannel = null;
 let groupsChannel = null;
+let commentReplyToOk = true;   // reply_to_comment_id column present?
+let commentLikesOk = true;     // comment_likes table present?
 
 function parseMaslNum(raw){
   const cleaned = String(raw).replace(/[~\s]/g,"").replace(/(\d),(\d)/g,"$1$2");
@@ -1184,7 +1216,7 @@ function badgeSVG(m, size){
   </svg>`;
 }
 
-let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", replyingTo:null, conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null };
+let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false };
 const app = document.getElementById("app");
 
 const HEX = {
@@ -1404,6 +1436,8 @@ async function handleModalConfirm(){
     await leaveGroup(modal.payload);
   } else if(modal.action === "remove-group-member"){
     await removeGroupMember(modal.payload, modal.extra);
+  } else if(modal.action === "delete-comment"){
+    await deleteCommentById(modal.payload, modal.extra);
   }
   state.modal = null;
   render();
@@ -1584,7 +1618,7 @@ async function loadFeed(){
   if(postIds.length){
     const likesRes = await sb.from("post_likes").select("post_id, user_id").in("post_id", postIds);
     likesData = likesRes.data || [];
-    const commentsRes = await sb.from("post_comments").select("id, post_id, user_id, content, created_at, parent_comment_id, profiles(display_name, avatar_url)").in("post_id", postIds).order("created_at", {ascending:true});
+    const commentsRes = await sb.from("post_comments").select(commentCols()).in("post_id", postIds).order("created_at", {ascending:true});
     commentsData = commentsRes.data || [];
   }
   state.feedPosts = (postsData||[]).map(p=>{
@@ -1603,10 +1637,11 @@ async function loadFeed(){
       createdAt: p.created_at,
       likeCount: likes.length,
       likedByMe: likes.some(l=>l.user_id===state.user.id),
-      comments: comments.map(c=>({ id:c.id, userId:c.user_id, authorName: c.profiles?c.profiles.display_name:"Hiker", authorAvatar: c.profiles?c.profiles.avatar_url:null, content:c.content, createdAt:c.created_at, parentId:c.parent_comment_id||null }))
+      comments: comments.map(c=>({ replyToId: c.reply_to_comment_id || null, likeCount: 0, likedByMe: false, id:c.id, userId:c.user_id, authorName: c.profiles?c.profiles.display_name:"Hiker", authorAvatar: c.profiles?c.profiles.avatar_url:null, content:c.content, createdAt:c.created_at, parentId:c.parent_comment_id||null }))
     };
   });
   state.feedLoaded = true;
+  await attachCommentLikes();
 }
 
 const MAX_POST_PHOTOS = 10;
@@ -1770,17 +1805,90 @@ async function toggleLike(postId){
   }
 }
 
-async function addComment(postId, parentId){
-  const inputId = parentId ? "reply-input-"+parentId : "comment-input-"+postId;
-  const input = document.getElementById(inputId);
-  const content = input ? input.value.trim() : "";
+function commentCols(){
+  return "id, post_id, user_id, content, created_at, parent_comment_id, profiles(display_name, avatar_url)" + (commentReplyToOk ? ", reply_to_comment_id" : "");
+}
+async function probeCommentTools(){
+  const a = await sb.from("post_comments").select("reply_to_comment_id").limit(1);
+  commentReplyToOk = !a.error;
+  const b = await sb.from("comment_likes").select("comment_id").limit(1);
+  commentLikesOk = !b.error;
+}
+async function attachCommentLikes(){
+  if(!commentLikesOk) return;
+  const ids = [];
+  state.feedPosts.forEach(p => p.comments.forEach(cm => ids.push(cm.id)));
+  if(!ids.length) return;
+  const { data, error } = await sb.from("comment_likes").select("comment_id, user_id").in("comment_id", ids);
+  if(error){ commentLikesOk = false; return; }
+  const counts = {}, mine = new Set();
+  (data || []).forEach(l => { counts[l.comment_id] = (counts[l.comment_id] || 0) + 1; if(l.user_id === state.user.id) mine.add(l.comment_id); });
+  state.feedPosts.forEach(p => p.comments.forEach(cm => { cm.likeCount = counts[cm.id] || 0; cm.likedByMe = mine.has(cm.id); }));
+}
+
+// ---- comments: drafts, replies, likes ----
+function composeFor(postId){ return state.commentCompose && state.commentCompose.postId === postId ? state.commentCompose : null; }
+function focusComment(postId){
+  const el = document.getElementById("cm-input-" + postId);
+  if(el){
+    el.focus({ preventScroll: true });
+    try{ el.setSelectionRange(el.value.length, el.value.length); }catch(err){}
+    if(el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+  }
+}
+function startCommentReply(postId, rootId, commentId, name){
+  const post = state.feedPosts.find(p => p.id === postId);
+  if(!post) return;
+  state.expandedComments.add(postId);
+  state.expandedThreads.add(rootId);
+  const tops = post.comments.filter(x => !x.parentId);
+  if(tops.length > 3 && !tops.slice(-3).some(x => x.id === rootId)) state.fullComments.add(postId);
+  state.commentCompose = { postId, rootId, replyToId: commentId, replyToName: name };
+  if(!commentReplyToOk && commentId !== rootId && !(state.commentDrafts[postId] || "").trim()) state.commentDrafts[postId] = "@" + name + " ";
+  render(); focusComment(postId);
+}
+function cancelCommentReply(postId){
+  if(composeFor(postId)) state.commentCompose = null;
+  render(); focusComment(postId);
+}
+async function submitComment(postId){
+  if(state.commentSending) return;
+  const compose = composeFor(postId);
+  const el = document.getElementById("cm-input-" + postId);
+  const content = (el ? el.value : (state.commentDrafts[postId] || "")).trim();
   if(!content) return;
-  const { data, error } = await sb.from("post_comments").insert({ post_id: postId, user_id: state.user.id, content, parent_comment_id: parentId || null }).select().single();
-  if(error){ showToast("Could not comment: "+error.message); return; }
-  const post = state.feedPosts.find(p=>p.id===postId);
-  if(post){ post.comments.push({ id:data.id, userId: state.user.id, authorName: state.profile.display_name, content: data.content, createdAt: data.created_at, parentId: data.parent_comment_id || null }); }
-  state.replyingTo = null;
+  if(content.length > 500){ showToast("Comments can be up to 500 characters."); return; }
+  state.commentDrafts[postId] = content;
+  const row = { post_id: postId, user_id: state.user.id, content, parent_comment_id: compose ? compose.rootId : null };
+  if(compose && compose.replyToId !== compose.rootId && commentReplyToOk) row.reply_to_comment_id = compose.replyToId;
+  state.commentSending = true; render();
+  let res = await sb.from("post_comments").insert(row).select().single();
+  if(res.error && "reply_to_comment_id" in row && /reply_to_comment_id/i.test(res.error.message || "")){
+    commentReplyToOk = false; delete row.reply_to_comment_id;
+    if(compose && !content.startsWith("@")) row.content = "@" + compose.replyToName + " " + content;
+    res = await sb.from("post_comments").insert(row).select().single();
+  }
+  state.commentSending = false;
+  if(res.error){ render(); showToast("Could not post your comment: " + res.error.message); return; }
+  const d = res.data, post = state.feedPosts.find(p => p.id === postId);
+  delete state.commentDrafts[postId];
+  if(compose) state.expandedThreads.add(compose.rootId);
+  state.commentCompose = null;
+  state.expandedComments.add(postId);
+  if(post) post.comments.push({ id: d.id, userId: state.user.id, authorName: state.profile.display_name, authorAvatar: state.profile.avatar_url, content: d.content, createdAt: d.created_at, parentId: d.parent_comment_id || null, replyToId: d.reply_to_comment_id || null, likeCount: 0, likedByMe: false });
   render();
+  setTimeout(() => { const n = document.querySelector('[data-comment-id="' + d.id + '"]'); if(n && n.scrollIntoView) n.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 60);
+}
+async function toggleCommentLike(postId, commentId){
+  const post = state.feedPosts.find(p => p.id === postId);
+  const cm = post && post.comments.find(x => x.id === commentId);
+  if(!cm) return;
+  const was = cm.likedByMe;
+  cm.likedByMe = !was; cm.likeCount += was ? -1 : 1; render();
+  const r = was
+    ? await sb.from("comment_likes").delete().eq("comment_id", commentId).eq("user_id", state.user.id)
+    : await sb.from("comment_likes").insert({ comment_id: commentId, user_id: state.user.id });
+  if(r.error){ cm.likedByMe = was; cm.likeCount += was ? 1 : -1; render(); showToast("Could not update your like: " + r.error.message); }
 }
 
 // ---- Follow / friends ----
@@ -2607,9 +2715,11 @@ async function deletePostById(postId){
 
 async function deleteCommentById(postId, commentId){
   const { error } = await sb.from("post_comments").delete().eq("id", commentId);
-  if(error){ showToast("Could not delete comment: "+error.message); return; }
-  const post = state.feedPosts.find(p=>p.id===postId);
-  if(post){ post.comments = post.comments.filter(c=>c.id!==commentId); }
+  if(error){ showToast("Could not delete comment: " + error.message); return; }
+  const post = state.feedPosts.find(p => p.id === postId);
+  if(post) post.comments = post.comments.filter(x => x.id !== commentId && x.parentId !== commentId);
+  const cc = state.commentCompose;
+  if(cc && (cc.rootId === commentId || cc.replyToId === commentId)) state.commentCompose = null;
   render();
 }
 
@@ -3680,21 +3790,67 @@ function renderStats(){
   </div>`;
 }
 
-function renderCommentThread(post, comment){
-  const replies = post.comments.filter(r=>r.parentId===comment.id);
-  const isReplying = state.replyingTo && state.replyingTo.postId===post.id && state.replyingTo.commentId===comment.id;
-  return `<div class="comment-row">
-    <b data-view-profile="${comment.userId}" data-profile-name="${esc(comment.authorName)}" style="cursor:pointer; text-decoration:underline; text-decoration-color:rgba(0,0,0,0.15);">${esc(comment.authorName)}</b>${esc(comment.content)}
-    ${comment.userId===state.user.id ? ` <a data-action="delete-comment" data-comment="${comment.id}" data-post="${post.id}" style="font-size:10px; color:var(--rust); margin-left:4px; cursor:pointer;">x</a>` : ` <a data-action="open-report-comment" data-comment="${comment.id}" style="font-size:10px; color:var(--ink-soft); margin-left:4px; cursor:pointer;">report</a>`}
-    <a data-action="toggle-reply" data-post="${post.id}" data-comment="${comment.id}" style="font-size:10px; color:var(--ink-soft); margin-left:6px; cursor:pointer; text-decoration:underline;">reply</a>
-    ${replies.map(r=>`<div class="reply-row" style="margin-left:20px; margin-top:5px; padding-left:8px; border-left:2px solid rgba(0,0,0,0.08);">
-      <b data-view-profile="${r.userId}" data-profile-name="${esc(r.authorName)}" style="cursor:pointer; text-decoration:underline; text-decoration-color:rgba(0,0,0,0.15);">${esc(r.authorName)}</b>${esc(r.content)}
-      ${r.userId===state.user.id ? ` <a data-action="delete-comment" data-comment="${r.id}" data-post="${post.id}" style="font-size:10px; color:var(--rust); margin-left:4px; cursor:pointer;">x</a>` : ` <a data-action="open-report-comment" data-comment="${r.id}" style="font-size:10px; color:var(--ink-soft); margin-left:4px; cursor:pointer;">report</a>`}
-    </div>`).join("")}
-    ${isReplying ? `<div class="comment-input-row" style="margin-left:20px; margin-top:6px;">
-      <input type="text" id="reply-input-${comment.id}" placeholder="Write a reply...">
-      <button class="btn" data-action="submit-reply" data-post="${post.id}" data-comment="${comment.id}">Send</button>
-    </div>` : ``}
+function renderOneComment(p, cm, isReply, root){
+  const mine = cm.userId === state.user.id;
+  const target = isReply && cm.replyToId && cm.replyToId !== root.id ? p.comments.find(x => x.id === cm.replyToId) : null;
+  const rootId = isReply ? root.id : cm.id;
+  const prof = `data-view-profile="${esc(cm.userId)}" data-profile-name="${esc(cm.authorName)}"`;
+  const like = commentLikesOk ? `<button class="cm-act ${cm.likedByMe ? "on" : ""}" data-action="cm-like" data-post="${esc(p.id)}" data-comment="${esc(cm.id)}" aria-pressed="${cm.likedByMe ? "true" : "false"}" aria-label="${cm.likedByMe ? "Unlike" : "Like"}">${HEART_ICON(cm.likedByMe)}<span>${cm.likeCount > 0 ? cm.likeCount : "Like"}</span></button>` : ``;
+  const reply = `<button class="cm-act" data-action="cm-reply" data-post="${esc(p.id)}" data-root="${esc(rootId)}" data-comment="${esc(cm.id)}" data-name="${esc(cm.authorName)}">Reply</button>`;
+  const tool = (mine || isAdmin())
+    ? `<button class="cm-act danger" data-action="cm-delete" data-post="${esc(p.id)}" data-comment="${esc(cm.id)}">Delete</button>`
+    : `<button class="cm-act" data-action="open-report-comment" data-comment="${esc(cm.id)}">Report</button>`;
+  return `<div class="cm ${isReply ? "cm-reply" : ""}" data-comment-id="${esc(cm.id)}">
+    <div class="cm-av" ${prof}>${renderAvatar(cm.authorName, cm.authorAvatar, isReply ? 28 : 34)}</div>
+    <div class="cm-main">
+      <div class="cm-bubble">
+        <div class="cm-head"><span class="cm-name" ${prof}>${esc(cm.authorName)}</span>${cm.userId === p.userId ? `<span class="cm-tag">Author</span>` : ``}</div>
+        ${target ? `<div class="cm-replying">${icon("reply",11)} ${esc(target.authorName)}</div>` : ``}
+        <div class="cm-text">${esc(cm.content)}</div>
+      </div>
+      <div class="cm-meta"><span class="cm-time">${esc(timeAgo(cm.createdAt))}</span>${like}${reply}${tool}</div>
+    </div>
+  </div>`;
+}
+function renderCommentComposer(p, inline){
+  const compose = composeFor(p.id);
+  const draft = state.commentDrafts[p.id] || "";
+  const chip = compose ? `<div class="cm-replychip">${icon("reply",12)} Replying to <b>${esc(compose.replyToName)}</b><button type="button" data-action="cm-cancel-reply" data-post="${esc(p.id)}" aria-label="Cancel reply">${icon("x",12)}</button></div>` : ``;
+  return `<div class="cm-composer ${inline ? "inline" : ""}">
+    ${chip}
+    <div class="cm-row">
+      <div class="cm-av">${renderAvatar(state.profile.display_name, state.profile.avatar_url, inline ? 28 : 34)}</div>
+      <input type="text" class="cm-input" id="cm-input-${esc(p.id)}" maxlength="500" placeholder="${compose ? "Write a reply…" : "Write a comment…"}" value="${esc(draft)}" autocomplete="off">
+      <button class="cm-send" data-action="cm-send" data-post="${esc(p.id)}" aria-label="Post" title="Post" ${state.commentSending ? "disabled" : ""}>${icon("send",16)}</button>
+    </div>
+  </div>`;
+}
+function renderCommentThread(p, root){
+  const replies = p.comments.filter(x => x.parentId === root.id);
+  const compose = composeFor(p.id);
+  const composeHere = !!(compose && compose.rootId === root.id);
+  const open = replies.length <= 2 || composeHere || state.expandedThreads.has(root.id);
+  let repliesHtml = "";
+  if(replies.length){
+    repliesHtml = open
+      ? replies.map(r => renderOneComment(p, r, true, root)).join("") + (replies.length > 2 ? `<button class="cm-thread-toggle" data-action="cm-toggle-replies" data-comment="${esc(root.id)}">${icon("chevron-up",14)} Hide replies</button>` : ``)
+      : `<button class="cm-thread-toggle" data-action="cm-toggle-replies" data-comment="${esc(root.id)}">${icon("reply",13)} View ${replies.length} replies</button>`;
+  }
+  return `<div class="cm-thread">
+    ${renderOneComment(p, root, false, root)}
+    ${(repliesHtml || composeHere) ? `<div class="cm-replies">${repliesHtml}${composeHere ? renderCommentComposer(p, true) : ``}</div>` : ``}
+  </div>`;
+}
+function renderCommentsSection(p){
+  if(!state.expandedComments.has(p.id)) return "";
+  const tops = p.comments.filter(x => !x.parentId);
+  const shown = (state.fullComments.has(p.id) || tops.length <= 3) ? tops : tops.slice(-3);
+  const hidden = tops.length - shown.length;
+  const compose = composeFor(p.id);
+  return `<div class="cm-section">
+    ${hidden > 0 ? `<button class="cm-more" data-action="cm-more-comments" data-post="${esc(p.id)}">View ${hidden} earlier comment${hidden !== 1 ? "s" : ""}</button>` : ``}
+    ${shown.length ? shown.map(x => renderCommentThread(p, x)).join("") : `<div class="cm-empty">No comments yet. Be the first to say something.</div>`}
+    ${compose ? `` : renderCommentComposer(p, false)}
   </div>`;
 }
 
@@ -3751,8 +3907,6 @@ function renderFeed(){
   }
 
   const posts = visiblePosts.map(p=>{
-    const commentsOpen = state.expandedComments.has(p.id);
-    const topLevelComments = p.comments.filter(c=>!c.parentId);
     return `<div class="post-card">
       <div class="post-head">
         <div data-view-profile="${p.userId}" data-profile-name="${esc(p.authorName)}" style="cursor:pointer;">${renderAvatar(p.authorName, p.authorAvatar, 30)}</div>
@@ -3768,15 +3922,7 @@ function renderFeed(){
         <button class="post-comment-btn" data-action="toggle-comments" data-post="${p.id}">${COMMENT_ICON()}${p.comments.length}</button>
         ${p.userId !== state.user.id ? `<button class="report-link" data-action="open-report-post" data-post="${p.id}">${icon("flag",13)} Report</button>` : ``}
       </div>
-      ${commentsOpen ? `
-        <div class="comments-list">
-          ${topLevelComments.map(c=>renderCommentThread(p, c)).join("") || `<div style="font-size:12px; color:var(--ink-soft);">No comments yet.</div>`}
-          <div class="comment-input-row">
-            <input type="text" id="comment-input-${p.id}" placeholder="Write a comment...">
-            <button class="btn" data-action="submit-comment" data-post="${p.id}">Send</button>
-          </div>
-        </div>
-      ` : ``}
+      ${renderCommentsSection(p)}
     </div>`;
   }).join("");
 
@@ -4120,7 +4266,7 @@ async function submitNewPassword(){
 async function signOutUser(){
   await sb.auth.signOut();
   unsubscribeFromMessages();
-  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true;
+  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true; state.commentDrafts = {}; state.commentCompose = null; state.expandedThreads = new Set(); state.fullComments = new Set(); state.commentSending = false; commentReplyToOk = true; commentLikesOk = true;
   state.user = null;
   state.profile = null;
   state.hiked = new Set();
@@ -4153,6 +4299,7 @@ async function handleSignedIn(user){
   await loadFollowing();
   await loadPeople();
   await loadMessageExtras();
+  await probeCommentTools();
   await loadConversations();
   await loadGroups();
   await refreshNotificationCount();
@@ -4163,6 +4310,7 @@ async function handleSignedIn(user){
 }
 
 app.addEventListener("input", (e)=>{
+  if(e.target.classList && e.target.classList.contains("cm-input")){ state.commentDrafts[e.target.id.replace("cm-input-", "")] = e.target.value; }
   if(e.target.id === "fwd-search" && state.forwardDraft){ state.forwardDraft.search = e.target.value; render(); }
   if(e.target.id === "gc-name" && state.groupComposer){ state.groupComposer.name = e.target.value; }
   if(e.target.id === "gc-search" && state.groupComposer){ state.groupComposer.search = e.target.value; render(); }
@@ -4265,15 +4413,10 @@ app.addEventListener("keydown", (e)=>{
     e.preventDefault();
     handleModalConfirm();
   }
-  if(e.key === "Enter" && e.target.id && e.target.id.startsWith("comment-input-")){
-    e.preventDefault();
-    addComment(e.target.id.replace("comment-input-",""));
-  }
-  if(e.key === "Enter" && e.target.id && e.target.id.startsWith("reply-input-")){
-    e.preventDefault();
-    if(state.replyingTo){
-      addComment(state.replyingTo.postId, state.replyingTo.commentId);
-    }
+  if(e.target.classList && e.target.classList.contains("cm-input")){
+    const cmPost = e.target.id.replace("cm-input-", "");
+    if(e.key === "Enter"){ e.preventDefault(); submitComment(cmPost); }
+    else if(e.key === "Escape" && composeFor(cmPost)){ e.preventDefault(); cancelCommentReply(cmPost); }
   }
   if(e.key === "Enter" && e.target.classList && e.target.classList.contains("chat-input")){
     e.preventDefault();
@@ -4434,6 +4577,26 @@ app.addEventListener("click", async (e)=>{
   const rmComposerPhoto = e.target.closest('[data-action="remove-composer-photo"]');
   if(rmComposerPhoto){ removeComposerPhoto(parseInt(rmComposerPhoto.dataset.index, 10)); return; }
 
+  const cmReply = e.target.closest('[data-action="cm-reply"]');
+  if(cmReply){ startCommentReply(cmReply.dataset.post, cmReply.dataset.root, cmReply.dataset.comment, cmReply.dataset.name); return; }
+  const cmCancel = e.target.closest('[data-action="cm-cancel-reply"]');
+  if(cmCancel){ cancelCommentReply(cmCancel.dataset.post); return; }
+  const cmSend = e.target.closest('[data-action="cm-send"]');
+  if(cmSend){ await submitComment(cmSend.dataset.post); return; }
+  const cmLike = e.target.closest('[data-action="cm-like"]');
+  if(cmLike){ await toggleCommentLike(cmLike.dataset.post, cmLike.dataset.comment); return; }
+  const cmToggle = e.target.closest('[data-action="cm-toggle-replies"]');
+  if(cmToggle){ const id = cmToggle.dataset.comment; if(state.expandedThreads.has(id)) state.expandedThreads.delete(id); else state.expandedThreads.add(id); render(); return; }
+  const cmMore = e.target.closest('[data-action="cm-more-comments"]');
+  if(cmMore){ state.fullComments.add(cmMore.dataset.post); render(); return; }
+  const cmDelete = e.target.closest('[data-action="cm-delete"]');
+  if(cmDelete){
+    const dp = state.feedPosts.find(p => p.id === cmDelete.dataset.post);
+    const n = dp ? dp.comments.filter(x => x.parentId === cmDelete.dataset.comment).length : 0;
+    state.modal = { kind: "confirm", message: n ? `Delete this comment and its ${n} repl${n === 1 ? "y" : "ies"}?` : "Delete this comment?", action: "delete-comment", payload: cmDelete.dataset.post, extra: cmDelete.dataset.comment, confirmLabel: "Delete" };
+    render(); return;
+  }
+
   const toggleAcct = e.target.closest('[data-action="toggle-account-menu"]');
   if(toggleAcct){ state.accountMenuOpen = !state.accountMenuOpen; render(); return; }
 
@@ -4556,23 +4719,8 @@ app.addEventListener("click", async (e)=>{
     return;
   }
 
-  const submitCommentBtn = e.target.closest('[data-action="submit-comment"]');
-  if(submitCommentBtn){ await addComment(submitCommentBtn.dataset.post); return; }
-
   const feedFilterBtn = e.target.closest('[data-action="feed-filter"]');
   if(feedFilterBtn){ state.feedFilter = feedFilterBtn.dataset.filter; render(); return; }
-
-  const toggleReplyBtn = e.target.closest('[data-action="toggle-reply"]');
-  if(toggleReplyBtn){
-    const postId = toggleReplyBtn.dataset.post, commentId = toggleReplyBtn.dataset.comment;
-    if(state.replyingTo && state.replyingTo.postId===postId && state.replyingTo.commentId===commentId) state.replyingTo = null;
-    else state.replyingTo = { postId, commentId };
-    render();
-    return;
-  }
-
-  const submitReplyBtn = e.target.closest('[data-action="submit-reply"]');
-  if(submitReplyBtn){ await addComment(submitReplyBtn.dataset.post, submitReplyBtn.dataset.comment); return; }
 
   const toggleFollowBtn = e.target.closest('[data-action="toggle-follow"]');
   if(toggleFollowBtn){ await toggleFollow(toggleFollowBtn.dataset.user); return; }
@@ -4583,9 +4731,6 @@ app.addEventListener("click", async (e)=>{
     render();
     return;
   }
-
-  const deleteCommentBtn = e.target.closest('[data-action="delete-comment"]');
-  if(deleteCommentBtn){ await deleteCommentById(deleteCommentBtn.dataset.post, deleteCommentBtn.dataset.comment); return; }
 
   const toggleBtn = e.target.closest("[data-toggle]");
   if(toggleBtn){
@@ -4781,7 +4926,7 @@ app.addEventListener("click", async (e)=>{
     }
     if(event === "SIGNED_OUT"){
       unsubscribeFromMessages();
-      state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true;
+      state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true; state.commentDrafts = {}; state.commentCompose = null; state.expandedThreads = new Set(); state.fullComments = new Set(); state.commentSending = false; commentReplyToOk = true; commentLikesOk = true;
       state.user = null;
       state.profile = null;
       state.hiked = new Set();
