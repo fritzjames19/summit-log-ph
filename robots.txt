@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fritzjames19.github.io/summit-log-ph/sitemap.xml
+Sitemap: https://summit-log-ph.vercel.app/sitemap.xml
