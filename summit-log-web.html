@@ -1019,6 +1019,39 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .del-actions .del-go:disabled{opacity:.4; cursor:not-allowed;}
 .fb-account-menu a.danger{color:#b5502e;}
 @media (max-width:600px){ .del-box{height:auto; max-height:92vh; border-radius:20px; margin:0 14px;} .legal-ov:has(.del-box){align-items:center;} }
+
+/* ===== Badge earned celebration ===== */
+.be-ov{position:fixed; inset:0; z-index:6000; display:flex; align-items:center; justify-content:center; padding:18px; background:radial-gradient(ellipse at 50% 38%, rgba(32,43,33,0.9), rgba(6,12,8,0.97) 70%); animation:be-fade .35s ease-out both; overflow:hidden;}
+@keyframes be-fade{from{opacity:0;} to{opacity:1;}}
+.be-rays{position:absolute; left:50%; top:38%; width:1500px; height:1500px; margin:-750px 0 0 -750px; background:repeating-conic-gradient(from 0deg, rgba(201,162,39,0.17) 0deg 7deg, rgba(201,162,39,0) 7deg 20deg); -webkit-mask-image:radial-gradient(circle, #000 0%, transparent 62%); mask-image:radial-gradient(circle, #000 0%, transparent 62%); animation:be-spin 60s linear infinite; pointer-events:none;}
+@keyframes be-spin{to{transform:rotate(360deg);}}
+.be-confetti{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
+.be-confetti i{position:absolute; top:-6%; border-radius:2px; opacity:0; animation:be-fall 3s ease-in both;}
+@keyframes be-fall{0%{opacity:0; transform:translate(0,0) rotate(0);} 8%{opacity:1;} 100%{opacity:0; transform:translate(var(--dx),115vh) rotate(var(--r));}}
+.be-card{position:relative; text-align:center; max-width:440px; width:100%; color:#f6eed7;}
+.be-medal-wrap{position:relative; width:220px; height:220px; margin:0 auto 18px;}
+.be-medal{position:relative; width:220px; height:220px; border-radius:50%; overflow:hidden; animation:be-drop .95s cubic-bezier(.2,.9,.3,1.15) .1s both; filter:drop-shadow(0 18px 24px rgba(0,0,0,.55));}
+.be-medal svg{display:block; width:220px; height:220px;}
+@keyframes be-drop{0%{transform:translateY(-130vh) rotate(-24deg) scale(1.5);} 55%{transform:translateY(0) rotate(5deg) scale(1);} 72%{transform:translateY(-26px) rotate(-2deg) scale(1.02);} 100%{transform:translateY(0) rotate(0) scale(1);}}
+.be-shine{position:absolute; inset:0; background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%); transform:translateX(-120%); animation:be-sweep 1.3s ease-in-out 1.05s both;}
+@keyframes be-sweep{to{transform:translateX(120%);}}
+.be-burst{position:absolute; left:50%; top:50%; width:220px; height:220px; margin:-110px 0 0 -110px; border-radius:50%; border:3px solid rgba(232,199,90,.85); opacity:0; animation:be-ring .9s ease-out .75s both;}
+@keyframes be-ring{0%{opacity:.9; transform:scale(.8);} 100%{opacity:0; transform:scale(2.6);}}
+.be-kicker{margin:0; font:600 14px 'Oswald',sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#c9a227; animation:be-up .5s ease-out 1s both;}
+.be-name{margin:6px 0 0; font-size:clamp(34px,9vw,50px); line-height:1.05; color:#f6eed7; animation:be-up .5s ease-out 1.1s both;}
+.be-meta{margin:8px 0 0; color:rgba(246,238,215,.8); font-size:15px; animation:be-up .5s ease-out 1.2s both;}
+.be-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:16px 0 0; animation:be-up .5s ease-out 1.3s both;}
+.be-chip{font:600 12.5px 'Inter',sans-serif; padding:6px 13px; border-radius:20px; background:rgba(246,238,215,.12); color:#f6eed7; border:1px solid rgba(246,238,215,.18);}
+.be-ms{margin:16px auto 0; max-width:34ch; padding:10px 14px; border-radius:14px; background:rgba(201,162,39,.16); border:1px solid rgba(201,162,39,.45); color:#f1dd9a; font-size:14px; line-height:1.45; animation:be-up .5s ease-out 1.4s both;}
+.be-ms .ico{vertical-align:-3px;}
+.be-actions{display:flex; gap:10px; justify-content:center; margin-top:24px; flex-wrap:wrap; animation:be-up .5s ease-out 1.5s both;}
+.be-actions button{display:inline-flex; align-items:center; gap:8px; font:700 14px 'Inter',sans-serif; padding:13px 24px; border-radius:14px; cursor:pointer;}
+.be-share{background:transparent; color:#f6eed7; border:1.5px solid rgba(246,238,215,.5);}
+.be-share:hover{background:rgba(246,238,215,.12);} .be-share:disabled{opacity:.5;}
+.be-go{background:#b5502e; color:#fff3e9; border:1.5px solid #b5502e;} .be-go:hover{background:#9c4426;}
+.be-err{min-height:18px; margin:12px 0 0; font-size:13px; color:#e8c75a;}
+@keyframes be-up{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .be-ov *{animation-duration:.01s !important; animation-delay:0s !important;} .be-rays,.be-confetti{display:none;} }
 /* ===== Login: animated hiker scene ===== */
 @keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
 @keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
@@ -1648,33 +1681,129 @@ function showCelebration(title, sub){
   clearTimeout(window.__celebTimer);
   window.__celebTimer = setTimeout(()=>{ state.celebration = null; render(); }, 4200);
 }
-function checkMilestones(){
+function getMilestone(){
   const milestones = [5,10,25,50,75,100];
   const count = state.hiked.size;
   if(milestones.includes(count) && !celebrated.has("count-"+count)){
-    celebrated.add("count-"+count);
-    saveCelebrated();
-    showCelebration(`${count} peaks badged!`, "Keep the streak going.");
-    return;
+    celebrated.add("count-"+count); saveCelebrated();
+    return { title: `${count} peaks badged!`, sub: "Keep the streak going." };
   }
   if(count === MOUNTAINS.length && MOUNTAINS.length > 0 && !celebrated.has("all")){
-    celebrated.add("all");
-    saveCelebrated();
-    showCelebration("Every mountain on the list!", "You've badged all of them.");
-    return;
+    celebrated.add("all"); saveCelebrated();
+    return { title: "Every mountain on the list!", sub: "You've badged all of them." };
   }
   for(const cat of GROUP_ORDER){
     const list = MOUNTAINS.filter(m => CAT(m.difficulty).label === cat);
     if(list.length === 0) continue;
     const key = "cat-"+cat;
     if(!celebrated.has(key) && list.every(m => state.hiked.has(m.id))){
-      celebrated.add(key);
-      saveCelebrated();
-      showCelebration(`All ${cat} peaks done!`, `Every ${cat.toLowerCase()} mountain, badged.`);
-      return;
+      celebrated.add(key); saveCelebrated();
+      return { title: `All ${cat} peaks done!`, sub: `Every ${cat.toLowerCase()} mountain, badged.` };
     }
   }
+  return null;
 }
+function checkMilestones(){
+  const ms = getMilestone();
+  if(ms) showCelebration(ms.title, ms.sub);
+}
+
+// ---- badge earned: full-screen moment with the medal, confetti and a share image ----
+function closeBadgeEarned(){
+  const ov = document.getElementById("badge-ov");
+  if(ov) ov.remove();
+  document.body.style.overflow = "";
+}
+function showBadgeEarned(m, milestone){
+  closeBadgeEarned();
+  closeLegal && closeLegal();
+  const c = CAT(m.difficulty);
+  const total = MOUNTAINS.filter(x => state.hiked.has(x.id)).reduce((a, x) => a + x.maslNum, 0);
+  const n = state.hiked.size;
+  const colors = ["#c9a227", "#f2e9d0", "#b5502e", "#6b8f5c", "#e8c75a", "#4f8f81"];
+  let bits = "";
+  for(let i = 0; i < 46; i++){
+    const left = Math.random()*100, delay = 0.35 + Math.random()*0.9, dur = 2.2 + Math.random()*1.6, w = 6 + Math.random()*7, rot = Math.random()*360, drift = (Math.random()-0.5)*160;
+    bits += `<i style="left:${left.toFixed(1)}%; width:${w.toFixed(1)}px; height:${(w*1.7).toFixed(1)}px; background:${colors[i % colors.length]}; animation-delay:${delay.toFixed(2)}s; animation-duration:${dur.toFixed(2)}s; --dx:${drift.toFixed(0)}px; --r:${rot.toFixed(0)}deg"></i>`;
+  }
+  const ov = document.createElement("div");
+  ov.id = "badge-ov"; ov.className = "be-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Badge earned");
+  ov.dataset.mountain = m.id;
+  ov.innerHTML = `<div class="be-rays"></div><div class="be-confetti">${bits}</div>
+  <div class="be-card">
+    <div class="be-medal-wrap"><div class="be-burst"></div><div class="be-medal">${badgeSVG(m, 220)}<span class="be-shine"></span></div></div>
+    <p class="be-kicker">Badge earned</p>
+    <h2 class="be-name">${esc(m.name)}</h2>
+    <p class="be-meta">${esc(m.maslRaw)} masl · ${esc(m.place)}</p>
+    <div class="be-chips"><span class="be-chip" style="background:${c.tint}; color:${c.dk}">${esc(m.difficulty)}</span><span class="be-chip">Peak #${n}</span><span class="be-chip">${total.toLocaleString()} masl climbed</span></div>
+    ${milestone ? `<p class="be-ms">${icon("sparkles",16)} <b>${esc(milestone.title)}</b> ${esc(milestone.sub)}</p>` : ``}
+    <div class="be-actions"><button type="button" class="be-share" data-be-share>${icon("share",16)} Share</button><button type="button" class="be-go" data-be-close>Keep climbing</button></div>
+    <p class="be-err" id="be-err"></p>
+  </div>`;
+  document.body.appendChild(ov);
+  document.body.style.overflow = "hidden";
+  try{ if(navigator.vibrate) navigator.vibrate([40, 50, 40]); }catch(e){}
+  const go = ov.querySelector(".be-go"); if(go) go.focus();
+}
+async function badgeShareImage(m){
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#1a261d"); bg.addColorStop(1, "#0d1710");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W/2, 560, 40, W/2, 560, 620); glow.addColorStop(0, "rgba(201,162,39,0.38)"); glow.addColorStop(1, "rgba(201,162,39,0)");
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(242,233,208,0.14)"; g.lineWidth = 2; g.strokeRect(40, 40, W-80, H-80);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 18 46 46" width="640" height="640">${medalMarkup(m, 640)}</svg>`;
+  const img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  g.shadowColor = "rgba(0,0,0,0.5)"; g.shadowBlur = 40; g.shadowOffsetY = 18;
+  g.drawImage(img, (W-640)/2, 200, 640, 640);
+  g.shadowColor = "transparent";
+  g.textAlign = "center";
+  g.fillStyle = "#c9a227"; g.font = "600 34px Oswald, Impact, sans-serif"; if("letterSpacing" in g) g.letterSpacing = "10px";
+  g.fillText("BADGE EARNED", W/2, 130);
+  g.fillStyle = "#f6eed7"; g.font = "700 96px Oswald, Impact, sans-serif"; if("letterSpacing" in g) g.letterSpacing = "2px";
+  let nm = m.name.toUpperCase(), sz = 96; while(g.measureText(nm).width > W - 140 && sz > 48){ sz -= 4; g.font = `700 ${sz}px Oswald, Impact, sans-serif`; }
+  g.fillText(nm, W/2, 960);
+  if("letterSpacing" in g) g.letterSpacing = "0px";
+  g.fillStyle = "rgba(246,238,215,0.82)"; g.font = "400 40px Inter, Arial, sans-serif";
+  g.fillText(`${m.maslRaw} masl · ${m.place}`.slice(0, 60), W/2, 1030);
+  g.fillStyle = "rgba(246,238,215,0.9)"; g.font = "600 36px Inter, Arial, sans-serif";
+  g.fillText(`${state.profile ? state.profile.display_name : "A hiker"} · ${state.hiked.size} peaks badged`, W/2, 1130);
+  g.fillStyle = "#e8a27f"; g.font = "600 32px Inter, Arial, sans-serif";
+  g.fillText("Summit Log PH · summit-log-ph.vercel.app", W/2, 1240);
+  return await new Promise(res => cv.toBlob(res, "image/png"));
+}
+async function shareBadge(id){
+  const m = MOUNTAINS.find(x => x.id === id); if(!m) return;
+  const err = document.getElementById("be-err"), btn = document.querySelector("[data-be-share]");
+  if(err) err.textContent = "";
+  if(btn) btn.disabled = true;
+  try{
+    try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+    const blob = await badgeShareImage(m);
+    if(!blob) throw new Error("no image");
+    const file = new File([blob], `summit-log-${m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`, { type: "image/png" });
+    const text = `I just earned the ${m.name} badge on Summit Log PH!`;
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], title: "Summit Log PH", text });
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      if(err) err.textContent = "Saved the badge picture to your downloads.";
+    }
+  }catch(e){
+    if(!(e && e.name === "AbortError") && err) err.textContent = "Could not make the share picture.";
+  }
+  if(btn) btn.disabled = false;
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-be-share],[data-be-close],#badge-ov");
+  if(!t) return;
+  if(t.hasAttribute("data-be-share")){ const ov = document.getElementById("badge-ov"); if(ov) shareBadge(ov.dataset.mountain); return; }
+  if(t.hasAttribute("data-be-close") || (t.id === "badge-ov" && e.target === t)) closeBadgeEarned();
+});
+document.addEventListener("keydown", (e) => { if(e.key === "Escape" && document.getElementById("badge-ov")) closeBadgeEarned(); });
 
 async function handleModalConfirm(){
   const modal = state.modal;
@@ -1738,7 +1867,10 @@ async function handleModalConfirm(){
     await loadLeaderboard();
     state.modal = null;
     render();
-    if(modal.action === "mark-hiked") checkMilestones();
+    if(modal.action === "mark-hiked"){
+      const mt = MOUNTAINS.find(x => x.id === modal.payload);
+      if(mt) showBadgeEarned(mt, getMilestone()); else checkMilestones();
+    }
     return;
 
   } else if(modal.action === "unmark"){
@@ -3996,6 +4128,7 @@ function authPatches(){
 }
 
 const ICONS = {
+  "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
   "shield": '<path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
   "download": '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
   "android": '<rect x="5" y="9" width="14" height="10" rx="3"/><path d="M8 9a4 4 0 0 1 8 0"/><path d="m8.5 4.5 1.3 1.6M15.5 4.5l-1.3 1.6"/><circle cx="9.5" cy="7" r=".6"/><circle cx="14.5" cy="7" r=".6"/>',
