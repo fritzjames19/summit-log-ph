@@ -771,7 +771,7 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
 .auth-hero h1{font-size:clamp(40px, 5.2vw, 76px); line-height:1.02; letter-spacing:0.01em; color:#f6eed7; text-shadow:0 2px 24px rgba(0,0,0,0.35); margin:0 0 18px; text-wrap:balance;}
 .auth-hero p{font-size:16px; line-height:1.6; color:rgba(246,238,215,0.86); max-width:46ch; margin:0 0 30px;}
 .auth-patches{display:flex; align-items:center; padding-left:6px;}
-.auth-patch{width:96px; height:96px; flex:0 0 auto; margin-left:-14px; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.45)); transition:transform .25s ease;}
+.auth-patch{flex:0 0 auto; transition:transform .25s ease;}
 .auth-patch:first-child{margin-left:0;}
 .auth-shell .onboard.auth-panel{max-width:none; margin:0; border-radius:0; border:none; display:flex; flex-direction:column; justify-content:center; padding:56px 52px; box-shadow:-30px 0 70px rgba(0,0,0,0.38);}
 .auth-tabs{display:flex; gap:4px; background:rgba(42,47,34,0.08); padding:4px; border-radius:12px; margin-bottom:30px;}
@@ -860,6 +860,14 @@ body:not(.auth-mode){
 .tl-dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:#f2e9d0; margin-right:6px; vertical-align:-1px;}
 .tl-dot.on{background:#c9a227;}
 @media (max-width:700px){ .terrain-box{aspect-ratio:3/2;} .terrain-box img{object-position:26% 50%;} .terrain-legend{font-size:10.5px; gap:10px; left:8px; bottom:8px; padding:5px 10px;} }
+
+/* ===== Medal badges ===== */
+svg.medal{display:block; overflow:visible; filter:drop-shadow(0 4px 5px rgba(0,0,0,0.45));}
+.wall-badge:hover svg.medal{filter:drop-shadow(0 8px 10px rgba(0,0,0,0.5)) brightness(1.06);}
+.auth-patch{display:block; width:104px; height:104px; margin-left:-16px;}
+.auth-patch svg{width:100%; height:100%;}
+.fb-badge-row svg.medal{filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));}
+@media (max-width:600px){ .wall-badge svg.medal{width:78px; height:78px;} }
 </style>
 </head>
 <body>
@@ -1301,33 +1309,83 @@ const ICONIC_SHAPES = {
   }
 };
 
+// ---- Medal badges: metal tier by difficulty, ribbon in the difficulty colour, embossed peak ----
+const MEDAL_METALS = {
+  "Beginner":              { k:"bronze",   rim:["#f6cfa6","#c98a52","#8a5226","#4e2a10"], face:["#e9b98a","#b97c47","#7d4a22","#45240f"], ink:"#3b1d0a" },
+  "Beginner to moderate":  { k:"silver",   rim:["#ffffff","#d9dfe2","#8f989d","#4d565b"], face:["#f1f4f5","#c3cbd0","#848d93","#4a5256"], ink:"#2c3438" },
+  "Moderate":              { k:"gold",     rim:["#fff2b8","#e6bd40","#a67b14","#5c4207"], face:["#ffe892","#d9a928","#98700f","#573e06"], ink:"#4a3406" },
+  "Moderate to difficult": { k:"rose",     rim:["#ffe3c9","#eaa57a","#b2653b","#62301a"], face:["#f8c9a4","#d98a5c","#9d5530","#58290f"], ink:"#4e220c" },
+  "Difficult":             { k:"platinum", rim:["#ffffff","#e9f0f4","#aab9c4","#566673"], face:["#f6fafc","#ccd8e0","#8d9eab","#4b5a66"], ink:"#2a3640" },
+  "Very difficult":        { k:"obsidian", rim:["#fff2b8","#e6bd40","#a67b14","#5c4207"], face:["#6b6b78","#3c3c47","#1b1b22","#08080b"], ink:"#e6bd40", dark:true }
+};
+function medalMarkup(m, size){
+  const c = CAT_HEX(m.difficulty);
+  const t = MEDAL_METALS[CAT(m.difficulty).label] || MEDAL_METALS["Beginner"];
+  const k = t.k, rc = c.fill.replace("#","");
+  const globalMax = Math.max(...MOUNTAINS.map(x=>x.maslNum), m.maslNum, 1);
+  const hFrac = 0.35 + 0.65 * Math.sqrt(m.maslNum / globalMax);
+  const iconic = (typeof ICONIC_SHAPES !== "undefined") ? ICONIC_SHAPES[m.legacyId] : null;
+  let path, snow = "";
+  if(iconic){ path = iconic.path; }
+  else {
+    const baseY = 46, topY = baseY - hFrac*30, midY = baseY - hFrac*20;
+    const jitter = (hashId(m.id+m.name) % 9) - 4, midX = 32 + jitter;
+    path = `M8 ${baseY} L${(midX-10).toFixed(1)} ${midY.toFixed(1)} L${midX} ${topY.toFixed(1)} L${(midX+10).toFixed(1)} ${midY.toFixed(1)} L56 ${baseY} Z`;
+    if(m.maslNum >= 2500) snow = `<path d="M${midX-4.2} ${(topY+5.2).toFixed(1)} L${midX} ${topY.toFixed(1)} L${midX+4.2} ${(topY+5.2).toFixed(1)} L${midX+1.6} ${(topY+4).toFixed(1)} L${midX} ${(topY+6).toFixed(1)} L${midX-1.6} ${(topY+4).toFixed(1)} Z" fill="#fffdf4"/>`;
+  }
+  const nums = (path.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  let px = 32, py = 46;
+  for(let i = 0; i + 1 < nums.length; i += 2){ if(nums[i+1] < py){ py = nums[i+1]; px = nums[i]; } }
+  const hh = (46 - py) * (iconic ? hFrac : 1), pyy = iconic ? 46 - hh : py;
+  py = pyy;
+  const capH = Math.max(4, hh*0.36), fr = 1;
+  const capPoly = m.maslNum >= 2500 ? `<polygon points="${px.toFixed(1)},${(py-1).toFixed(1)} ${(px-capH*0.8).toFixed(1)},${(py+capH).toFixed(1)} ${(px-capH*0.35).toFixed(1)},${(py+capH*0.7).toFixed(1)} ${px.toFixed(1)},${(py+capH*1.05).toFixed(1)} ${(px+capH*0.4).toFixed(1)},${(py+capH*0.7).toFixed(1)} ${(px+capH*0.85).toFixed(1)},${(py+capH).toFixed(1)}" fill="#fffdf4"/>` : ``;
+  const uid = k + "-" + String(m.id || m.name).replace(/[^a-zA-Z0-9]/g, "");
+  const place = `translate(32,47) scale(0.5) translate(-32,-46) translate(32,46) scale(1,${iconic ? hFrac.toFixed(3) : 1}) translate(-32,-46)`;
+  const beads = (size||52) >= 60 ? Array.from({length:28}, (_, i) => { const a = i/28*6.2832; return `<circle cx="${(32+20.5*Math.cos(a)).toFixed(2)}" cy="${(41+20.5*Math.sin(a)).toFixed(2)}" r="0.55" fill="${t.rim[0]}" opacity="0.85"/>`; }).join("") : "";
+  const g = (id, inner) => `<linearGradient id="${id}-${k}" x1="0" y1="0" x2="1" y2="1">${inner}</linearGradient>`;
+  const stops = (arr, offs) => arr.map((col, i) => `<stop offset="${offs[i]}" stop-color="${col}"/>`).join("");
+  return `<defs>
+    ${g("mr", stops([t.rim[0], t.rim[1], t.rim[2], t.rim[1], t.rim[3]], [0, 0.3, 0.55, 0.8, 1]))}
+    <linearGradient id="mb-${k}" x1="1" y1="1" x2="0" y2="0">${stops([t.rim[0], t.rim[1], t.rim[2], t.rim[3]], [0, 0.3, 0.7, 1])}</linearGradient>
+    <radialGradient id="mf-${k}" cx="0.36" cy="0.3" r="0.9">${stops([t.face[0], t.face[1], t.face[2], t.face[3]], [0, 0.45, 0.85, 1])}</radialGradient>
+    <linearGradient id="mm-${k}" x1="0" y1="0" x2="0.3" y2="1">${stops(t.dark ? ["#f6e08a","#d6a92c","#8a640f"] : [t.face[2], t.face[3], t.face[3]], [0, 0.55, 1])}</linearGradient>
+    <linearGradient id="mg-${k}" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.38" stop-color="#fff" stop-opacity="0.08"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></linearGradient>
+  </defs>
+  <g>
+    <circle cx="32" cy="41" r="21.9" fill="url(#mr-${k})" stroke="${t.rim[3]}" stroke-width="0.7"/>
+    ${beads}
+    <circle cx="32" cy="41" r="19.2" fill="url(#mb-${k})" stroke="rgba(0,0,0,0.3)" stroke-width="0.4"/>
+    <circle cx="32" cy="41" r="17.2" fill="url(#mf-${k})" stroke="rgba(0,0,0,0.45)" stroke-width="0.5"/>
+    <clipPath id="mc-${uid}"><circle cx="32" cy="41" r="17.1"/></clipPath>
+    <g clip-path="url(#mc-${uid})">
+      <ellipse cx="32" cy="48.5" rx="16" ry="2.4" fill="rgba(0,0,0,0.35)"/>
+      <g transform="${place}">
+        <clipPath id="ms-${uid}"><path d="${path}"/></clipPath>
+        <path d="${path}" fill="${c.fill}"/>
+        <g clip-path="url(#ms-${uid})">
+          <polygon points="${px.toFixed(1)},${py.toFixed(1)} -10,70 ${(px-3).toFixed(1)},70" fill="#fff" fill-opacity="0.26"/>
+          <polygon points="${px.toFixed(1)},${py.toFixed(1)} ${(px+9).toFixed(1)},70 ${(px-3).toFixed(1)},70" fill="#000" fill-opacity="0.12"/>
+          <polygon points="${px.toFixed(1)},${py.toFixed(1)} 90,${(py+22).toFixed(1)} 90,70 ${(px+9).toFixed(1)},70" fill="#000" fill-opacity="0.42"/>
+          ${capPoly}
+        </g>
+        <path d="${path}" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="0.7" stroke-linejoin="round"/>
+        <g>
+          <polygon points="${(px-18).toFixed(1)},46 ${(px-18+9*fr).toFixed(1)},${(46-11*fr).toFixed(1)} ${(px-18+20*fr).toFixed(1)},46" fill="${c.fill}"/>
+          <polygon points="${(px-18).toFixed(1)},46 ${(px-18+9*fr).toFixed(1)},${(46-11*fr).toFixed(1)} ${(px-18+9*fr-2).toFixed(1)},46" fill="#fff" fill-opacity="0.26"/>
+          <polygon points="${(px-18+9*fr).toFixed(1)},${(46-11*fr).toFixed(1)} ${(px-18+20*fr).toFixed(1)},46 ${(px-18+9*fr+4).toFixed(1)},46" fill="#000" fill-opacity="0.42"/>
+          <polygon points="${(px-18).toFixed(1)},46 ${(px-18+9*fr).toFixed(1)},${(46-11*fr).toFixed(1)} ${(px-18+20*fr).toFixed(1)},46" fill="none" stroke="rgba(0,0,0,0.4)" stroke-width="0.6" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+    <text x="32" y="54.7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" font-weight="700" fill="#fff" fill-opacity="0.45">${m.maslNum}</text>
+    <text x="32" y="54.2" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.6" font-weight="700" fill="${t.ink}">${m.maslNum}</text>
+    <circle cx="32" cy="41" r="21.9" fill="url(#mg-${k})"/>
+  </g>`;
+}
 function badgeSVG(m, size){
   size = size || 52;
-  const c = CAT(m.difficulty);
-  const globalMax = Math.max(...MOUNTAINS.map(x=>x.maslNum), 1);
-  const hFrac = 0.35 + 0.65 * Math.sqrt(m.maslNum / globalMax);
-  const baseY = 46;
-  const iconic = ICONIC_SHAPES[m.legacyId];
-  let shapeMarkup;
-  if(iconic){
-    const extra = iconic.extra ? iconic.extra.replace(/CURRENT_DK/g, c.dk).replace(/CURRENT_FILL/g, c.fill) : "";
-    shapeMarkup = `<g transform="translate(32,${baseY}) scale(1,${hFrac.toFixed(3)}) translate(-32,-${baseY})">
-      <path d="${iconic.path}" style="fill:${c.fill}; stroke:${c.dk}; stroke-width:1"/>
-      ${extra}
-    </g>`;
-  } else {
-    const topY = baseY - hFrac*30, midY = baseY - hFrac*20;
-    const jitter = (hashId(m.id+m.name) % 9) - 4;
-    const midX = 32 + jitter, leftX = 8, rightX = 56;
-    const snow = m.maslNum >= 2500;
-    shapeMarkup = `<path d="M${leftX} ${baseY} L${(midX-10).toFixed(1)} ${midY.toFixed(1)} L${midX} ${topY.toFixed(1)} L${(midX+10).toFixed(1)} ${midY.toFixed(1)} L${rightX} ${baseY} Z" style="fill:${c.fill}; stroke:${c.dk}; stroke-width:1"/>
-    ${snow ? `<path d="M${midX-4} ${(topY+5).toFixed(1)} L${midX} ${topY.toFixed(1)} L${midX+4} ${(topY+5).toFixed(1)} Z" style="fill:#f2e9d0"/>` : ``}`;
-  }
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
-    <circle cx="32" cy="32" r="29" style="fill:var(--canvas); stroke:${c.fill}; stroke-width:4"/>
-    ${shapeMarkup}
-    <text x="32" y="58" text-anchor="middle" style="font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:600; fill:${c.dk};">${m.maslNum}</text>
-  </svg>`;
+  return `<svg class="medal" width="${size}" height="${size}" viewBox="9 18 46 46" aria-hidden="true">${medalMarkup(m, size)}</svg>`;
 }
 
 let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{} };
@@ -1351,33 +1409,9 @@ function CAT_HEX(diff){
 function truncateName(s, n){ return s.length > n ? s.slice(0, n-1)+"…" : s; }
 
 function exportBadgeGroup(m, cx, cy){
-  const c = CAT_HEX(m.difficulty);
-  const globalMax = Math.max(...MOUNTAINS.map(x=>x.maslNum), 1);
-  const hFrac = 0.35 + 0.65 * Math.sqrt(m.maslNum / globalMax);
-  const r = 46;
-  const iconic = ICONIC_SHAPES[m.legacyId];
-  let shapeMarkup;
-  if(iconic){
-    const k = r/29;
-    const extra = iconic.extra ? iconic.extra.replace(/CURRENT_DK/g, c.dk).replace(/CURRENT_FILL/g, c.fill) : "";
-    shapeMarkup = `<g transform="translate(${cx},${cy}) scale(${k.toFixed(3)}) translate(-32,-32)">
-      <g transform="translate(32,46) scale(1,${hFrac.toFixed(3)}) translate(-32,-46)">
-        <path d="${iconic.path}" fill="${c.fill}" stroke="${c.dk}" stroke-width="1"/>
-        ${extra}
-      </g>
-    </g>`;
-  } else {
-    const baseY = cy+30, topY = cy+30-hFrac*46, midY = cy+30-hFrac*30;
-    const jitter = (hashId(m.id+m.name) % 13) - 6;
-    const midX = cx+jitter, leftX = cx-40, rightX = cx+40;
-    const snow = m.maslNum >= 2500;
-    shapeMarkup = `<path d="M${leftX} ${baseY} L${(midX-16).toFixed(1)} ${midY.toFixed(1)} L${midX.toFixed(1)} ${topY.toFixed(1)} L${(midX+16).toFixed(1)} ${midY.toFixed(1)} L${rightX} ${baseY} Z" fill="${c.fill}" stroke="${c.dk}" stroke-width="1.5"/>
-    ${snow ? `<path d="M${(midX-6).toFixed(1)} ${(topY+8).toFixed(1)} L${midX.toFixed(1)} ${topY.toFixed(1)} L${(midX+6).toFixed(1)} ${(topY+8).toFixed(1)} Z" fill="#f2e9d0"/>` : ``}`;
-  }
+  const sc = 2;
   return `
-  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${HEX.canvas}" stroke="${c.fill}" stroke-width="6"/>
-  ${shapeMarkup}
-  <text x="${cx}" y="${cy+42}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${c.dk}">${m.maslNum}</text>
+  <g transform="translate(${cx - 32*sc},${cy - 41*sc}) scale(${sc})">${medalMarkup(m, 64)}</g>
   <text x="${cx}" y="${cy+70}" text-anchor="middle" font-family="Oswald, sans-serif" font-size="13" font-weight="600" fill="${HEX.canvas}">${esc(truncateName(m.name,18))}</text>`;
 }
 
@@ -3038,7 +3072,7 @@ function renderProfile(){
   <div class="wall-grid" style="margin-top:10px;">
     ${done.map(m=>`
       <div class="wall-badge">
-        ${badgeSVG(m, 84)}
+        ${badgeSVG(m, 92)}
         <div class="wall-name">${esc(m.name)}</div>
         <div class="wall-place">${esc(m.place)}</div>
       </div>
@@ -3457,20 +3491,12 @@ function renderAuthInner(){
 
 function authPatches(){
   const P = [
-    {n:"Mt. Batulao", m:811,  c:"var(--teal)", d:"var(--teal-d)", r:-9},
-    {n:"Mt. Pinatubo", m:1486, c:"var(--moss)", d:"var(--moss-d)", r:5},
-    {n:"Mt. Pulag", m:2922, c:"var(--gold)", d:"var(--gold-d)", r:-4},
-    {n:"Mt. Apo", m:2954, c:"var(--rust)", d:"var(--rust-d)", r:8}
+    {id:"a1", name:"Mt. Batulao",  maslNum:811,  difficulty:"Beginner to moderate", r:-8},
+    {id:"a2", name:"Mt. Pinatubo", maslNum:1486, difficulty:"Beginner", r:5},
+    {id:"a3", name:"Mt. Pulag",    maslNum:2922, difficulty:"Moderate", legacyId:"m1", r:-4},
+    {id:"a4", name:"Mt. Apo",      maslNum:2954, difficulty:"Difficult", legacyId:"m0", r:7}
   ];
-  return P.map(p => {
-    const h = 12 + 24 * (p.m / 3000);
-    const py = 46 - h;
-    return `<svg class="auth-patch" viewBox="0 0 64 64" style="transform:rotate(${p.r}deg)" role="img" aria-label="${p.n}">
-      <circle cx="32" cy="32" r="29" fill="#f2e9d0" stroke="${p.c}" stroke-width="4"/>
-      <path d="M12 46 L${(26 - h/6).toFixed(1)} ${(py+8).toFixed(1)} L33 ${(py+14).toFixed(1)} L40 ${py.toFixed(1)} L52 46 Z" fill="${p.c}" stroke="${p.d}" stroke-width="1" stroke-linejoin="round"/>
-      <text x="32" y="55.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#2a2f22">${p.m}</text>
-    </svg>`;
-  }).join("");
+  return P.map(p => `<span class="auth-patch" style="transform:rotate(${p.r}deg)" role="img" aria-label="${p.name}">${badgeSVG(p, 104)}</span>`).join("");
 }
 
 const ICONS = {
@@ -4366,7 +4392,7 @@ function renderWall(){
   <div class="wall-grid">
     ${done.map(m=>`
       <div class="wall-badge">
-        ${badgeSVG(m, 84)}
+        ${badgeSVG(m, 92)}
         <div class="wall-name">${esc(m.name)}</div>
         <div class="wall-place">${esc(m.place)}</div>
       </div>
