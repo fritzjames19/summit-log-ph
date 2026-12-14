@@ -1215,6 +1215,49 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .card.editing .edit-actions .toggle-btn:hover{background:rgba(42,47,34,0.07);}
 .modal-box select, .edit-field select{appearance:none; -webkit-appearance:none; padding-right:38px; background-color:#fffdf5; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232a2f22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center;}
 .card.editing p.fine{font-size:12.5px; line-height:1.55; color:#5b5c47; margin:4px 0 14px;}
+
+/* ===== Profile header, empty states, notifications ===== */
+.profile-card{border-radius:26px; box-shadow:0 24px 50px -28px rgba(0,0,0,0.7);}
+.profile-cover::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(180deg, rgba(38,51,35,0), var(--bg-raised)); pointer-events:none; z-index:1;}
+.profile-avatar .avatar-img, .profile-avatar .avatar-fallback{box-shadow:0 0 0 2px rgba(201,162,39,0.55), 0 12px 26px -8px rgba(0,0,0,0.6);}
+.profile-id-text h3{font-size:30px; letter-spacing:0.02em; color:#f6eed7;}
+.pf-chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0;}
+.pf-chips span{font-size:13px; color:rgba(242,233,208,0.72); padding:6px 13px; border-radius:20px; background:rgba(242,233,208,0.08); border:1px solid rgba(242,233,208,0.1);}
+.pf-chips b{font:700 14px 'JetBrains Mono',monospace; color:#f6eed7; margin-right:3px;}
+.profile-id-text .streak-line{display:inline-flex; align-items:center; gap:6px; margin:12px 0 0; padding:5px 12px; border-radius:20px; background:rgba(201,162,39,0.16); border:1px solid rgba(201,162,39,0.4); color:#f1dd9a; font-size:12.5px; font-weight:600;}
+.wall-actions .btn, .wall-actions .toggle-btn{border-radius:14px; padding:11px 22px; font:700 13px 'Inter',sans-serif; text-transform:none; letter-spacing:0;}
+.wall-actions .btn{background:var(--rust); color:#fff3e9; box-shadow:0 6px 16px -6px rgba(181,80,46,0.7);}
+.wall-actions .toggle-btn{background:transparent; border:1.5px solid rgba(242,233,208,0.4); color:#f2e9d0;}
+.wall-actions .toggle-btn:hover{background:rgba(242,233,208,0.1);}
+@media (max-width:600px){ .profile-id-text h3{font-size:25px;} .profile-id-text{padding-top:50px;} }
+.es{display:flex; flex-direction:column; align-items:center; text-align:center; padding:46px 24px; margin:18px 0; border:1.5px dashed rgba(242,233,208,0.2); border-radius:24px; background:rgba(242,233,208,0.04);}
+.es-ico{width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#c9a227; background:rgba(201,162,39,0.13); border:1px solid rgba(201,162,39,0.35); margin-bottom:16px;}
+.es-title{margin:0 0 6px; font-size:19px; color:#f6eed7; text-transform:none; letter-spacing:0; font-family:'Inter',sans-serif; font-weight:700;}
+.es-text{margin:0 0 18px; font-size:14px; line-height:1.55; color:rgba(242,233,208,0.68); max-width:36ch;}
+.es-text:last-child{margin-bottom:0;}
+.es-btn{display:inline-block; padding:11px 22px; border-radius:14px; background:var(--rust); color:#fff3e9; font:700 13.5px 'Inter',sans-serif; cursor:pointer; text-decoration:none; box-shadow:0 6px 16px -6px rgba(181,80,46,0.7);}
+.es-btn:hover{background:#9c4426;}
+.fb-notif-wrap{position:relative;}
+.fb-icon-btn.active{background:rgba(242,233,208,0.16);}
+.notif-menu{position:absolute; right:-70px; top:50px; width:380px; max-width:calc(100vw - 20px); max-height:min(540px, 80vh); display:flex; flex-direction:column; background:#1c2720; border:1px solid rgba(242,233,208,0.14); border-radius:20px; box-shadow:0 26px 60px -14px rgba(0,0,0,0.75); z-index:62; overflow:hidden; color:#f2e9d0; animation:modal-in .2s ease-out;}
+.notif-head{padding:16px 18px 12px; font:700 18px 'Inter',sans-serif; border-bottom:1px solid rgba(242,233,208,0.09); color:#f6eed7;}
+.notif-list{overflow-y:auto; padding:6px;}
+.notif-item{display:flex; align-items:flex-start; gap:12px; padding:11px 12px; border-radius:14px; cursor:pointer; position:relative;}
+.notif-item:hover{background:rgba(242,233,208,0.08);}
+.notif-item.fresh{background:rgba(181,80,46,0.13);}
+.notif-av{position:relative; flex:0 0 auto;}
+.notif-kind{position:absolute; right:-3px; bottom:-3px; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; border:2px solid #1c2720;}
+.notif-kind.k-like{background:#c4492a;} .notif-kind.k-comment{background:#4f8f81;} .notif-kind.k-follow{background:#6b8f5c;}
+.notif-body{min-width:0; flex:1;}
+.notif-text{font-size:14px; line-height:1.4; color:#f2e9d0;} .notif-text b{color:#fff;}
+.notif-sub{font-size:13px; color:rgba(242,233,208,0.62); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.notif-time{font-size:12px; color:rgba(242,233,208,0.5); margin-top:3px;}
+.notif-dot{width:10px; height:10px; border-radius:50%; background:#e0673a; margin-top:6px; flex:0 0 auto;}
+.notif-empty{display:flex; flex-direction:column; align-items:center; gap:6px; padding:40px 24px; text-align:center; color:rgba(242,233,208,0.62); font-size:13.5px;}
+.notif-empty b{color:#f6eed7; font-size:15px; margin-top:6px;}
+@media (max-width:760px){ .notif-menu{position:fixed; left:10px; right:10px; top:62px; width:auto; max-width:none;} .fb-notif-wrap{position:static;} }
+.fb-topbar{z-index:80;}
+.profile-id{position:relative; z-index:2;}
 /* ===== Login: animated hiker scene ===== */
 @keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
 @keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
@@ -3567,8 +3610,7 @@ function renderProfile(){
       <div class="profile-avatar">${renderAvatar(vp.displayName, vp.avatarUrl, 96)}</div>
       <div class="profile-id-text">
         <h3>${esc(vp.displayName)}</h3>
-        <p>${done.length} peak${done.length!==1?'s':''} badged · ${totalElev.toLocaleString()} masl climbed total</p>
-        <p>${vp.followerCount} follower${vp.followerCount!==1?'s':''} · ${vp.followingCount} following</p>
+        <div class="pf-chips"><span><b>${done.length}</b> peak${done.length!==1?'s':''}</span><span><b>${totalElev.toLocaleString()}</b> masl</span><span><b>${vp.followerCount}</b> follower${vp.followerCount!==1?'s':''}</span><span><b>${vp.followingCount}</b> following</span></div>
         ${streak > 0 ? `<p class="streak-line">${icon("flame",15)} ${streak}-week climbing streak</p>` : ``}
         ${!isMe ? `<div class="wall-actions">
           <button class="btn" data-action="toggle-follow" data-user="${vp.userId}">${state.following.has(vp.userId) ? icon("check",14)+" Following" : "Follow"}</button>
@@ -3577,7 +3619,7 @@ function renderProfile(){
       </div>
     </div>
   </div>
-  ${done.length === 0 ? `<div class="empty">${isMe ? "No badges yet." : esc(vp.displayName)+" hasn't badged a peak yet."}</div>` : `
+  ${done.length === 0 ? (isMe ? emptyState("trophy", "No badges yet", "Mark a mountain as hiked to earn your first medal.", `<a class="es-btn" data-tab="log">Go to My Trails</a>`) : emptyState("mountain", vp.displayName + " hasn't badged a peak yet", "Their medals will show up here once they log a climb.")) : `
   ${renderProfileSummary(vp, done, totalElev, streak)}
   <h3 style="margin:26px 0 4px;">Earned badges</h3>
   <div class="wall-grid" style="margin-top:10px;">
@@ -3765,7 +3807,7 @@ function renderPeople(){
     <input type="text" id="people-search" placeholder="Search by name" value="${esc(state.peopleSearch||"")}">
   </div>
   <div class="rk-filters"><div class="rk-pills" role="group" aria-label="Sort">${pill("peaks", "Most peaks")}${pill("new", "Newest")}${pill("az", "A to Z")}</div></div>
-  ${list.length===0 ? `<div class="empty">${q ? `No one matches "${esc(state.peopleSearch)}".` : "No other hikers here yet — invite some friends!"}</div>` : `
+  ${list.length===0 ? (q ? emptyState("search", `No one matches "${state.peopleSearch}"`, "Check the spelling or try a shorter name.") : emptyState("users", "No other hikers here yet", "Invite your hiking friends so you can follow each other's climbs.")) : `
   <div class="pp-grid">
     ${sorted.map(p=>`
       <div class="pp-card">
@@ -4130,6 +4172,72 @@ document.addEventListener("click", (e) => {
   else state.peopleSort = t.getAttribute("data-people-sort");
   render();
 });
+
+function emptyState(ico, title, text, cta){
+  return `<div class="es"><div class="es-ico">${icon(ico, 26)}</div><h4 class="es-title">${esc(title)}</h4><p class="es-text">${esc(text)}</p>${cta || ""}</div>`;
+}
+const notif = { open:false, items:[], loading:false, since:null };
+async function loadNotifications(){
+  if(!state.user) return;
+  notif.loading = true; render();
+  const me = state.user.id;
+  const items = [];
+  try{
+    const mp = await sb.from("posts").select("id, content").eq("user_id", me).order("created_at", { ascending:false }).limit(200);
+    const ids = (mp.data || []).map(p => p.id), pc = {};
+    (mp.data || []).forEach(p => { pc[p.id] = p.content || ""; });
+    let likes = [], comments = [];
+    if(ids.length){
+      const l = await sb.from("post_likes").select("user_id, post_id, created_at").in("post_id", ids).neq("user_id", me).order("created_at", { ascending:false }).limit(25);
+      const c = await sb.from("post_comments").select("id, user_id, post_id, content, created_at").in("post_id", ids).neq("user_id", me).order("created_at", { ascending:false }).limit(25);
+      likes = l.data || []; comments = c.data || [];
+    }
+    const f = await sb.from("follows").select("follower_id, created_at").eq("following_id", me).order("created_at", { ascending:false }).limit(15);
+    const follows = f.data || [];
+    const uids = [...new Set(likes.map(x => x.user_id).concat(comments.map(x => x.user_id), follows.map(x => x.follower_id)))];
+    const nm = {};
+    if(uids.length){ const pr = await sb.from("profiles").select("id, display_name, avatar_url").in("id", uids); (pr.data || []).forEach(p => { nm[p.id] = p; }); }
+    const who = id => nm[id] || { display_name:"A hiker", avatar_url:null };
+    likes.forEach(x => items.push({ type:"like", t:new Date(x.created_at).getTime(), uid:x.user_id, who:who(x.user_id), snippet:pc[x.post_id] || "" }));
+    comments.forEach(x => items.push({ type:"comment", t:new Date(x.created_at).getTime(), uid:x.user_id, who:who(x.user_id), snippet:x.content || "" }));
+    follows.forEach(x => items.push({ type:"follow", t:new Date(x.created_at).getTime(), uid:x.follower_id, who:who(x.follower_id), snippet:"" }));
+    items.sort((a, b) => b.t - a.t);
+  }catch(e){}
+  notif.items = items.slice(0, 25); notif.loading = false; render();
+}
+async function openNotifs(){
+  notif.open = true; notif.since = state.lastSeenNotifications || null; state.accountMenuOpen = false;
+  await loadNotifications();
+  await markNotificationsSeen();
+  render();
+}
+function renderNotifMenu(){
+  const snip = t => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > 70 ? t.slice(0, 70) + "…" : t; };
+  const rows = notif.items.map(it => {
+    const fresh = !notif.since || it.t > new Date(notif.since).getTime();
+    const link = it.type === "follow" ? `data-view-profile="${it.uid}" data-profile-name="${esc(it.who.display_name)}"` : `data-tab="feed"`;
+    const text = it.type === "like" ? `<b>${esc(it.who.display_name)}</b> liked your post`
+      : it.type === "comment" ? `<b>${esc(it.who.display_name)}</b> commented on your post`
+      : `<b>${esc(it.who.display_name)}</b> started following you`;
+    const sub = it.type === "like" ? (it.snippet ? `“${esc(snip(it.snippet))}”` : "") : it.type === "comment" ? `“${esc(snip(it.snippet))}”` : "";
+    const ico = it.type === "like" ? "heart" : it.type === "comment" ? "message" : "user-plus";
+    return `<div class="notif-item ${fresh ? "fresh" : ""}" ${link}>
+      <div class="notif-av">${renderAvatar(it.who.display_name, it.who.avatar_url, 42)}<span class="notif-kind k-${it.type}">${icon(ico, 11)}</span></div>
+      <div class="notif-body"><div class="notif-text">${text}</div>${sub ? `<div class="notif-sub">${sub}</div>` : ``}<div class="notif-time">${timeAgo(new Date(it.t).toISOString())}</div></div>
+      ${fresh ? `<span class="notif-dot" aria-label="New"></span>` : ``}</div>`;
+  }).join("");
+  const body = notif.loading && !notif.items.length ? `<div class="notif-empty">Loading…</div>`
+    : rows || `<div class="notif-empty">${icon("bell", 24)}<b>You're all caught up</b><span>Likes, comments and new followers will show up here.</span></div>`;
+  return `<div class="fb-menu-backdrop" data-notif-close></div>
+  <div class="notif-menu" role="dialog" aria-label="Notifications"><div class="notif-head">Notifications</div><div class="notif-list">${body}</div></div>`;
+}
+document.addEventListener("click", (e) => {
+  if(!e.target.closest) return;
+  if(e.target.closest("[data-action='toggle-notifs']")){ if(notif.open){ notif.open = false; render(); } else { openNotifs(); } return; }
+  if(e.target.closest("[data-notif-close]")){ notif.open = false; render(); return; }
+  if(notif.open && e.target.closest(".notif-item")){ notif.open = false; render(); }
+});
+document.addEventListener("keydown", (e) => { if(e.key === "Escape" && notif.open){ notif.open = false; render(); } });
 const APK_URL = "https://github.com/fritzjames19/summit-log-ph/releases/latest/download/SummitLogPH.apk";
 function buildAuthOverlays(){
   const W = 1600, H = 900;
@@ -4333,6 +4441,7 @@ const ICONS = {
   "send": '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   "sparkles": '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
   "award": '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   "chevron-up": '<path d="m18 15-6-6-6 6"/>',
   "chevron-down": '<path d="m6 9 6 6 6-6"/>',
   "reply": '<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
@@ -4653,7 +4762,7 @@ function renderTopbar(){
     </div>
     <nav class="fb-top-icons">
       <button class="fb-icon-btn fb-home-btn ${state.view==='feed'?'active':''}" data-tab="feed" title="Home">${icon("home",21)}</button>
-      <button class="fb-icon-btn" data-tab="feed" title="Notifications">${icon("bell",21)}${badgeCount(state.notificationCount)}</button>
+      <div class="fb-notif-wrap"><button class="fb-icon-btn ${notif.open ? "active" : ""}" data-action="toggle-notifs" title="Notifications" aria-label="Notifications" aria-expanded="${notif.open}">${icon("bell",21)}${badgeCount(state.notificationCount)}</button>${notif.open ? renderNotifMenu() : ``}</div>
       <button class="fb-icon-btn ${state.messenger.open?'active':''}" data-tab="messages" title="Messages">${icon("message",21)}${badgeCount(state.unreadMessageCount)}</button>
       <div class="fb-account-wrap">
         <button class="fb-avatar-btn" data-action="toggle-account-menu" title="Account">${renderAvatar(state.profile.display_name, state.profile.avatar_url, 40)}</button>
@@ -5239,7 +5348,9 @@ function renderFeed(){
     const msg = state.feedFilter === "following"
       ? "No posts from people you follow yet. Follow a hiker from their profile to see their climbs here."
       : "No posts yet. Be the first to share a climb.";
-    return composer + filterRow + `<div class="empty" style="margin-top:20px;">${msg}</div>`;
+    return composer + filterRow + (state.feedFilter === "following"
+      ? emptyState("users", "Nothing from people you follow yet", "Follow a hiker from their profile or the People page to see their climbs here.", `<a class="es-btn" data-tab="people">Find hikers</a>`)
+      : emptyState("message", "No posts yet", "Be the first to share a climb. Write above and tag a mountain."));
   }
 
   const posts = visiblePosts.map(p=>{
@@ -5279,7 +5390,7 @@ function renderWall(){
       <div class="profile-avatar">${avatarWidget}</div>
       <div class="profile-id-text">
         <h3>${esc(state.profile.display_name)}</h3>
-        <p>${done.length} peak${done.length!==1?'s':''} badged · ${totalElev.toLocaleString()} masl climbed total</p>
+        <div class="pf-chips"><span><b>${done.length}</b> peak${done.length!==1?'s':''}</span><span><b>${totalElev.toLocaleString()}</b> masl</span><span><b>${state.following.size}</b> following</span></div>
         ${streak > 0 ? `<p class="streak-line">${icon("flame",15)} ${streak}-week climbing streak</p>` : ``}
         ${done.length > 0 ? `<div class="wall-actions">
           <button class="btn" data-action="copy-summary">Copy my summary</button>
@@ -5289,7 +5400,7 @@ function renderWall(){
     </div>
   </div>`;
   if(done.length === 0){
-    return myHeader + `<div class="empty">Your board is empty. Mark a mountain as hiked on the Trail log to add your first patch.</div>`;
+    return myHeader + emptyState("trophy", "Your badge wall is empty", "Mark a mountain as hiked on My Trails to earn your first medal.", `<a class="es-btn" data-tab="log">Go to My Trails</a>`);
   }
   const timelineSorted = done.slice().sort((a,b)=>{
     const da = state.hikedDates[a.id], db = state.hikedDates[b.id];
@@ -5358,7 +5469,9 @@ function renderRankings(){
 
   let body = "";
   if(rows.length === 0){
-    body = `<div class="empty">${state.rankActive==='month' ? "No hikers logged a climb in the last 30 days." : "No hikers on the board yet. Be the first to badge a peak."}</div>`;
+    body = state.rankActive === "month"
+      ? emptyState("bar-chart", "No climbs in the last 30 days", "Mark a peak as hiked to appear on this board.", `<a class="es-btn" data-tab="log">Go to My Trails</a>`)
+      : emptyState("bar-chart", "No hikers on the board yet", "Be the first to badge a peak in this region.", `<a class="es-btn" data-tab="log">Go to My Trails</a>`);
   } else {
     const top = rows.slice(0, 3), rest = rows.slice(3);
     const order = top.length === 3 ? [1, 0, 2] : (top.length === 2 ? [1, 0] : [0]);
