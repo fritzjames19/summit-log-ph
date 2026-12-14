@@ -802,6 +802,64 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
   .onboard .auth-sub{margin-bottom:20px;}
 }
 @media (prefers-reduced-motion: reduce){ .auth-patch{transition:none;} }
+
+/* ===== Redesign: inside screens (shell, nav, feed, widgets) ===== */
+:root{ --radius-md:16px; --radius-lg:22px; --hair:rgba(242,233,208,0.09); --shadow-sm:0 1px 2px rgba(0,0,0,0.18), 0 8px 24px -12px rgba(0,0,0,0.5); }
+body:not(.auth-mode){
+  background:
+    radial-gradient(1100px 520px at 78% -8%, rgba(107,143,92,0.20), transparent 62%),
+    radial-gradient(900px 480px at 0% 4%, rgba(201,162,39,0.07), transparent 60%),
+    linear-gradient(180deg, #1b251c 0%, #202b21 38%, #1a231b 100%);
+  background-attachment:fixed;
+}
+.fb-topbar{height:64px; background:rgba(27,37,28,0.78); backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2); border-bottom:1px solid var(--hair); box-shadow:none; padding:0 22px;}
+.fb-top-left .brand-logo{width:38px; height:38px; box-shadow:none; border-radius:0;}
+.fb-brand{font-size:19px; font-weight:600; letter-spacing:0.06em;}
+.fb-top-search input{height:42px; border-radius:14px; background:rgba(242,233,208,0.07); border:1px solid var(--hair);}
+.fb-top-search input:focus{background:rgba(242,233,208,0.1); border-color:rgba(201,162,39,0.7); box-shadow:0 0 0 4px rgba(201,162,39,0.12);}
+.fb-icon-btn{width:40px; height:40px; border-radius:13px; background:rgba(242,233,208,0.06); border:1px solid var(--hair);}
+.fb-icon-btn:hover{background:rgba(242,233,208,0.13);}
+.fb-icon-btn.active{background:rgba(242,233,208,0.16); box-shadow:none; border-color:rgba(242,233,208,0.28);}
+@media (min-width:1101px){ .fb-layout{grid-template-columns:260px minmax(0,660px) 320px; gap:28px; padding-top:26px;} }
+@media (max-width:1100px) and (min-width:761px){ .fb-layout{grid-template-columns:240px minmax(0,1fr); gap:20px; padding-top:22px;} }
+@media (max-width:760px){ .fb-layout{grid-template-columns:minmax(0,1fr); gap:14px; padding:12px 10px 88px;} .fb-icon-btn{width:38px; height:38px; border-radius:12px;} .fb-top-search{flex:1 1 0; width:auto; min-width:0;} .fb-top-icons{flex:0 0 auto;} .fb-top-search input{padding-right:10px; text-overflow:ellipsis;} }
+.fb-left, .fb-right{top:90px; max-height:calc(100vh - 106px);}
+.fb-nav-profile{padding:12px; border-radius:16px; background:rgba(242,233,208,0.05); border:1px solid var(--hair); margin-bottom:14px;}
+.fb-nav-item{padding:8px 10px; border-radius:14px; font-size:14.5px; font-weight:600; color:#d9cfae; margin-bottom:2px;}
+.fb-nav-item:hover{background:rgba(242,233,208,0.06); color:var(--canvas);}
+.fb-nav-item.active{background:rgba(242,233,208,0.12); color:#f6eed7; box-shadow:inset 3px 0 0 var(--rust);}
+.fb-nav-ico{width:34px; height:34px; border-radius:11px; background:rgba(242,233,208,0.07);}
+.fb-nav-item.active .fb-nav-ico{background:var(--rust); color:#fff4ea;}
+.post-composer, .post-card, .fb-widget{border-radius:20px; border:1px solid rgba(255,255,255,0.35); box-shadow:var(--shadow-sm);}
+.post-card{padding:18px 20px 14px;}
+.post-composer{padding:20px;}
+.fb-widget{padding:18px 18px 16px; margin-bottom:16px;}
+.fb-widget-head h4{font-size:14px; letter-spacing:0.06em;}
+.post-head{align-items:center; gap:10px; margin-bottom:10px;}
+.post-author{font-size:15px; text-decoration:none; letter-spacing:0.01em;}
+.post-author:hover{text-decoration:underline; text-decoration-color:var(--rust);}
+.post-tag{background:var(--rust-tint); color:#8f3a1f; padding:3px 10px; border-radius:20px; font-size:12px; margin-bottom:10px;}
+.post-content{font-size:15px; line-height:1.6;}
+.post-photo, .post-photos{border-radius:14px;}
+.post-actions{gap:6px; padding-top:10px; border-top:1px solid rgba(42,47,34,0.1);}
+.post-actions .toggle-btn, .post-actions button{border-radius:20px;}
+.fb-rank-row{border-radius:12px; padding:8px;}
+.fb-stat-grid b{font-size:24px;}
+.card{border-radius:18px;}
+.timeline, .stats-grid, .wall-grid, .rank-wrap, .pf-tile, .ms-card{border-radius:18px;}
+.profile-card{border-radius:24px;}
+@media (max-width:700px){
+  .fb-topbar{height:58px; padding:0 12px;}
+  .post-card{padding:16px 16px 12px; border-radius:18px;}
+  .post-composer{padding:16px; border-radius:18px;}
+}
+
+.terrain-box{position:relative; width:100%; border-radius:var(--radius-md); overflow:hidden; background:#16251a; aspect-ratio:1400/520; box-shadow:inset 0 0 0 1px rgba(242,233,208,0.1);}
+.terrain-box img{display:block; width:100%; height:100%; object-fit:cover;}
+.terrain-legend{position:absolute; left:12px; bottom:10px; display:flex; gap:14px; font-size:11.5px; font-weight:600; color:#f6eed7; background:rgba(16,26,18,0.72); padding:6px 12px; border-radius:20px;}
+.tl-dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:#f2e9d0; margin-right:6px; vertical-align:-1px;}
+.tl-dot.on{background:#c9a227;}
+@media (max-width:700px){ .terrain-box{aspect-ratio:3/2;} .terrain-box img{object-position:26% 50%;} .terrain-legend{font-size:10.5px; gap:10px; left:8px; bottom:8px; padding:5px 10px;} }
 </style>
 </head>
 <body>
@@ -3467,6 +3525,146 @@ const LOGO_TILE_SRC = "data:image/webp;base64,UklGRkIXAABXRUJQVlA4WAoAAAAQAAAAfw
 
 function badgeCount(n){ return n > 0 ? `<span class="notif-badge">${n>9?'9+':n}</span>` : ``; }
 
+// ---- 3D terrain hero (Strava-style): perspective heightfield + glowing route, drawn once to a canvas and cached ----
+let terrainCache = { key:"", url:"" };
+function tHash(ix, iy){ let h = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263)) ^ 0x5bd1e995; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return ((h >>> 0) % 100000) / 100000; }
+function tNoise(x, y){
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const sm = t => t*t*(3 - 2*t), u = sm(xf), v = sm(yf);
+  const a = tHash(xi,yi), b = tHash(xi+1,yi), c = tHash(xi,yi+1), d = tHash(xi+1,yi+1);
+  return a + (b-a)*u + (c-a)*v + (a-b-c+d)*u*v;
+}
+function tFbm(x, y){ let s = 0, a = 0.5, f = 1; for(let o = 0; o < 4; o++){ s += a*tNoise(x*f, y*f); f *= 2; a *= 0.5; } return s; }
+
+function terrainPeaks(){
+  if(!MOUNTAINS.length) return [];
+  const top = [...MOUNTAINS].sort((a,b) => b.maslNum - a.maslNum).slice(0, 6);
+  const slots = [[0.08,0.66],[-0.78,0.5],[0.9,0.56],[-0.3,0.3],[0.48,0.28],[-1.3,0.72]];
+  const maxM = top[0].maslNum;
+  return top.map((m, i) => ({ m, x:slots[i][0], z:slots[i][1], h:0.5 + 0.6*(m.maslNum/maxM), w:0.19 - i*0.006, done:state.hiked.has(m.id) }));
+}
+
+function renderTerrainImage(){
+  const peaks = terrainPeaks();
+  if(!peaks.length) return "";
+  const key = peaks.map(p => p.m.id + (p.done ? 1 : 0)).join("|");
+  if(terrainCache.key === key) return terrainCache.url;
+
+  const W = 1400, H = 520, N = 220, M = 130, XM = 1.9;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const HZ = 215, YF = 486, K = 0.8, HS = 205, WX = 540, CX = W/2;
+  const tF = 1/(1 + K);
+  const proj = (x, z, h) => {
+    const t = 1/(1 + K*z);
+    const gy = HZ + (YF - HZ)*(t - tF)/(1 - tF);
+    return [CX + x*WX*t, gy - h*HS*t, t];
+  };
+  const ss = (a,b,x) => { const t = Math.max(0, Math.min(1, (x-a)/(b-a))); return t*t*(3-2*t); };
+  const height = (x, z) => {
+    let h = 0;
+    for(const p of peaks){ const dx = (x-p.x)/p.w, dz = (z-p.z)/(p.w*1.15); h += p.h*Math.exp(-(dx*dx + dz*dz)); }
+    const r = tFbm(x*3.1 + 5, z*3.1 + 9);
+    h = h*(0.74 + 0.58*r) + 0.09*tFbm(x*7, z*7) + 0.07*z;
+    return h*(1 - 0.85*ss(1.1, XM, Math.abs(x)));
+  };
+
+  // sky
+  let gr = g.createLinearGradient(0, 0, 0, HZ + 60);
+  gr.addColorStop(0, "#101a12"); gr.addColorStop(1, "#2d4632");
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  gr = g.createRadialGradient(CX, HZ + 10, 10, CX, HZ + 10, 520);
+  gr.addColorStop(0, "rgba(201,162,39,0.30)"); gr.addColorStop(1, "rgba(201,162,39,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const rs = (n) => { let a = n; return () => { a = (a*1664525 + 1013904223) >>> 0; return a/4294967296; }; };
+  const rnd = rs(7); g.fillStyle = "#f2e9d0";
+  for(let i = 0; i < 60; i++){ g.globalAlpha = 0.15 + rnd()*0.5; g.fillRect(rnd()*W, rnd()*110, 1.4, 1.4); }
+  g.globalAlpha = 1;
+
+  // heights + projected grid
+  const xs = [], zs = [], Hh = [], P = [];
+  for(let i = 0; i < N; i++) xs.push(-XM + (2*XM)*i/(N-1));
+  for(let j = 0; j < M; j++) zs.push(j/(M-1));
+  for(let j = 0; j < M; j++){ Hh.push([]); P.push([]); for(let i = 0; i < N; i++){ const h = height(xs[i], zs[j]); Hh[j].push(h); P[j].push(proj(xs[i], zs[j], h)); } }
+
+  const ramp = [[0,[38,58,42]],[0.16,[60,92,62]],[0.38,[107,143,92]],[0.62,[172,168,128]],[0.82,[214,205,175]],[1.0,[246,238,215]]];
+  const col = (h) => { for(let k = 1; k < ramp.length; k++){ if(h <= ramp[k][0]){ const a = ramp[k-1], b = ramp[k], t = (h - a[0])/(b[0]-a[0]); return [0,1,2].map(c => a[1][c] + (b[1][c]-a[1][c])*t); } } return ramp[ramp.length-1][1]; };
+  const FOG = [44,68,50];
+
+  // route (front-left to highest badged peak, else highest peak)
+  const target = peaks.filter(p => p.done).sort((a,b) => b.m.maslNum - a.m.maslNum)[0] || peaks[0];
+  const S = 260, route = [];
+  for(let k = 0; k <= S; k++){
+    const sv = k/S, z = 0.02 + (target.z - 0.02 - 0.05)*sv;
+    const x = (-0.8 + (target.x + 0.8)*Math.pow(sv, 0.85)) + 0.11*Math.sin(sv*8.5)*(1 - sv*0.6);
+    const h = height(x, z) + 0.012;
+    const q = proj(x, z, h);
+    route.push({ z, sx:q[0], sy:q[1], t:q[2], row:Math.min(M-2, Math.floor(z*(M-1))) });
+  }
+
+  for(let j = M-2; j >= 0; j--){
+    for(let i = 0; i < N-1; i++){
+      const a = P[j][i], b = P[j][i+1], c = P[j+1][i+1], d = P[j+1][i];
+      const h0 = Hh[j][i], hx = Hh[j][i+1], hz = Hh[j+1][i];
+      const dhx = (hx - h0)/(xs[1]-xs[0]), dhz = (hz - h0)/(zs[1]-zs[0]);
+      let sh = 0.8 + (-dhx*0.11 + dhz*0.05);
+      sh = Math.max(0.42, Math.min(1.25, sh));
+      const hm = (h0 + hx + hz + Hh[j+1][i+1])/4;
+      let rgb = col(Math.min(1, hm*0.95)).map(v => v*sh);
+      if(hm > 0.05){ const cl = Math.max(0, Math.cos(hm*14*6.2832) - 0.82)/0.18; rgb = rgb.map(v => v*(1 - 0.10*cl)); }
+      const fog = ss(0.0, 1.0, zs[j])*0.62 + ss(1.2, XM, Math.abs(xs[i]))*0.5;
+      rgb = rgb.map((v, c) => v + (FOG[c] - v)*Math.min(0.9, fog));
+      const css = "rgb(" + rgb.map(v => Math.max(0, Math.min(255, v|0))).join(",") + ")";
+      g.fillStyle = css; g.strokeStyle = css; g.lineWidth = 0.7;
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fill(); g.stroke();
+    }
+    // route: one polyline per row band (no beading at the joins)
+    const band = [];
+    for(let k = 0; k <= S; k++){ if(route[k].row === j){ if(!band.length && k > 0) band.push(route[k-1]); band.push(route[k]); } }
+    if(band.length > 1){
+      const w = 2 + 7*band[0].t;
+      const trace = () => { g.beginPath(); g.moveTo(band[0].sx, band[0].sy); for(let q = 1; q < band.length; q++) g.lineTo(band[q].sx, band[q].sy); };
+      g.lineCap = "round"; g.lineJoin = "round";
+      g.strokeStyle = "#f0703c"; g.lineWidth = w + 1; trace(); g.stroke();
+      g.strokeStyle = "rgba(255,226,200,0.85)"; g.lineWidth = Math.max(1, w*0.26); trace(); g.stroke();
+    }
+  }
+
+  // haze at the horizon
+  gr = g.createLinearGradient(0, HZ - 40, 0, HZ + 70);
+  gr.addColorStop(0, "rgba(44,68,50,0)"); gr.addColorStop(0.5, "rgba(60,90,66,0.22)"); gr.addColorStop(1, "rgba(44,68,50,0)");
+  g.fillStyle = gr; g.fillRect(0, HZ - 40, W, 110);
+
+  // start dot
+  const st = route[0]; g.fillStyle = "#f2e9d0"; g.strokeStyle = "#f0703c"; g.lineWidth = 4;
+  g.beginPath(); g.arc(st.sx, st.sy, 8, 0, 7); g.fill(); g.stroke();
+
+  // pins + labels
+  g.font = "600 17px Inter, Arial, sans-serif"; g.textBaseline = "middle";
+  const placed = [];
+  peaks.slice().sort((a,b) => b.m.maslNum - a.m.maslNum).forEach((p, idx) => {
+    const q = proj(p.x, p.z, height(p.x, p.z));
+    const px = q[0], py = q[1] - 4;
+    g.strokeStyle = "rgba(10,18,12,0.7)"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(px, py); g.lineTo(px, py - 30); g.stroke();
+    g.fillStyle = p.done ? "#c9a227" : "#f2e9d0"; g.strokeStyle = "#101a12"; g.lineWidth = 3;
+    g.beginPath(); g.arc(px, py - 38, 11, 0, 7); g.fill(); g.stroke();
+    if(p.done){ g.strokeStyle = "#3a2c04"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(px - 4.5, py - 38); g.lineTo(px - 1, py - 34); g.lineTo(px + 5, py - 42); g.stroke(); }
+    if(idx < 3){
+      const txt = p.m.name + "  " + p.m.maslNum.toLocaleString() + " m", tw = g.measureText(txt).width + 22;
+      let lx = Math.max(10, Math.min(W - tw - 10, px - tw/2)), ly = py - 72;
+      for(let guard = 0; guard < 6; guard++){ const hit = placed.find(o => lx < o.x + o.w + 6 && lx + tw + 6 > o.x && Math.abs(o.y - ly) < 34); if(!hit) break; ly = hit.y - 36; }
+      ly = Math.max(20, ly);
+      placed.push({ x:lx, y:ly, w:tw });
+      g.fillStyle = "rgba(16,26,18,0.78)"; g.beginPath(); g.roundRect(lx, ly - 15, tw, 30, 15); g.fill();
+      g.fillStyle = "#f6eed7"; g.textAlign = "left"; g.fillText(txt, lx + 11, ly + 1);
+    }
+  });
+
+  terrainCache = { key, url: cv.toDataURL("image/jpeg", 0.88) };
+  return terrainCache.url;
+}
+
 function renderLogHero(){
   const total = MOUNTAINS.length;
   const done = state.hiked.size;
@@ -3478,7 +3676,10 @@ function renderLogHero(){
       <div><div class="hero-num">${done}<sub>/${total}</sub></div><div class="hero-sub">Peaks badged</div></div>
       <div><div class="hero-num mono hero-elev">${elev.toLocaleString()}<sub> masl</sub></div><div class="hero-sub">Total elevation climbed</div></div>
     </div>
-    <div class="ridge-box">${buildRidgeSVG()}</div>
+    ${MOUNTAINS.length ? `<div class="terrain-box">
+      <img src="${renderTerrainImage()}" alt="3D view of the highest Philippine peaks with a sample trail route">
+      <div class="terrain-legend"><span><i class="tl-dot on"></i> Badged</span><span><i class="tl-dot"></i> Still to climb</span></div>
+    </div>` : ``}
     <div class="rank-note">${myRank>=0 ? `You're <b>#${myRank+1}</b> of ${state.leaderboard.length} hikers on the board.` : `Mark a mountain as hiked to join the rankings.`}</div>
     <div class="edit-note" style="margin:10px 0 0;">See wrong info, or a mountain that's missing? Use "Edit" on a card, or add a new one below — changes are shared and show for everyone.</div>
   </div>`;
