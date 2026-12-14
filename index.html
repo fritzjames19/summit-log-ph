@@ -1121,6 +1121,55 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
   .chat-input-row{padding-bottom:max(12px, env(safe-area-inset-bottom, 0px));}
   .chat-body .dm-bubble{font-size:15px;}
 }
+
+/* ===== Rankings and People ===== */
+.rk-head h3{font-size:26px; margin:0 0 4px; color:#f6eed7;}
+.rk-head p{margin:0 0 16px; font-size:13.5px; color:rgba(242,233,208,0.68);}
+.rk-filters{display:flex; flex-wrap:wrap; gap:10px 18px; margin:0 0 16px;}
+.rk-pills{display:flex; flex-wrap:wrap; gap:6px;}
+.rk-pill{font:600 13px 'Inter',sans-serif; padding:8px 15px; border-radius:20px; border:1px solid rgba(242,233,208,0.2); background:transparent; color:rgba(242,233,208,0.82); cursor:pointer; transition:background .15s, color .15s;}
+.rk-pill:hover{background:rgba(242,233,208,0.1);}
+.rk-pill.on{background:#f2e9d0; color:#2a2f22; border-color:#f2e9d0;}
+.pod{display:flex; align-items:flex-end; justify-content:center; gap:10px; margin:30px 0 20px; padding:0 4px;}
+.pod-slot{flex:1 1 0; max-width:210px; display:flex; flex-direction:column; align-items:center; min-width:0;}
+.pod-who{display:flex; flex-direction:column; align-items:center; text-align:center; cursor:pointer; width:100%; padding:0 4px;}
+.pod-av{border-radius:50%; padding:3px; margin-bottom:8px;}
+.pod-slot.p1 .pod-av{background:linear-gradient(135deg,#fff0a8,#c9a227); box-shadow:0 0 0 1px rgba(201,162,39,.4), 0 0 30px 2px rgba(224,181,60,.45);}
+.pod-slot.p2 .pod-av{background:linear-gradient(135deg,#ffffff,#9aa4aa);}
+.pod-slot.p3 .pod-av{background:linear-gradient(135deg,#f3cfae,#a96a3c);}
+.pod-av .avatar-img, .pod-av .avatar-fallback{display:flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid #202b21;}
+.pod-name{font:700 15px 'Inter',sans-serif; color:#f6eed7; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pod-stat{font-size:12px; color:rgba(242,233,208,0.7); margin:2px 0 10px; line-height:1.3;}
+.pod-plinth{width:100%; display:flex; align-items:flex-start; justify-content:center; padding-top:14px; border-radius:16px 16px 0 0; border:1px solid rgba(242,233,208,0.14); border-bottom:none; background:linear-gradient(180deg, rgba(242,233,208,0.16), rgba(242,233,208,0.04));}
+.pod-slot.p1 .pod-plinth{height:130px; border-top:3px solid #e2b73c;}
+.pod-slot.p2 .pod-plinth{height:98px; border-top:3px solid #cfd6db;}
+.pod-slot.p3 .pod-plinth{height:76px; border-top:3px solid #cd8d5c;}
+.pod-slot.me .pod-name{color:#ffd9bf;} .pod-slot.me .pod-name::after{content:" (you)"; font-weight:500; opacity:.8;}
+.rank-medal{display:block; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));}
+.rk-mine{margin:0 0 12px; padding:12px 16px; border-radius:14px; background:rgba(181,80,46,0.2); border:1px solid rgba(232,162,127,0.45); color:#ffe3d2; font-size:14px;}
+.rk-list{display:flex; flex-direction:column; gap:8px;}
+.rk-row{display:flex; align-items:center; gap:12px; padding:11px 16px 11px 12px; border-radius:16px; background:rgba(242,233,208,0.07); border:1px solid rgba(242,233,208,0.08); cursor:pointer; transition:background .15s, transform .15s;}
+.rk-row:hover{background:rgba(242,233,208,0.12); transform:translateY(-1px);}
+.rk-row.me{background:rgba(181,80,46,0.2); border-color:rgba(232,162,127,0.55);}
+.rk-pos{width:30px; text-align:center; font:700 17px 'Oswald',sans-serif; color:rgba(242,233,208,0.6);}
+.rk-main{flex:1; min-width:0;}
+.rk-name{font:600 15px 'Inter',sans-serif; color:#f6eed7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rk-bar{height:5px; border-radius:5px; background:rgba(242,233,208,0.1); margin-top:7px; overflow:hidden;}
+.rk-bar i{display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#6b8f5c,#c9a227);}
+.rk-nums{text-align:right; font-size:12.5px; color:rgba(242,233,208,0.7); line-height:1.35; flex-shrink:0;}
+.rk-nums b{font:700 17px 'JetBrains Mono',monospace; color:#f6eed7;} .rk-nums span{display:block; font-family:'JetBrains Mono',monospace; font-size:11.5px;}
+.pp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px;}
+.pp-card{display:flex; flex-direction:column; gap:14px; padding:16px; border-radius:20px; background:rgba(242,233,208,0.07); border:1px solid rgba(242,233,208,0.09); transition:background .15s, transform .15s;}
+.pp-card:hover{background:rgba(242,233,208,0.11); transform:translateY(-2px);}
+.pp-top{display:flex; align-items:center; gap:14px; cursor:pointer; min-width:0;}
+.pp-av{flex:0 0 auto; border-radius:50%; padding:2px; background:linear-gradient(135deg,#6b8f5c,#c9a227);}
+.pp-av .avatar-img, .pp-av .avatar-fallback{display:flex; align-items:center; justify-content:center; border-radius:50%; border:2px solid #202b21;}
+.pp-info{min-width:0; flex:1;}
+.pp-name{font:700 16px 'Inter',sans-serif; color:#f6eed7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pp-sub{font-size:12.5px; color:rgba(242,233,208,0.68); line-height:1.4;}
+.pp-follow{width:100% !important; margin-top:0 !important; padding:10px 0 !important; border-radius:14px !important; font-size:12.5px !important; background:var(--rust); border-color:var(--rust); color:#fff3e9;}
+.pp-follow.on{background:transparent; color:#cfe3c4; border:1px solid rgba(207,227,196,0.5);}
+@media (max-width:560px){ .pod{gap:6px;} .pod-name{font-size:13.5px;} .pod-stat{font-size:11px;} .pod-slot.p1 .pod-plinth{height:112px;} .pod-slot.p2 .pod-plinth{height:84px;} .pod-slot.p3 .pod-plinth{height:64px;} .rk-nums span{display:none;} }
 /* ===== Login: animated hiker scene ===== */
 @keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
 @keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
@@ -3662,22 +3711,28 @@ function renderPeople(){
   const inactiveNote = (p) => (isAdmin() && p.peakCount === 0)
     ? ` <span style="font-size:10.5px; color:var(--ink-soft); text-transform:none; font-weight:400;">— joined ${esc(formatDate((p.joinedAt||"").slice(0,10)))}, no climbs yet</span>`
     : "";
+  const sort = state.peopleSort || "peaks";
+  const sorted = list.slice().sort((x, y) => sort === "az" ? x.name.localeCompare(y.name) : sort === "new" ? String(y.joinedAt || "").localeCompare(String(x.joinedAt || "")) : ((y.peakCount - x.peakCount) || ((y.elev||0) - (x.elev||0)) || x.name.localeCompare(y.name)));
+  const pill = (v, l) => `<button type="button" class="rk-pill ${sort === v ? "on" : ""}" data-people-sort="${v}">${l}</button>`;
   return `
-  <h3 style="margin-bottom:4px;">People</h3>
-  <p style="font-size:13px; color:var(--ink-soft); margin:0 0 14px;">Every hiker on Summit Log. Follow someone to see their climbs in your feed.</p>
+  <div class="rk-head"><h3>People</h3><p>${state.people.length} hiker${state.people.length !== 1 ? "s" : ""} on Summit Log. Follow someone to see their climbs in your feed.</p></div>
   <div class="controls-row">
     <input type="text" id="people-search" placeholder="Search by name" value="${esc(state.peopleSearch||"")}">
   </div>
+  <div class="rk-filters"><div class="rk-pills" role="group" aria-label="Sort">${pill("peaks", "Most peaks")}${pill("new", "Newest")}${pill("az", "A to Z")}</div></div>
   ${list.length===0 ? `<div class="empty">${q ? `No one matches "${esc(state.peopleSearch)}".` : "No other hikers here yet — invite some friends!"}</div>` : `
-  <div class="conv-list">
-    ${list.map(p=>`
-      <div class="conv-row" style="cursor:default; display:flex; align-items:center; gap:12px;">
-        <div class="people-row-avatar" data-view-profile="${p.id}" data-profile-name="${esc(p.name)}" style="cursor:pointer;">${renderAvatar(p.name, p.avatarUrl, 40)}</div>
-        <div style="flex:1; cursor:pointer; min-width:0;" data-view-profile="${p.id}" data-profile-name="${esc(p.name)}">
-          <div class="conv-name">${esc(p.name)}${p.isAdmin ? ` <span class="admin-tag">admin</span>` : ``}${inactiveNote(p)}</div>
-          <div class="conv-preview" style="white-space:normal;">${p.peakCount} peak${p.peakCount!==1?'s':''} badged${p.elev>0 ? ` · ${p.elev.toLocaleString()} masl` : ``}</div>
+  <div class="pp-grid">
+    ${sorted.map(p=>`
+      <div class="pp-card">
+        <div class="pp-top" data-view-profile="${p.id}" data-profile-name="${esc(p.name)}">
+          <div class="pp-av">${renderAvatar(p.name, p.avatarUrl, 56)}</div>
+          <div class="pp-info">
+            <div class="pp-name">${esc(p.name)}${p.isAdmin ? ` <span class="admin-tag">admin</span>` : ``}</div>
+            <div class="pp-sub">${p.peakCount} peak${p.peakCount!==1?'s':''} badged</div>
+            ${p.elev>0 ? `<div class="pp-sub">${p.elev.toLocaleString()} masl climbed</div>` : (isAdmin() && p.peakCount === 0 ? `<div class="pp-sub">Joined ${esc(formatDate((p.joinedAt||"").slice(0,10)))}, no climbs yet</div>` : ``)}
+          </div>
         </div>
-        <button class="toggle-btn" style="width:auto; margin-top:0; padding:7px 14px; font-size:11px; flex-shrink:0;" data-action="toggle-follow" data-user="${p.id}">${state.following.has(p.id) ? icon("check",14)+" Following" : "Follow"}</button>
+        <button class="toggle-btn pp-follow ${state.following.has(p.id) ? "on" : ""}" data-action="toggle-follow" data-user="${p.id}">${state.following.has(p.id) ? icon("check",14)+" Following" : "Follow"}</button>
       </div>
     `).join("")}
   </div>`}
@@ -4020,6 +4075,15 @@ async function deleteMyAccount(){
 document.addEventListener("click", (e) => {
   if(e.target.closest && e.target.closest("[data-delete-account]")){ e.preventDefault(); state.accountMenuOpen = false; render(); openDeleteAccount(); return; }
   if(e.target.closest && e.target.closest("#del-go")){ deleteMyAccount(); }
+});
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-rank-region],[data-rank-active],[data-people-sort]");
+  if(!t) return;
+  if(t.hasAttribute("data-rank-region")) state.rankRegion = t.getAttribute("data-rank-region");
+  else if(t.hasAttribute("data-rank-active")) state.rankActive = t.getAttribute("data-rank-active");
+  else state.peopleSort = t.getAttribute("data-people-sort");
+  render();
 });
 const APK_URL = "https://github.com/fritzjames19/summit-log-ph/releases/latest/download/SummitLogPH.apk";
 function buildAuthOverlays(){
@@ -5237,39 +5301,62 @@ function renderRankings(){
   }
   rows.sort((a,b) => (getCount(b)-getCount(a)) || (getElev(b)-getElev(a)));
 
+  const me = state.user.id;
+  const av = (r, size) => {
+    if(r.userId === me) return renderAvatar(state.profile.display_name, state.profile.avatar_url, size);
+    const p = (state.people || []).find(x => x.id === r.userId);
+    return renderAvatar(r.name, p ? p.avatarUrl : null, size);
+  };
+  const stat = r => `${getCount(r)} peak${getCount(r) !== 1 ? "s" : ""} · ${getElev(r).toLocaleString()} m`;
+  const pill = (attr, val, label, on) => `<button type="button" class="rk-pill ${on ? "on" : ""}" ${attr}="${val}">${label}</button>`;
+  const regions = [["all","All regions"],["Luzon","Luzon"],["Visayas","Visayas"],["Mindanao","Mindanao"]];
+
   let body = "";
   if(rows.length === 0){
     body = `<div class="empty">${state.rankActive==='month' ? "No hikers logged a climb in the last 30 days." : "No hikers on the board yet. Be the first to badge a peak."}</div>`;
   } else {
-    body = rows.map((r,i)=>`
-      <div class="rank-row ${r.userId===state.user.id?'me':''}">
-        <div class="rank-num">#${i+1}</div>
-        <div class="rank-name" data-view-profile="${r.userId}" data-profile-name="${esc(r.name)}">${esc(r.name)}</div>
-        <div class="rank-count">${getCount(r)} peaks</div>
-        <div class="rank-elev mono">${getElev(r).toLocaleString()} m</div>
-      </div>`).join("");
+    const top = rows.slice(0, 3), rest = rows.slice(3);
+    const order = top.length === 3 ? [1, 0, 2] : (top.length === 2 ? [1, 0] : [0]);
+    const slot = i => { const r = top[i], n = i + 1; return `<div class="pod-slot p${n} ${r.userId===me?'me':''}">
+        <div class="pod-who" data-view-profile="${r.userId}" data-profile-name="${esc(r.name)}"><div class="pod-av">${av(r, n === 1 ? 84 : 68)}</div><div class="pod-name">${esc(r.name)}</div><div class="pod-stat">${esc(stat(r))}</div></div>
+        <div class="pod-plinth">${rankMedal(n, n === 1 ? 64 : 54)}</div></div>`; };
+    const podium = `<div class="pod">${order.map(slot).join("")}</div>`;
+    const maxC = Math.max(1, ...rows.map(getCount));
+    const list = rest.map((r, k) => { const i = k + 3; return `<div class="rk-row ${r.userId===me?'me':''}" data-view-profile="${r.userId}" data-profile-name="${esc(r.name)}">
+        <div class="rk-pos">${i+1}</div>${av(r, 40)}
+        <div class="rk-main"><div class="rk-name">${esc(r.name)}</div><div class="rk-bar"><i style="width:${Math.max(4, Math.round(getCount(r)/maxC*100))}%"></i></div></div>
+        <div class="rk-nums"><b>${getCount(r)}</b> peak${getCount(r) !== 1 ? "s" : ""}<span>${getElev(r).toLocaleString()} m</span></div></div>`; }).join("");
+    // where am I?
+    const myIdx = rows.findIndex(r => r.userId === me);
+    let mine = "";
+    if(myIdx > 2){
+      const next = rows[myIdx - 1], my = rows[myIdx], diff = getCount(next) - getCount(my);
+      mine = `<div class="rk-mine"><b>You're #${myIdx+1}</b> of ${rows.length}. ${diff > 0 ? `${diff} more peak${diff !== 1 ? "s" : ""} to catch #${myIdx}.` : `Level on peaks with #${myIdx}. More elevation moves you up.`}</div>`;
+    } else if(myIdx === -1 && region === "all" && state.rankActive !== "month"){
+      mine = `<div class="rk-mine">Badge a peak to join the rankings.</div>`;
+    }
+    body = podium + mine + (list ? `<div class="rk-list">${list}</div>` : ``);
   }
   return `
-  <h3 style="margin-bottom:4px;">Summit register</h3>
-  <p style="font-size:13px; color:var(--ink-soft); margin:0 0 14px;">Ranked by number of mountains badged, then total elevation climbed.</p>
-  <div class="controls-row">
-    <select id="rank-region-select">
-      <option value="all" ${region==='all'?'selected':''}>All regions</option>
-      <option value="Luzon" ${region==='Luzon'?'selected':''}>Luzon</option>
-      <option value="Visayas" ${region==='Visayas'?'selected':''}>Visayas</option>
-      <option value="Mindanao" ${region==='Mindanao'?'selected':''}>Mindanao</option>
-    </select>
-    <select id="rank-active-select">
-      <option value="all" ${state.rankActive==='all'?'selected':''}>All time</option>
-      <option value="month" ${state.rankActive==='month'?'selected':''}>Active in the last 30 days</option>
-    </select>
+  <div class="rk-head"><h3>Summit register</h3><p>Ranked by mountains badged, then total elevation climbed.</p></div>
+  <div class="rk-filters">
+    <div class="rk-pills" role="group" aria-label="Region">${regions.map(([v, l]) => pill("data-rank-region", v, l, region === v)).join("")}</div>
+    <div class="rk-pills" role="group" aria-label="Period">${pill("data-rank-active", "all", "All time", state.rankActive !== "month")}${pill("data-rank-active", "month", "Last 30 days", state.rankActive === "month")}</div>
   </div>
-  <div class="rank-wrap">
-    <div class="rank-row head"><div>#</div><div>Hiker</div><div>Peaks</div><div>Elevation</div></div>
-    ${body}
-  </div>
+  ${body}
   <div class="settings-row"><a data-action="reset">Reset my trail log</a></div>
   `;
+}
+
+function rankMedal(n, size){
+  const P = {1:["#fff4c2","#e2b73c","#7d5d0c"], 2:["#ffffff","#cfd6db","#6f7a81"], 3:["#f8d9bb","#cd8d5c","#704220"]}[n];
+  return `<svg class="rank-medal" width="${size}" height="${size}" viewBox="0 0 64 64" aria-label="Rank ${n}" role="img"><defs>
+    <linearGradient id="rmr${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient>
+    <radialGradient id="rmf${n}" cx=".33" cy=".28" r=".95"><stop offset="0" stop-color="${P[0]}"/><stop offset=".55" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="30.5" fill="url(#rmr${n})"/><circle cx="32" cy="32" r="26" fill="url(#rmf${n})"/><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+    <text x="32" y="44.8" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="31" fill="${P[0]}" opacity=".75">${n}</text>
+    <text x="32" y="43.4" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="31" fill="${P[2]}">${n}</text>
+    <ellipse cx="25" cy="17" rx="14" ry="7" fill="rgba(255,255,255,.32)" transform="rotate(-24 25 17)"/></svg>`;
 }
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
