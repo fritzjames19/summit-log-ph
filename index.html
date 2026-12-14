@@ -963,6 +963,30 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .apk-btn b{font-size:14px; font-weight:700;}
 .apk-btn small{font-size:11.5px; opacity:.8;}
 @media (max-width:760px){ .apk-btn{margin-top:14px;} }
+
+/* ===== Legal pages (privacy, terms) ===== */
+.legal-links{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px;}
+.legal-links a{color:var(--rust); cursor:pointer; text-decoration:underline;}
+.fb-leftnav .legal-links{padding:14px 14px 4px; margin-top:6px;}
+.fb-leftnav .legal-links a{color:rgba(242,233,208,0.62);}
+.fb-leftnav .legal-links a:hover{color:#f2e9d0;}
+.auth-consent{font-size:12.5px; line-height:1.5; margin:12px 0 0; color:#5a5a46;}
+.auth-consent a{color:var(--rust); cursor:pointer; text-decoration:underline;}
+.legal-ov{position:fixed; inset:0; z-index:5000; background:rgba(8,14,10,0.74); display:flex; align-items:center; justify-content:center; padding:18px;}
+.legal-box{position:relative; width:100%; max-width:780px; max-height:90vh; overflow:auto; background:#f2e9d0; color:#2a2f22; border-radius:22px; padding:0 0 28px; box-shadow:0 30px 70px -20px rgba(0,0,0,0.7);}
+.legal-head{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:16px 22px; background:#f2e9d0; border-bottom:1px solid rgba(42,47,34,0.14);}
+.legal-tab{font:600 13px 'Inter',sans-serif; padding:8px 16px; border-radius:20px; border:1px solid rgba(42,47,34,0.25); background:transparent; color:#2a2f22; cursor:pointer;}
+.legal-tab.on{background:#2a2f22; color:#f2e9d0; border-color:#2a2f22;}
+.legal-x{margin-left:auto; width:36px; height:36px; border-radius:50%; border:1px solid rgba(42,47,34,0.25); background:transparent; color:#2a2f22; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.legal-body{padding:6px 32px 0; font-size:14.5px; line-height:1.65;}
+.legal-body h2{font-size:26px; margin:20px 0 4px; color:#2a2f22;}
+.legal-body h3{font-size:15px; margin:24px 0 6px; color:#2a2f22; letter-spacing:0.04em;}
+.legal-body p, .legal-body li{color:#3b4030;}
+.legal-body ul{margin:6px 0 6px 20px; padding:0;}
+.legal-body li{margin:3px 0;}
+.legal-body .legal-date{font-size:12.5px; color:#6b6b55; margin:0 0 14px;}
+.legal-body a{color:#b5502e;}
+@media (max-width:600px){ .legal-body{padding:4px 20px 0;} .legal-head{padding:12px 14px;} .legal-ov{padding:0;} .legal-box{max-height:100vh; height:100%; border-radius:0;} }
 /* ===== Login: animated hiker scene ===== */
 @keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
 @keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
@@ -3598,6 +3622,106 @@ function hikerSVG(){
     </g></svg>`;
 }
 
+
+const LEGAL_EMAIL = "socrateskratos3@gmail.com";
+const LEGAL_UPDATED = "December 15, 2026";
+function legalPrivacy(){
+  return `<h2>Privacy Policy</h2><p class="legal-date">Last updated ${LEGAL_UPDATED}</p>
+  <p>Summit Log PH ("we", "the app") is a free community site and app for logging Philippine mountain climbs and collecting badges. This policy explains what we collect, why, and the choices you have. We follow the Philippine Data Privacy Act of 2012 (RA 10173).</p>
+  <h3>WHAT WE COLLECT</h3>
+  <ul>
+    <li><b>Account details:</b> your email address, password (stored securely by our login provider, never visible to us) and the trail name you pick.</li>
+    <li><b>Profile content:</b> your profile photo and cover photo, if you add them.</li>
+    <li><b>Your climb log:</b> the mountains you mark as hiked, climb dates, notes and photos.</li>
+    <li><b>Things you post:</b> feed posts, photos, comments, likes, and reports you send.</li>
+    <li><b>Messages:</b> direct and group chat messages and images you send.</li>
+    <li><b>Basic technical data:</b> your browser or device type and similar information our hosting and database providers record to keep the service running and secure.</li>
+  </ul>
+  <p>We do not collect your precise location, contacts or payment details.</p>
+  <h3>WHAT IS VISIBLE TO OTHERS</h3>
+  <ul>
+    <li>Your trail name, profile photo, badges, total climbs, elevation and rankings are visible to other signed-in users on your public profile and the rankings.</li>
+    <li>Posts and comments are visible to other signed-in users.</li>
+    <li>Your climb notes and climb photos are not shown on your public profile. They are shown only to you, unless you share them in a post.</li>
+    <li>Chat messages are visible only to the people in that conversation.</li>
+  </ul>
+  <h3>HOW WE USE IT</h3>
+  <p>To run your account, show your badges and rankings, power the feed and chats, keep the community safe (including reviewing reports), and fix problems. We do not sell your data and we do not show ads.</p>
+  <h3>WHO HANDLES IT</h3>
+  <p>The app uses trusted providers to operate: Supabase (login, database and file storage), GitHub or Vercel (website hosting) and a font provider that serves the typefaces. They process data for us under their own privacy terms. App administrators can view reported content and remove content or accounts that break the rules.</p>
+  <h3>HOW LONG WE KEEP IT</h3>
+  <p>We keep your data while your account is active. If you ask us to delete your account, we delete your profile, climb log, posts, comments and photos, except where we must keep something for security or legal reasons.</p>
+  <h3>YOUR RIGHTS</h3>
+  <p>You can ask us to access, correct or delete your data, object to how we use it, or withdraw consent. You can edit your profile and climb log yourself in the app. For anything else, or to delete your account, email <a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a> from the address you signed up with. If you are unhappy with our response, you can complain to the National Privacy Commission of the Philippines.</p>
+  <h3>CHILDREN</h3>
+  <p>Summit Log PH is for people aged 13 and over. If you believe a child under 13 has an account, contact us and we will remove it.</p>
+  <h3>SECURITY</h3>
+  <p>We use industry-standard services to protect your data, but no system is perfectly secure. Choose a strong password and do not share it.</p>
+  <h3>CHANGES</h3>
+  <p>If we change this policy we will update the date above and, for important changes, tell you in the app.</p>
+  <h3>CONTACT</h3>
+  <p><a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a></p>`;
+}
+function legalTerms(){
+  return `<h2>Terms of Use</h2><p class="legal-date">Last updated ${LEGAL_UPDATED}</p>
+  <p>By creating an account or using Summit Log PH you agree to these terms. If you do not agree, please do not use the app.</p>
+  <h3>1. YOUR ACCOUNT</h3>
+  <p>You must be 13 or older. Give accurate information, keep your password private, and use one account per person. You are responsible for what happens under your account.</p>
+  <h3>2. HIKING SAFETY</h3>
+  <p>Summit Log PH is a logbook and community, not a guide or a safety service. Elevations, difficulty ratings and mountain details are approximate and are partly added by community members, so they may be wrong or out of date. Mountains are dangerous. Check local rules, permits and weather, use a licensed local guide where required, and hike within your ability. You hike at your own risk, and we are not responsible for injury, loss or damage connected to any climb.</p>
+  <h3>3. YOUR CONTENT</h3>
+  <p>You own what you post (photos, notes, comments, messages). You give us permission to store and show it inside the app so the service can work. Only post things you have the right to share, and do not post other people's private information.</p>
+  <h3>4. BE DECENT</h3>
+  <p>Do not:</p>
+  <ul>
+    <li>harass, threaten, bully or impersonate anyone;</li>
+    <li>post hateful, sexual, violent or illegal content;</li>
+    <li>spam, advertise or send unwanted messages;</li>
+    <li>claim climbs you did not make in order to cheat the rankings;</li>
+    <li>try to break, scrape or overload the service, or access other people's accounts or data.</li>
+  </ul>
+  <h3>5. MODERATION</h3>
+  <p>Anyone can report a post, comment or message. Administrators may remove content, change or reset information, and suspend or delete accounts that break these terms, with or without notice.</p>
+  <h3>6. COMMUNITY-EDITED INFORMATION</h3>
+  <p>Signed-in users can add or edit mountain information. Edits are shared with everyone. Do not add false or misleading information.</p>
+  <h3>7. THE SERVICE</h3>
+  <p>The app is provided free and "as is". We may change, pause or stop features at any time, and we do not promise it will always be available or error-free. To the fullest extent allowed by law, we are not liable for indirect or consequential losses.</p>
+  <h3>8. ENDING YOUR ACCOUNT</h3>
+  <p>You can stop using the app at any time and ask us to delete your account (see the Privacy Policy).</p>
+  <h3>9. CHANGES AND LAW</h3>
+  <p>We may update these terms. Continuing to use the app after a change means you accept it. These terms are governed by the laws of the Republic of the Philippines.</p>
+  <h3>10. CONTACT</h3>
+  <p><a href="mailto:${LEGAL_EMAIL}">${LEGAL_EMAIL}</a></p>`;
+}
+function openLegal(kind){
+  closeLegal();
+  const k = kind === "terms" ? "terms" : "privacy";
+  const ov = document.createElement("div");
+  ov.className = "legal-ov"; ov.id = "legal-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+  ov.innerHTML = `<div class="legal-box"><div class="legal-head">
+    <button type="button" class="legal-tab ${k==="privacy"?"on":""}" data-legal-tab="privacy">Privacy Policy</button>
+    <button type="button" class="legal-tab ${k==="terms"?"on":""}" data-legal-tab="terms">Terms of Use</button>
+    <button type="button" class="legal-x" data-legal-close aria-label="Close">${icon("x",18)}</button></div>
+    <div class="legal-body">${k === "terms" ? legalTerms() : legalPrivacy()}</div></div>`;
+  document.body.appendChild(ov);
+  document.body.style.overflow = "hidden";
+  const x = ov.querySelector(".legal-x"); if(x) x.focus();
+}
+function closeLegal(){
+  const ov = document.getElementById("legal-ov");
+  if(ov) ov.remove();
+  document.body.style.overflow = "";
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest && e.target.closest("[data-legal],[data-legal-tab],[data-legal-close],.legal-ov");
+  if(!t) return;
+  if(t.hasAttribute("data-legal")){ e.preventDefault(); openLegal(t.getAttribute("data-legal")); return; }
+  if(t.hasAttribute("data-legal-tab")){ openLegal(t.getAttribute("data-legal-tab")); return; }
+  if(t.hasAttribute("data-legal-close") || (t.classList.contains("legal-ov") && e.target === t)){ closeLegal(); }
+});
+document.addEventListener("keydown", (e) => { if(e.key === "Escape" && document.getElementById("legal-ov")) closeLegal(); });
+function legalLinks(){ return `<div class="legal-links"><a data-legal="privacy">Privacy Policy</a><a data-legal="terms">Terms of Use</a></div>`; }
+
 const APK_URL = "https://github.com/fritzjames19/summit-log-ph/releases/latest/download/SummitLogPH.apk";
 function buildAuthOverlays(){
   const W = 1600, H = 900;
@@ -3756,7 +3880,9 @@ function renderAuthInner(){
         <button type="button" class="auth-submit" data-action="submit-auth" ${state.authLoading ? "disabled" : ""}>${state.authLoading ? "Please wait…" : (isSignup ? "Create account" : "Sign in")}</button>
       </div>
       ${isSignup ? `` : `<p class="fine auth-forgot"><a data-action="switch-auth-mode" data-mode="reset" style="color:var(--rust); cursor:pointer; text-decoration:underline;">Forgot your password?</a></p>`}
+      ${isSignup ? `<p class="auth-consent">By creating an account you agree to the <a data-legal="terms">Terms of Use</a> and <a data-legal="privacy">Privacy Policy</a>.</p>` : ``}
       <p class="fine auth-note">Your trail name and climb count appear on the public rankings, visible to anyone signed in to this site.</p>
+      ${legalLinks()}
     </section>
   </div>`;
 }
@@ -4136,6 +4262,7 @@ function renderLeftNav(){
     ${item("rankings","bar-chart","Rankings")}
     ${item("messages","message","Messages", badgeCount(state.unreadMessageCount))}
     ${isAdmin() ? item("reports","flag","Reports", badgeCount(state.reports ? state.reports.length : 0)) : ``}
+    ${legalLinks()}
   </nav>`;
 }
 
