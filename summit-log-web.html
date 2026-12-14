@@ -393,7 +393,7 @@ html.gallery-open, html.gallery-open body{overflow:hidden;}
 
 /* ===== Sign-in / sign-up: mountain scene + password eye ===== */
 #auth-scene{display:none; position:fixed; inset:0; z-index:0; background:#081a18;}
-#auth-scene svg{width:100%; height:100%; display:block;}
+
 body.auth-mode #auth-scene{display:block;}
 body.auth-mode #app{position:relative; z-index:1;}
 .auth-center{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 14px;}
@@ -955,6 +955,52 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
   .controls-row input[type=text]{flex:1 1 100%;}
   .grp-prog{width:56px;}
 }
+
+/* ===== Login: animated hiker scene ===== */
+@keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
+@keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
+@keyframes hk-foot{0%{transform:rotate(-10.0deg)}2.5%{transform:rotate(-10.3deg)}5%{transform:rotate(-10.25deg)}7.5%{transform:rotate(-9.88deg)}10%{transform:rotate(-9.19deg)}12.5%{transform:rotate(-8.23deg)}15%{transform:rotate(-7.01deg)}17.5%{transform:rotate(-5.55deg)}20%{transform:rotate(-3.88deg)}22.5%{transform:rotate(-2.02deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(2.16deg)}30%{transform:rotate(4.43deg)}32.5%{transform:rotate(6.77deg)}35%{transform:rotate(9.14deg)}37.5%{transform:rotate(11.5deg)}40%{transform:rotate(13.83deg)}42.5%{transform:rotate(16.08deg)}45%{transform:rotate(18.21deg)}47.5%{transform:rotate(20.2deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(23.56deg)}55%{transform:rotate(24.76deg)}57.5%{transform:rotate(25.46deg)}60%{transform:rotate(25.51deg)}62.5%{transform:rotate(24.79deg)}65%{transform:rotate(23.22deg)}67.5%{transform:rotate(20.97deg)}70%{transform:rotate(18.18deg)}72.5%{transform:rotate(15.02deg)}75%{transform:rotate(11.67deg)}77.5%{transform:rotate(8.27deg)}80%{transform:rotate(5.0deg)}82.5%{transform:rotate(2.0deg)}85%{transform:rotate(-0.71deg)}87.5%{transform:rotate(-3.1deg)}90%{transform:rotate(-5.16deg)}92.5%{transform:rotate(-6.9deg)}95%{transform:rotate(-8.29deg)}97.5%{transform:rotate(-9.33deg)}100%{transform:rotate(-10.0deg)}}
+@keyframes hk-bob{0%{transform:translateY(7.0px)}2.5%{transform:translateY(6.82px)}5%{transform:translateY(6.32px)}7.5%{transform:translateY(5.6px)}10%{transform:translateY(4.71px)}12.5%{transform:translateY(3.75px)}15%{transform:translateY(2.79px)}17.5%{transform:translateY(1.9px)}20%{transform:translateY(1.18px)}22.5%{transform:translateY(0.68px)}25%{transform:translateY(0.5px)}27.5%{transform:translateY(0.68px)}30%{transform:translateY(1.18px)}32.5%{transform:translateY(1.9px)}35%{transform:translateY(2.79px)}37.5%{transform:translateY(3.75px)}40%{transform:translateY(4.71px)}42.5%{transform:translateY(5.6px)}45%{transform:translateY(6.32px)}47.5%{transform:translateY(6.82px)}50%{transform:translateY(7.0px)}52.5%{transform:translateY(6.82px)}55%{transform:translateY(6.32px)}57.5%{transform:translateY(5.6px)}60%{transform:translateY(4.71px)}62.5%{transform:translateY(3.75px)}65%{transform:translateY(2.79px)}67.5%{transform:translateY(1.9px)}70%{transform:translateY(1.18px)}72.5%{transform:translateY(0.68px)}75%{transform:translateY(0.5px)}77.5%{transform:translateY(0.68px)}80%{transform:translateY(1.18px)}82.5%{transform:translateY(1.9px)}85%{transform:translateY(2.79px)}87.5%{transform:translateY(3.75px)}90%{transform:translateY(4.71px)}92.5%{transform:translateY(5.6px)}95%{transform:translateY(6.32px)}97.5%{transform:translateY(6.82px)}100%{transform:translateY(7.0px)}}
+@keyframes hk-sway{0%{transform:rotate(6.0deg)}2.5%{transform:rotate(6.06deg)}5%{transform:rotate(6.21deg)}7.5%{transform:rotate(6.43deg)}10%{transform:rotate(6.7deg)}12.5%{transform:rotate(7.0deg)}15%{transform:rotate(7.3deg)}17.5%{transform:rotate(7.57deg)}20%{transform:rotate(7.79deg)}22.5%{transform:rotate(7.94deg)}25%{transform:rotate(8.0deg)}27.5%{transform:rotate(7.94deg)}30%{transform:rotate(7.79deg)}32.5%{transform:rotate(7.57deg)}35%{transform:rotate(7.3deg)}37.5%{transform:rotate(7.0deg)}40%{transform:rotate(6.7deg)}42.5%{transform:rotate(6.43deg)}45%{transform:rotate(6.21deg)}47.5%{transform:rotate(6.06deg)}50%{transform:rotate(6.0deg)}52.5%{transform:rotate(6.06deg)}55%{transform:rotate(6.21deg)}57.5%{transform:rotate(6.43deg)}60%{transform:rotate(6.7deg)}62.5%{transform:rotate(7.0deg)}65%{transform:rotate(7.3deg)}67.5%{transform:rotate(7.57deg)}70%{transform:rotate(7.79deg)}72.5%{transform:rotate(7.94deg)}75%{transform:rotate(8.0deg)}77.5%{transform:rotate(7.94deg)}80%{transform:rotate(7.79deg)}82.5%{transform:rotate(7.57deg)}85%{transform:rotate(7.3deg)}87.5%{transform:rotate(7.0deg)}90%{transform:rotate(6.7deg)}92.5%{transform:rotate(6.43deg)}95%{transform:rotate(6.21deg)}97.5%{transform:rotate(6.06deg)}100%{transform:rotate(6.0deg)}}
+@keyframes hk-arm{0%{transform:rotate(-18.0deg)}2.5%{transform:rotate(-17.77deg)}5%{transform:rotate(-17.1deg)}7.5%{transform:rotate(-16.06deg)}10%{transform:rotate(-14.67deg)}12.5%{transform:rotate(-13.0deg)}15%{transform:rotate(-11.09deg)}17.5%{transform:rotate(-8.98deg)}20%{transform:rotate(-6.74deg)}22.5%{transform:rotate(-4.39deg)}25%{transform:rotate(-2.0deg)}27.5%{transform:rotate(0.39deg)}30%{transform:rotate(2.74deg)}32.5%{transform:rotate(4.98deg)}35%{transform:rotate(7.09deg)}37.5%{transform:rotate(9.0deg)}40%{transform:rotate(10.67deg)}42.5%{transform:rotate(12.06deg)}45%{transform:rotate(13.1deg)}47.5%{transform:rotate(13.77deg)}50%{transform:rotate(14.0deg)}52.5%{transform:rotate(13.77deg)}55%{transform:rotate(13.1deg)}57.5%{transform:rotate(12.06deg)}60%{transform:rotate(10.67deg)}62.5%{transform:rotate(9.0deg)}65%{transform:rotate(7.09deg)}67.5%{transform:rotate(4.98deg)}70%{transform:rotate(2.74deg)}72.5%{transform:rotate(0.39deg)}75%{transform:rotate(-2.0deg)}77.5%{transform:rotate(-4.39deg)}80%{transform:rotate(-6.74deg)}82.5%{transform:rotate(-8.98deg)}85%{transform:rotate(-11.09deg)}87.5%{transform:rotate(-13.0deg)}90%{transform:rotate(-14.67deg)}92.5%{transform:rotate(-16.06deg)}95%{transform:rotate(-17.1deg)}97.5%{transform:rotate(-17.77deg)}100%{transform:rotate(-18.0deg)}}
+@keyframes hk-fore{0%{transform:rotate(-45.0deg)}2.5%{transform:rotate(-44.8deg)}5%{transform:rotate(-44.24deg)}7.5%{transform:rotate(-43.36deg)}10%{transform:rotate(-42.19deg)}12.5%{transform:rotate(-40.78deg)}15%{transform:rotate(-39.17deg)}17.5%{transform:rotate(-37.39deg)}20%{transform:rotate(-35.5deg)}22.5%{transform:rotate(-33.52deg)}25%{transform:rotate(-31.5deg)}27.5%{transform:rotate(-29.48deg)}30%{transform:rotate(-27.5deg)}32.5%{transform:rotate(-25.61deg)}35%{transform:rotate(-23.83deg)}37.5%{transform:rotate(-22.22deg)}40%{transform:rotate(-20.81deg)}42.5%{transform:rotate(-19.64deg)}45%{transform:rotate(-18.76deg)}47.5%{transform:rotate(-18.2deg)}50%{transform:rotate(-18.0deg)}52.5%{transform:rotate(-18.2deg)}55%{transform:rotate(-18.76deg)}57.5%{transform:rotate(-19.64deg)}60%{transform:rotate(-20.81deg)}62.5%{transform:rotate(-22.22deg)}65%{transform:rotate(-23.83deg)}67.5%{transform:rotate(-25.61deg)}70%{transform:rotate(-27.5deg)}72.5%{transform:rotate(-29.48deg)}75%{transform:rotate(-31.5deg)}77.5%{transform:rotate(-33.52deg)}80%{transform:rotate(-35.5deg)}82.5%{transform:rotate(-37.39deg)}85%{transform:rotate(-39.17deg)}87.5%{transform:rotate(-40.78deg)}90%{transform:rotate(-42.19deg)}92.5%{transform:rotate(-43.36deg)}95%{transform:rotate(-44.24deg)}97.5%{transform:rotate(-44.8deg)}100%{transform:rotate(-45.0deg)}}
+@keyframes hk-pole{0%{transform:rotate(83.0deg)}2.5%{transform:rotate(79.0deg)}5%{transform:rotate(74.74deg)}7.5%{transform:rotate(70.29deg)}10%{transform:rotate(65.72deg)}12.5%{transform:rotate(61.1deg)}15%{transform:rotate(56.5deg)}17.5%{transform:rotate(52.0deg)}20%{transform:rotate(47.67deg)}22.5%{transform:rotate(43.58deg)}25%{transform:rotate(39.8deg)}27.5%{transform:rotate(36.4deg)}30%{transform:rotate(33.46deg)}32.5%{transform:rotate(31.05deg)}35%{transform:rotate(29.24deg)}37.5%{transform:rotate(28.1deg)}40%{transform:rotate(27.7deg)}42.5%{transform:rotate(28.12deg)}45%{transform:rotate(29.43deg)}47.5%{transform:rotate(31.7deg)}50%{transform:rotate(35.0deg)}52.5%{transform:rotate(39.35deg)}55%{transform:rotate(44.59deg)}57.5%{transform:rotate(50.47deg)}60%{transform:rotate(56.79deg)}62.5%{transform:rotate(63.3deg)}65%{transform:rotate(69.79deg)}67.5%{transform:rotate(76.03deg)}70%{transform:rotate(81.8deg)}72.5%{transform:rotate(86.86deg)}75%{transform:rotate(91.0deg)}77.5%{transform:rotate(94.04deg)}80%{transform:rotate(96.0deg)}82.5%{transform:rotate(96.98deg)}85%{transform:rotate(97.05deg)}87.5%{transform:rotate(96.3deg)}90%{transform:rotate(94.8deg)}92.5%{transform:rotate(92.64deg)}95%{transform:rotate(89.9deg)}97.5%{transform:rotate(86.66deg)}100%{transform:rotate(83.0deg)}}
+@keyframes hk-pack{0%{transform:rotate(-1.2deg)}2.5%{transform:rotate(-1.13deg)}5%{transform:rotate(-0.95deg)}7.5%{transform:rotate(-0.68deg)}10%{transform:rotate(-0.36deg)}12.5%{transform:rotate(0.0deg)}15%{transform:rotate(0.36deg)}17.5%{transform:rotate(0.68deg)}20%{transform:rotate(0.95deg)}22.5%{transform:rotate(1.13deg)}25%{transform:rotate(1.2deg)}27.5%{transform:rotate(1.13deg)}30%{transform:rotate(0.95deg)}32.5%{transform:rotate(0.68deg)}35%{transform:rotate(0.36deg)}37.5%{transform:rotate(-0.0deg)}40%{transform:rotate(-0.36deg)}42.5%{transform:rotate(-0.68deg)}45%{transform:rotate(-0.95deg)}47.5%{transform:rotate(-1.13deg)}50%{transform:rotate(-1.2deg)}52.5%{transform:rotate(-1.13deg)}55%{transform:rotate(-0.95deg)}57.5%{transform:rotate(-0.68deg)}60%{transform:rotate(-0.36deg)}62.5%{transform:rotate(0.0deg)}65%{transform:rotate(0.36deg)}67.5%{transform:rotate(0.68deg)}70%{transform:rotate(0.95deg)}72.5%{transform:rotate(1.13deg)}75%{transform:rotate(1.2deg)}77.5%{transform:rotate(1.13deg)}80%{transform:rotate(0.95deg)}82.5%{transform:rotate(0.68deg)}85%{transform:rotate(0.36deg)}87.5%{transform:rotate(-0.0deg)}90%{transform:rotate(-0.36deg)}92.5%{transform:rotate(-0.68deg)}95%{transform:rotate(-0.95deg)}97.5%{transform:rotate(-1.13deg)}100%{transform:rotate(-1.2deg)}}
+
+#auth-scene{overflow:hidden;}
+#auth-scene svg{display:block;}
+.as-stage{position:absolute; left:50%; bottom:0; width:max(100vw, 177.7778vh); aspect-ratio:16/9; transform:translateX(-50%);}
+.as-stage > svg.as-base{position:absolute; inset:0; width:100%; height:100%;}
+.as-layer{position:absolute; left:0; top:0; width:100%; height:100%; overflow:hidden; pointer-events:none;}
+.as-strip{display:flex; width:200%; height:100%; will-change:transform; animation:as-scroll var(--d,20s) linear infinite;}
+.as-strip > svg{flex:0 0 50%; width:50%; height:100%;}
+@keyframes as-scroll{to{transform:translateX(-50%);}}
+.as-fill{position:absolute; left:0; top:0; width:100%; height:100%;}
+.as-sun{animation:as-breathe 7s ease-in-out infinite alternate;}
+@keyframes as-breathe{from{opacity:.55;} to{opacity:1;}}
+.as-tw{animation:as-twinkle var(--d,3s) ease-in-out infinite alternate; animation-delay:var(--dl,0s);}
+@keyframes as-twinkle{from{opacity:.15;} to{opacity:1;}}
+.as-bird{position:absolute; left:0; width:5%; animation:as-fly var(--d,70s) linear infinite; animation-delay:var(--dl,0s); will-change:transform;}
+@keyframes as-fly{from{transform:translateX(-120%);} to{transform:translateX(2200%);}}
+.as-wing{transform-box:fill-box; transform-origin:50% 100%; animation:as-flap .55s ease-in-out infinite alternate; animation-delay:var(--dl,0s);}
+@keyframes as-flap{from{transform:scaleY(1);} to{transform:scaleY(-.45);}}
+.as-ff{animation:as-ffloat var(--d,8s) ease-in-out infinite alternate, as-fblink var(--b,3s) ease-in-out infinite alternate; animation-delay:var(--dl,0s);}
+@keyframes as-ffloat{from{transform:translate(0,0);} to{transform:translate(var(--dx,20px),var(--dy,-16px));}}
+@keyframes as-fblink{from{opacity:.1;} to{opacity:.95;}}
+.hk-walk{position:absolute; pointer-events:none;}
+.hk-walk svg{width:100%; height:100%; overflow:visible;}
+.hk-bob{animation:hk-bob 1.1s linear infinite;}
+.hk-torso{animation:hk-sway 1.1s linear infinite;}
+.hk-thigh{animation:hk-thigh 1.1s linear infinite;}
+.hk-shin{animation:hk-shin 1.1s linear infinite;}
+.hk-foot{animation:hk-foot 1.1s linear infinite;}
+.hk-arm{animation:hk-arm 1.1s linear infinite;}
+.hk-fore{animation:hk-fore 1.1s linear infinite;}
+.hk-pole{animation:hk-pole 1.1s linear infinite;}
+.hk-pack{animation:hk-pack 1.1s linear infinite;}
+.hk-puff{transform-box:fill-box; transform-origin:center; opacity:0; animation:hk-puff 1.1s ease-out infinite;}
+@keyframes hk-puff{0%{opacity:0; transform:translate(0,0) scale(.4);} 8%{opacity:.4;} 100%{opacity:0; transform:translate(-100px,-14px) scale(2.3);}}
+@media (prefers-reduced-motion: reduce){ .as-stage *{animation-play-state:paused !important;} }
 </style>
 </head>
 <body>
@@ -3507,9 +3553,118 @@ function buildAuthScene(){
 }
 
 let authSceneBuilt = false;
+
+function hikerSVG(){
+  const NEAR = "#060b08", FAR = "#101b15", PACK = "#0c150f", DET = "#1a2a20";
+  const leg = (delay, col) => `<g class="hk-thigh" style="animation-delay:${delay}s"><path d="M-9,-3 C-11,14 -9,32 -7,49 L6.5,49 C8.5,32 10.5,14 9.5,-3 Z" fill="${col}"/><g transform="translate(0,48)"><g class="hk-shin" style="animation-delay:${delay}s"><path d="M-7,-1 C-8,12 -7,26 -5.2,42 L5.2,42 C6.2,26 7.5,12 7,-1 Z" fill="${col}"/><g transform="translate(0,44)"><g class="hk-foot" style="animation-delay:${delay}s"><path d="M-6,-7 L6.5,-7 L7,2 C12,3 17,5 18.5,7.5 L18.5,8 L-7.5,8 Z" fill="${col}"/></g></g></g></g></g>`;
+  const arm = (delay, col, pole) => `<g transform="translate(2,-62)"><g class="hk-arm" style="animation-delay:${delay}s"><path d="M-5.5,-2 C-7,10 -5.5,20 -4.2,29 L4.8,29 C6,20 6.5,10 5.5,-2 Z" fill="${col}"/><g transform="translate(0,28)"><g class="hk-fore" style="animation-delay:${delay}s"><path d="M-4.4,-1 L4.8,-1 L3.6,24 L-3.4,24 Z" fill="${col}"/><circle cx="0.2" cy="26" r="4.3" fill="${col}"/><g transform="translate(0.2,25)"><g class="hk-pole" style="animation-delay:${delay}s"><rect x="-1.1" y="-14" width="2.2" height="144" fill="${pole}"/><rect x="-1.8" y="-12" width="3.6" height="9" rx="1.6" fill="${col}"/><ellipse cx="0" cy="119" rx="4.8" ry="1.3" fill="${pole}"/></g></g></g></g></g></g>`;
+  const torso = `
+    <g transform="translate(0,0)"><g class="hk-torso">
+      ${arm(0, FAR, FAR)}
+      <g transform="translate(-12,-40)"><g class="hk-pack"><g transform="translate(12,40)">
+        <path d="M-12,-64 L-31,-64 Q-40,-64 -40,-55 L-40,-17 Q-40,-8 -31,-8 L-12,-8 Z" fill="${PACK}"/>
+        <path d="M-40,-34 Q-47,-32 -47,-22 Q-47,-12 -40,-12 Z" fill="${PACK}"/>
+        <rect x="-44" y="-78" width="36" height="14" rx="7" fill="#09100c"/>
+        <path d="M-40,-46 L-12,-46 M-30,-78 L-30,-64 M-20,-78 L-20,-64" stroke="${DET}" stroke-width="1.3" fill="none"/>
+      </g></g></g>
+      <path d="M-12.5,2 C-14,-20 -13.5,-46 -10.5,-65 C-6,-69 6,-69 11.5,-66 C14.5,-46 14.5,-20 12,2 Z" fill="${NEAR}"/>
+      <path d="M-11,-63 C-3,-68 5,-63 7,-52 L4.5,-50 C2.5,-57 -3,-60 -11,-57 Z" fill="${PACK}"/>
+      <rect x="-13" y="-6" width="26" height="5" fill="${DET}"/>
+      <path d="M-3.5,-66 L5.5,-66 L5.5,-75 L-3.5,-75 Z" fill="${NEAR}"/>
+      <ellipse cx="3" cy="-85" rx="10" ry="11.5" fill="${NEAR}"/>
+      <path d="M12.5,-86 L16,-81 L12,-80 Z" fill="${NEAR}"/>
+      <path d="M-5.5,-90 C-5.5,-103 13,-103 13,-90 Z" fill="${NEAR}"/>
+      <ellipse cx="3.5" cy="-90.5" rx="20" ry="3.6" fill="${NEAR}"/>
+      ${arm(-0.55, NEAR, "#0b120e")}
+    </g></g>`;
+  return `<svg viewBox="-150 -270 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><filter id="hk-rim" x="-25%" y="-10%" width="150%" height="125%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="2.2" dy="-0.7" result="o"/><feComposite in="o" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="#ffc878" flood-opacity="0.8"/><feComposite in2="edge" operator="in" result="rim"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rim"/></feMerge></filter></defs>
+    <g transform="scale(1.1)">
+      <ellipse cx="-34" cy="2" rx="80" ry="5" fill="rgba(0,0,0,0.36)"/>
+      <circle class="hk-puff" cx="38" cy="-3" r="3.4" fill="#d9b98a" style="animation-delay:0s"/>
+      <circle class="hk-puff" cx="38" cy="-3" r="3.4" fill="#d9b98a" style="animation-delay:-0.55s"/>
+      <g filter="url(#hk-rim)"><g transform="translate(0,-100)"><g class="hk-bob">
+        ${leg(-0.55, FAR)}
+        ${torso}
+        ${leg(0, NEAR)}
+      </g></g></g>
+    </g></svg>`;
+}
+
+function buildAuthOverlays(){
+  const W = 1600, H = 900;
+  let seed = 90210;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const f = n => n.toFixed(1);
+  const svg = (inner, defs) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${defs ? "<defs>" + defs + "</defs>" : ""}${inner}</svg>`;
+  const strip = (inner, defs, dur) => { const t = svg(inner, defs); return `<div class="as-layer"><div class="as-strip" style="--d:${dur}s">${t}${t}</div></div>`; };
+  const edge = (x, k, a, b) => a*Math.sin(2*Math.PI*x/W*k) + b*Math.sin(2*Math.PI*x/W*(k*2+1) + 1.3);
+
+  // sun glow that breathes
+  const sun = `<div class="as-layer as-sun">${svg('<circle cx="1184" cy="520" r="360" fill="url(#as-sg)"/>', '<radialGradient id="as-sg"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.42"/><stop offset="0.45" stop-color="#ffc766" stop-opacity="0.16"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient>')}</div>`;
+
+  // twinkling stars
+  let st = "";
+  for(let i = 0; i < 22; i++) st += `<circle class="as-tw" style="--d:${f(2 + rnd()*3)}s; --dl:-${f(rnd()*4)}s" cx="${f(rnd()*W)}" cy="${f(10 + rnd()*230)}" r="${f(0.8 + rnd()*1.2)}" fill="#fff"/>`;
+  const stars = `<div class="as-layer">${svg(st)}</div>`;
+
+  // a few birds crossing the sky
+  let birds = "";
+  [[250, 95, 0], [275, 80, -4], [232, 85, -8]].forEach((b, i) => {
+    birds += `<div class="as-bird" style="top:${f(b[0]/H*100)}%; --d:${b[1]}s; --dl:-${f(10 + i*17)}s"><svg viewBox="-12 -10 24 14" aria-hidden="true"><g class="as-wing" style="--dl:-${f(rnd()*.5)}s"><path d="M-10,0 Q-5,-8 0,0 Q5,-8 10,0 Q5,-4 0,2 Q-5,-4 -10,0 Z" fill="#06100c" opacity="0.8"/></g></svg></div>`;
+  });
+
+  // mist
+  const mistDefs = '<radialGradient id="as-mg"><stop offset="0" stop-color="#eaf3ea" stop-opacity="0.30"/><stop offset="1" stop-color="#eaf3ea" stop-opacity="0"/></radialGradient>';
+  const mist = (ys, n, op) => { let m = ""; for(let i = 0; i < n; i++){ const x = rnd()*W, y = ys[0] + rnd()*(ys[1]-ys[0]), rx = 240 + rnd()*200, ry = 26 + rnd()*26; [0, -W, W].forEach(o => { m += `<ellipse cx="${f(x+o)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="url(#as-mg)" opacity="${op}"/>`; }); } return m; };
+
+  // distant tree line (slow parallax)
+  let tr = `<path d="M0,830 ${[...Array(41)].map((_, i) => "L" + f(i*40) + "," + f(830 + edge(i*40, 2, 5, 2.5))).join(" ")} L${W},900 L0,900 Z" fill="#0c1a13"/>`;
+  for(let x = 34; x < W - 34; x += 22 + rnd()*26){
+    const h = 42 + rnd()*52, w = h*0.34, y = 836 + edge(x, 2, 5, 2.5) + rnd()*4, c = rnd() < 0.5 ? "#0a1710" : "#0d1c14";
+    tr += `<path d="M${f(x)},${f(y-h)} L${f(x+w*0.55)},${f(y-h*0.62)} L${f(x+w*0.25)},${f(y-h*0.62)} L${f(x+w*0.85)},${f(y-h*0.3)} L${f(x+w*0.4)},${f(y-h*0.3)} L${f(x+w)},${f(y)} L${f(x-w)},${f(y)} L${f(x-w*0.4)},${f(y-h*0.3)} L${f(x-w*0.85)},${f(y-h*0.3)} L${f(x-w*0.25)},${f(y-h*0.62)} L${f(x-w*0.55)},${f(y-h*0.62)} Z" fill="${c}"/>`;
+  }
+  tr += '<rect x="0" y="800" width="1600" height="100" fill="url(#as-tf)"/>';
+  const treeDefs = '<linearGradient id="as-tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa090" stop-opacity="0"/><stop offset="1" stop-color="#7fa090" stop-opacity="0.16"/></linearGradient>';
+
+  // ground + trail (moves at walking speed so the boots stay planted)
+  let gr = `<path d="M0,900 L0,${f(846 + edge(0, 3, 3, 1.5))} ${[...Array(81)].map((_, i) => "L" + f(i*20) + "," + f(846 + edge(i*20, 3, 3, 1.5))).join(" ")} L${W},900 Z" fill="#12231a"/>`;
+  gr += `<path d="M0,${f(853 + edge(0, 2, 2, 1))} ${[...Array(81)].map((_, i) => "L" + f(i*20) + "," + f(853 + edge(i*20, 2, 2, 1))).join(" ")} L${W},900 L0,900 Z" fill="url(#as-trail)"/>`;
+  for(let i = 0; i < 46; i++){ const x = 20 + rnd()*1560, y = 858 + rnd()*22; gr += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(1.5 + rnd()*3.6)}" ry="${f(0.8 + rnd()*1.5)}" fill="${rnd() < 0.5 ? "#2c2616" : "#7a6038"}" opacity="${f(0.45 + rnd()*0.4)}"/>`; }
+  for(let i = 0; i < 7; i++){ const x = 80 + rnd()*1440, w = 10 + rnd()*16, y = 856 + rnd()*10; gr += `<path d="M${f(x-w)},${f(y+7)} Q${f(x-w*0.7)},${f(y-w*0.55)} ${f(x)},${f(y-w*0.62)} Q${f(x+w*0.8)},${f(y-w*0.5)} ${f(x+w)},${f(y+7)} Z" fill="#0b130e"/><path d="M${f(x-w*0.6)},${f(y-w*0.3)} Q${f(x)},${f(y-w*0.75)} ${f(x+w*0.5)},${f(y-w*0.3)}" stroke="#a98a55" stroke-width="1" fill="none" opacity="0.5"/>`; }
+  for(let x = 18; x < W - 18; x += 14 + rnd()*20){ const h = 10 + rnd()*20, l = (rnd() - 0.5)*12, y = 850 + edge(x, 3, 3, 1.5) + 3; gr += `<path d="M${f(x-2)},${f(y)} Q${f(x+l*0.4)},${f(y-h*0.6)} ${f(x+l)},${f(y-h)} Q${f(x+l*0.5+1)},${f(y-h*0.5)} ${f(x+2.5)},${f(y)} Z" fill="#0a150e"/>`; }
+  const groundDefs = '<linearGradient id="as-trail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5530"/><stop offset="0.35" stop-color="#3d3320"/><stop offset="1" stop-color="#171509"/></linearGradient>';
+
+  // foreground grass (fastest layer)
+  let fg = "";
+  for(let x = 24; x < W - 24; x += 30 + rnd()*70){
+    const n = 4 + Math.floor(rnd()*5);
+    for(let k = 0; k < n; k++){ const bx = x + (k - n/2)*5, h = 22 + rnd()*30, l = (rnd() - 0.5)*30; fg += `<path d="M${f(bx-2.5)},${H+6} Q${f(bx+l*0.4)},${f(H-h*0.6)} ${f(bx+l)},${f(H-h)} Q${f(bx+l*0.5+1.4)},${f(H-h*0.5)} ${f(bx+3)},${H+6} Z" fill="#040806"/>`; }
+  }
+  const fgBase = `<rect x="0" y="${H-6}" width="${W}" height="12" fill="#040806"/>`;
+
+  // fireflies
+  let ff = "";
+  for(let i = 0; i < 10; i++) ff += `<circle class="as-ff" style="--d:${f(6 + rnd()*6)}s; --b:${f(2 + rnd()*3)}s; --dl:-${f(rnd()*6)}s; --dx:${f((rnd()-0.5)*60)}px; --dy:${f(-10 - rnd()*30)}px" cx="${f(60 + rnd()*1480)}" cy="${f(740 + rnd()*100)}" r="2.2" fill="url(#as-fly)"/>`;
+  const ffDefs = '<radialGradient id="as-fly"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.4" stop-color="#ffd86a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffd86a" stop-opacity="0"/></radialGradient>';
+
+  // hiker box: 300x300 scene units, feet on the trail at y=861
+  const hx = 790, gy = 861;
+  const hiker = `<div class="hk-walk" style="left:${f((hx-150)/W*100)}%; top:${f((gy-270)/H*100)}%; width:${f(300/W*100)}%; height:${f(300/H*100)}%">${hikerSVG()}</div>`;
+
+  return sun + stars + birds
+    + strip(mist([690, 800], 5, 1), mistDefs, 150)
+    + strip(tr, treeDefs, 47)
+    + strip(gr, groundDefs, 15.4)
+    + hiker
+    + strip(fgBase + fg, "", 10.3)
+    + strip(mist([815, 880], 4, 0.55), mistDefs, 62)
+    + `<div class="as-layer">${svg(ff, ffDefs)}</div>`;
+}
+
 function ensureAuthScene(){
   const el = document.getElementById("auth-scene");
-  if(el && !authSceneBuilt){ el.innerHTML = buildAuthScene(); authSceneBuilt = true; }
+  if(el && !authSceneBuilt){ el.innerHTML = '<div class="as-stage">' + buildAuthScene().replace("<svg ", '<svg class="as-base" ') + buildAuthOverlays() + '</div>'; authSceneBuilt = true; }
 }
 
 function pwField(id, placeholder, autocomplete){
