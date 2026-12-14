@@ -912,6 +912,49 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
   .mt-hero h2{font-size:26px;}
   .mt-hero-medal svg.medal{width:116px; height:116px;}
 }
+
+/* ===== Trail cards, groups and filters ===== */
+.grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px;}
+.card{border:1px solid rgba(255,255,255,0.35); border-radius:22px; padding:18px 18px 16px; box-shadow:var(--shadow-sm); background:var(--canvas);}
+.card:hover{border-color:rgba(255,255,255,0.35); box-shadow:0 14px 30px -14px rgba(0,0,0,0.6); transform:translateY(-3px);}
+.card.done{background:var(--canvas); box-shadow:var(--shadow-sm), inset 4px 0 0 var(--gold);}
+.card.done:hover{box-shadow:0 14px 30px -14px rgba(0,0,0,0.6), inset 4px 0 0 var(--gold);}
+.card-flags{display:flex; align-items:center; justify-content:flex-end; gap:10px; margin:-4px 0 8px;}
+.card-flags:empty{display:none;}
+.card-done-tag{display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; color:#5a4408; background:var(--gold-tint); border:1px solid rgba(201,162,39,0.5); padding:3px 9px; border-radius:20px;}
+.card-main{display:flex; gap:14px; align-items:center;}
+.card-medal{flex:0 0 auto; display:block; line-height:0;}
+.card:not(.done) .card-medal svg.medal{filter:grayscale(0.92) brightness(0.86) drop-shadow(0 3px 4px rgba(0,0,0,0.3)); opacity:0.78; transition:filter .25s, opacity .25s;}
+.card:not(.done):hover .card-medal svg.medal{filter:grayscale(0.2) drop-shadow(0 4px 5px rgba(0,0,0,0.4)); opacity:1;}
+.card-info{min-width:0; flex:1;}
+.card-name{font-size:17px; line-height:1.15; overflow-wrap:anywhere;}
+.card-place{display:flex; align-items:center; gap:4px; font-style:normal; font-size:12px; margin:5px 0 10px;}
+.card-bottom{flex-wrap:wrap; gap:6px 10px;}
+.masl{font-size:15px;}
+.diff-pill{text-transform:none; letter-spacing:0; font-size:11px; padding:3px 10px;}
+.card .toggle-btn{margin-top:14px; padding:11px 0; border-radius:14px; font-size:12.5px;}
+.card:not(.done) .toggle-btn{background:var(--rust); border-color:var(--rust); color:#fff3e9; box-shadow:0 2px 8px rgba(181,80,46,0.3);}
+.card:not(.done) .toggle-btn:hover{background:#9c4426; border-color:#9c4426;}
+.card.done .toggle-btn{background:var(--moss-tint); color:var(--moss-d); border-color:rgba(107,143,92,0.55);}
+.card.done .toggle-btn .ico{vertical-align:-2px;}
+.group-head{background:rgba(242,233,208,0.05); border:1px solid rgba(242,233,208,0.09); border-radius:16px; padding:12px 16px; margin-left:0; gap:12px;}
+.group-head:hover{background:rgba(242,233,208,0.09);}
+.group-head h3{font-size:16px; letter-spacing:0.04em;}
+.group-head .count{font-size:12px; margin-left:2px;}
+.grp-prog{margin-left:auto; width:84px; height:6px; background:rgba(242,233,208,0.12); border-radius:6px; overflow:hidden;}
+.grp-prog i{display:block; height:100%; border-radius:6px;}
+.group-chevron{margin-left:6px; font-size:0; color:var(--ink-soft); display:flex;}
+.group > .grid{margin-top:2px;}
+.controls-row{gap:10px;}
+.controls-row input[type=text]{padding:12px 14px 12px 42px; border-radius:14px; border:1px solid rgba(242,233,208,0.16); background-color:rgba(242,233,208,0.07); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23cdbf97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:14px center;}
+.controls-row select{appearance:none; -webkit-appearance:none; padding:12px 36px 12px 14px; border-radius:14px; border:1px solid rgba(242,233,208,0.16); background-color:rgba(242,233,208,0.07); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cdbf97' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center;}
+.controls-row select option{background:#263323; color:#f2e9d0;}
+@media (max-width:700px){
+  .grid{grid-template-columns:1fr;}
+  .controls-row select{flex:1 1 calc(50% - 5px);}
+  .controls-row input[type=text]{flex:1 1 100%;}
+  .grp-prog{width:56px;}
+}
 </style>
 </head>
 <body>
@@ -4245,7 +4288,8 @@ function renderLog(){
           <span class="swatch" style="background:${c.fill}"></span>
           <h3>${cat}</h3>
           <span class="count">${doneInGroup}/${list.length} badged</span>
-          <span class="group-chevron">${expanded ? "▲" : "▼"}</span>
+          <span class="grp-prog" aria-hidden="true"><i style="width:${Math.round(doneInGroup/list.length*100)}%; background:${c.fill}"></i></span>
+          <span class="group-chevron">${icon(expanded ? "chevron-up" : "chevron-down", 16)}</span>
         </div>
         ${expanded ? `
           <div class="grid">
@@ -4278,16 +4322,17 @@ function cardHTML(m){
   const photoUrl = state.hikedPhotos[m.id];
   const canEdit = canEditMountain(m);
   return `<div class="card ${done?'done':''}">
-    ${done ? `<div class="stamp">Summited</div>` : ``}
-    <div class="card-top">
-      <span class="mt-link" data-open-mountain="${m.id}">${badgeSVG(m)}</span>
-      ${canEdit ? `<a class="edit-link" data-edit="${m.id}">Edit</a>` : ``}
-    </div>
-    <p class="card-name"><a class="mt-link" data-open-mountain="${m.id}">${esc(m.name)}</a></p>
-    <p class="card-place">${esc(m.place)}</p>
-    <div class="card-bottom">
-      <div class="masl">${m.maslRaw}<small> masl</small></div>
-      <div class="diff-pill" style="background:${c.tint}; color:${c.dk}">${esc(m.difficulty)}</div>
+    <div class="card-flags">${done ? `<span class="card-done-tag">${icon("check",12)} Summited</span>` : ``}${canEdit ? `<a class="edit-link" data-edit="${m.id}">Edit</a>` : ``}</div>
+    <div class="card-main">
+      <span class="mt-link card-medal" data-open-mountain="${m.id}">${badgeSVG(m, 84)}</span>
+      <div class="card-info">
+        <p class="card-name"><a class="mt-link" data-open-mountain="${m.id}">${esc(m.name)}</a></p>
+        <p class="card-place">${icon("map-pin",12)} ${esc(m.place)}</p>
+        <div class="card-bottom">
+          <div class="masl">${m.maslRaw}<small> masl</small></div>
+          <div class="diff-pill" style="background:${c.tint}; color:${c.dk}">${esc(m.difficulty)}</div>
+        </div>
+      </div>
     </div>
     <button class="toggle-btn" data-toggle="${m.id}">${done ? icon("check",14)+" Badge earned" : "Mark as hiked"}</button>
     ${done ? `<div class="climb-date">${dateStr ? esc(formatDate(dateStr)) : "No date logged"} · <a data-edit-date="${m.id}">${dateStr ? "edit" : "add date"}</a></div>` : ``}
