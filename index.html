@@ -1867,6 +1867,14 @@ async function loadFeed(){
       if(commentsRes.error) showToast("Could not load comments: " + commentsRes.error.message);
     }
     commentsData = commentsRes.data || [];
+    // names must never depend on a join that may not exist: look up any missing authors directly
+    const missing = [...new Set(commentsData.filter(c=>!c.profiles).map(c=>c.user_id))];
+    if(missing.length){
+      const pr = await sb.from("profiles").select("id, display_name, avatar_url").in("id", missing);
+      const byId = {}; (pr.data||[]).forEach(p=>{ byId[p.id] = p; });
+      if(state.profile && state.user) byId[state.user.id] = byId[state.user.id] || { display_name: state.profile.display_name, avatar_url: state.profile.avatar_url };
+      commentsData.forEach(c=>{ if(!c.profiles && byId[c.user_id]) c.profiles = byId[c.user_id]; });
+    }
   }
   state.feedPosts = (postsData||[]).map(p=>{
     const likes = likesData.filter(l=>l.post_id===p.id);
