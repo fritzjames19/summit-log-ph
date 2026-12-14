@@ -1052,6 +1052,75 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .be-err{min-height:18px; margin:12px 0 0; font-size:13px; color:#e8c75a;}
 @keyframes be-up{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
 @media (prefers-reduced-motion: reduce){ .be-ov *{animation-duration:.01s !important; animation-delay:0s !important;} .be-rays,.be-confetti{display:none;} }
+
+/* ===== Messenger and chats: dark redesign ===== */
+.chat-panel, .chat-win{--ink:#f2e9d0; --ink-soft:rgba(242,233,208,0.62); color:var(--ink); background:#1c2720; border:1px solid rgba(242,233,208,0.13); border-bottom:none; border-radius:20px 20px 0 0; box-shadow:0 -6px 40px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,0,0,0.3);}
+.chat-win, .chat-panel{width:336px;}
+.chat-win-head, .chat-panel-head{height:56px; padding:0 10px 0 14px; background:linear-gradient(180deg, #2b3d30, #243327); border-bottom:1px solid rgba(242,233,208,0.09);}
+.chat-win-who{gap:10px; font-family:'Inter',sans-serif; font-weight:700; font-size:15px; letter-spacing:0; color:#f6eed7;}
+.gw-sub{font-size:11.5px; opacity:0.7; font-weight:500;}
+.chat-hbtn{width:34px; height:34px; color:rgba(246,238,215,0.82);}
+.chat-hbtn:hover{background:rgba(246,238,215,0.14); color:#fff;}
+.chat-hbtn.on{background:rgba(246,238,215,0.2);}
+.chat-win.min, .chat-panel.collapsed{height:56px;}
+.group-avatar{background:linear-gradient(135deg, #6b8f5c, #4f8f81); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.2);}
+.chat-body{background:#1c2720; padding:14px 12px; gap:4px;}
+.chat-body::-webkit-scrollbar, .chat-list::-webkit-scrollbar{width:6px;}
+.chat-body::-webkit-scrollbar-thumb, .chat-list::-webkit-scrollbar-thumb{background:rgba(242,233,208,0.2); border-radius:6px;}
+.dm-bubble{border-radius:18px; padding:9px 14px; line-height:1.4;}
+.chat-body .dm-bubble{max-width:100%; font-size:14px; padding:9px 14px;}
+.dm-bubble.mine, .chat-body .dm-bubble.mine{background:linear-gradient(135deg, #c85a30, #a9462a); color:#fff3e9; border-bottom-right-radius:6px; box-shadow:0 2px 8px -2px rgba(181,80,46,0.45);}
+.dm-bubble.theirs, .chat-body .dm-bubble.theirs{--ink:#f2e9d0; --ink-soft:rgba(242,233,208,0.62); background:rgba(242,233,208,0.1); color:#f2e9d0; border:1px solid rgba(242,233,208,0.07); border-bottom-left-radius:6px;}
+.dm-bubble .dm-time{font-size:10.5px; opacity:0.6; margin-top:4px;}
+.gm-sender{color:#9fc48f; font-size:11.5px; margin-bottom:3px;}
+.dm-quote{background:rgba(0,0,0,0.22); border-left-color:#c9a227; border-radius:8px;}
+.dm-bubble.mine .dm-quote{background:rgba(0,0,0,0.25); border-left-color:#ffe3c9;}
+.dm-bubble.deleted{border:1px dashed rgba(242,233,208,0.2) !important;}
+.chat-day span{background:rgba(242,233,208,0.08); color:rgba(242,233,208,0.62); letter-spacing:0.08em;}
+.dm-seen{color:#9fc48f; font-size:11px;}
+.dm-more{color:rgba(242,233,208,0.6);} .dm-more:hover{background:rgba(242,233,208,0.12); color:#f2e9d0;}
+.chat-input-row{padding:10px 12px 12px; gap:8px; background:#1c2720; border-top:1px solid rgba(242,233,208,0.09); align-items:center;}
+.chat-input{background:rgba(242,233,208,0.09); border:1px solid rgba(242,233,208,0.1); border-radius:22px; padding:11px 16px; font-size:14px; color:#f6eed7;}
+.chat-input::placeholder, .chat-panel-search input::placeholder, .gi-input::placeholder{color:rgba(242,233,208,0.45);}
+.chat-input:focus{border-color:rgba(232,162,127,0.7); box-shadow:0 0 0 3px rgba(181,80,46,0.2); background:rgba(242,233,208,0.12);}
+.chat-send{width:40px; height:40px; background:linear-gradient(135deg, #c85a30, #a9462a); box-shadow:0 4px 12px -3px rgba(181,80,46,0.6);}
+.chat-send:hover{background:linear-gradient(135deg, #d4623a, #b34e2f);}
+.chat-attach{color:rgba(242,233,208,0.75);} .chat-attach:hover{background:rgba(242,233,208,0.12); color:#fff;}
+.chat-attach-strip, .chat-sending, .chat-replybar{background:#1c2720;}
+.chat-replybar{border-top:1px solid rgba(242,233,208,0.09);}
+.chat-replybar .rb-text span, .chat-sending{color:rgba(242,233,208,0.62);}
+.chat-panel-body{background:#1c2720;}
+.chat-panel-search{padding:12px 12px 8px;}
+.chat-panel-search input{background:rgba(242,233,208,0.09); border:1px solid rgba(242,233,208,0.1); border-radius:22px; padding:11px 16px; font-size:14px; color:#f6eed7;}
+.chat-panel-search input:focus{border-color:rgba(232,162,127,0.7); box-shadow:0 0 0 3px rgba(181,80,46,0.2);}
+.chat-newgroup{margin:0 12px 8px; padding:10px 12px; border:1px solid rgba(242,233,208,0.22); border-radius:22px; background:transparent; color:#f2e9d0; font-size:13px;}
+.chat-newgroup:hover{background:rgba(242,233,208,0.09);}
+.chat-list{padding:2px 8px 10px;}
+.chat-row{padding:10px; border-radius:14px; gap:12px;}
+.chat-row:hover{background:rgba(242,233,208,0.08);}
+.chat-row-name{font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px; color:#f6eed7;}
+.chat-row-prev{font-size:12.5px; color:rgba(242,233,208,0.58);}
+.chat-row.unread .chat-row-prev{color:#f6eed7; font-weight:600;}
+.chat-dot{width:11px; height:11px; background:#e0673a; box-shadow:0 0 0 3px rgba(224,103,58,0.25);}
+.chat-row-act{color:rgba(242,233,208,0.6);} .chat-row-act:hover{background:rgba(242,233,208,0.12); color:#f2e9d0;}
+.chat-archived-toggle{background:rgba(242,233,208,0.07); color:#f2e9d0; border-radius:14px;}
+.chat-archived-toggle:hover{background:rgba(242,233,208,0.12);}
+.chat-empty{color:rgba(242,233,208,0.6);}
+.group-info{background:#1c2720;}
+.gi-title{font-family:'Inter',sans-serif; font-weight:700; font-size:18px;}
+.gi-section h5{color:rgba(242,233,208,0.55);}
+.gi-input{background:rgba(242,233,208,0.09); border:1px solid rgba(242,233,208,0.12); color:#f6eed7; border-radius:12px;}
+.gi-x:hover{background:rgba(242,233,208,0.1);}
+.gi-leave{border-radius:22px; color:#f0a58a; border-color:rgba(240,165,138,0.55);} .gi-leave:hover{background:rgba(224,103,58,0.15);}
+.gc-chip{background:rgba(107,143,92,0.25); color:#e5efdc;}
+.chat-win .btn, .chat-panel .btn{border-radius:20px;}
+.chat-dock{right:20px; gap:14px;}
+@media (max-width:760px){
+  .chat-win, .chat-panel{border-radius:0; width:100%; border:none;}
+  .chat-win-head{height:60px; padding-top:env(safe-area-inset-top, 0px);}
+  .chat-input-row{padding-bottom:max(12px, env(safe-area-inset-bottom, 0px));}
+  .chat-body .dm-bubble{font-size:15px;}
+}
 /* ===== Login: animated hiker scene ===== */
 @keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
 @keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
