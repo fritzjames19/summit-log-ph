@@ -1170,6 +1170,51 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .pp-follow{width:100% !important; margin-top:0 !important; padding:10px 0 !important; border-radius:14px !important; font-size:12.5px !important; background:var(--rust); border-color:var(--rust); color:#fff3e9;}
 .pp-follow.on{background:transparent; color:#cfe3c4; border:1px solid rgba(207,227,196,0.5);}
 @media (max-width:560px){ .pod{gap:6px;} .pod-name{font-size:13.5px;} .pod-stat{font-size:11px;} .pod-slot.p1 .pod-plinth{height:112px;} .pod-slot.p2 .pod-plinth{height:84px;} .pod-slot.p3 .pod-plinth{height:64px;} .rk-nums span{display:none;} }
+
+/* ===== Dialogs and forms ===== */
+.modal-backdrop{background:rgba(8,14,10,0.7); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
+.modal-box{max-width:440px; border-radius:26px; padding:28px 28px 24px; border:none; box-shadow:0 30px 70px -18px rgba(0,0,0,0.7), 0 0 0 1px rgba(0,0,0,0.08); animation:modal-in .28s cubic-bezier(.2,.9,.3,1.1);}
+@keyframes modal-in{ from{ transform:translateY(18px) scale(0.96); opacity:0; } to{ transform:none; opacity:1; } }
+.modal-box > p:first-child{font:700 18px/1.3 'Inter',sans-serif; color:var(--ink); margin:0 0 18px;}
+.modal-box input, .modal-box textarea, .modal-box select{border:1.5px solid rgba(42,47,34,0.2); border-radius:14px; padding:12px 14px; font-size:15px; background:#fffdf5; transition:border-color .15s, box-shadow .15s;}
+.modal-box textarea{font-size:14.5px; line-height:1.5; resize:vertical; min-height:84px;}
+.modal-box input:focus, .modal-box textarea:focus, .modal-box select:focus{border-color:var(--rust); box-shadow:0 0 0 4px rgba(181,80,46,0.14);}
+.modal-field-label{font:600 13px 'Inter',sans-serif; text-transform:none; letter-spacing:0; color:var(--ink); margin:2px 0 6px;}
+.modal-box input[type=file]{padding:10px 12px; border-style:dashed; font-size:13px; color:var(--ink-soft); cursor:pointer;}
+.modal-box input[type=file]::file-selector-button{margin-right:12px; padding:8px 14px; border:none; border-radius:20px; background:var(--ink); color:#f2e9d0; font:600 12.5px 'Inter',sans-serif; cursor:pointer;}
+.modal-photo-preview{border-radius:16px; max-height:200px; width:100%; object-fit:cover;}
+.modal-box a[data-clear-date], .modal-box a[data-remove-photo]{color:var(--rust) !important; font-size:12.5px !important;}
+.modal-actions{gap:10px; margin-top:6px; justify-content:flex-end;}
+.modal-actions .btn, .modal-actions .toggle-btn{border-radius:14px; padding:12px 22px; font:700 13.5px 'Inter',sans-serif; letter-spacing:0; text-transform:none;}
+.modal-actions .btn{background:var(--rust); color:#fff3e9; box-shadow:0 6px 16px -6px rgba(181,80,46,0.7);}
+.modal-actions .btn:hover{background:#9c4426;}
+.modal-actions .toggle-btn{background:transparent; border:1.5px solid rgba(42,47,34,0.28); color:var(--ink);}
+.modal-actions .toggle-btn:hover{background:rgba(42,47,34,0.07);}
+.card.editing{border:1px solid rgba(255,255,255,0.35); border-radius:22px; padding:20px; box-shadow:0 16px 40px -18px rgba(0,0,0,0.6);}
+.card.editing:hover{transform:none;}
+.edit-field{margin-bottom:12px;}
+.edit-field label{font:600 13px 'Inter',sans-serif; text-transform:none; letter-spacing:0; color:var(--ink); margin-bottom:6px;}
+.edit-field input, .edit-field select{padding:11px 13px; font-size:14.5px; border:1.5px solid rgba(42,47,34,0.2); border-radius:12px; background:#fffdf5;}
+.edit-field input:focus, .edit-field select:focus{border-color:var(--rust); box-shadow:0 0 0 4px rgba(181,80,46,0.14);}
+.card.editing textarea{width:100%; border:1.5px solid rgba(42,47,34,0.2); border-radius:12px; padding:11px 13px; font:400 13.5px/1.5 'JetBrains Mono',monospace; background:#fffdf5; color:var(--ink);}
+.card.editing textarea:focus{border-color:var(--rust); box-shadow:0 0 0 4px rgba(181,80,46,0.14); outline:none;}
+.card.editing > label.modal-field-label{margin-bottom:8px;}
+.edit-actions{gap:10px; margin-top:10px;}
+.edit-actions .btn, .edit-actions .toggle-btn{padding:12px 0; border-radius:12px; font:700 13px 'Inter',sans-serif; text-transform:none; letter-spacing:0;}
+.edit-actions .btn{background:var(--rust); color:#fff3e9;}
+.edit-actions .toggle-btn{background:transparent; border:1.5px solid rgba(42,47,34,0.28); color:var(--ink);}
+.card.editing > .toggle-btn[data-delete]{border-radius:12px; margin-top:12px !important; background:transparent; text-transform:none; letter-spacing:0; font-size:13px;}
+.card.editing > .toggle-btn[data-delete]:hover{background:var(--brick-tint);}
+.btn[data-action="show-add-mountain"]{border-radius:14px; padding:12px 20px;}
+@media (max-width:600px){ .modal-box{max-width:100%; padding:24px 20px 20px; border-radius:24px;} .modal-actions{flex-direction:column-reverse;} .modal-actions .btn,.modal-actions .toggle-btn{width:100%;} }
+
+.card.editing .edit-actions .btn, .card.editing .edit-actions .toggle-btn{display:flex; align-items:center; justify-content:center; min-height:46px; margin:0; padding:0 12px; border-radius:12px; font:700 13.5px 'Inter',sans-serif; text-transform:none; letter-spacing:0; box-shadow:none; transform:none;}
+.card.editing .edit-actions .btn{background:var(--rust); border:1.5px solid var(--rust); color:#fff3e9;}
+.card.editing .edit-actions .btn:hover{background:#9c4426;}
+.card.editing .edit-actions .toggle-btn{background:transparent; border:1.5px solid rgba(42,47,34,0.28); color:#2a2f22;}
+.card.editing .edit-actions .toggle-btn:hover{background:rgba(42,47,34,0.07);}
+.modal-box select, .edit-field select{appearance:none; -webkit-appearance:none; padding-right:38px; background-color:#fffdf5; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232a2f22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center;}
+.card.editing p.fine{font-size:12.5px; line-height:1.55; color:#5b5c47; margin:4px 0 14px;}
 /* ===== Login: animated hiker scene ===== */
 @keyframes hk-thigh{0%{transform:rotate(-24.0deg)}2.5%{transform:rotate(-23.12deg)}5%{transform:rotate(-21.78deg)}7.5%{transform:rotate(-20.02deg)}10%{transform:rotate(-17.9deg)}12.5%{transform:rotate(-15.46deg)}15%{transform:rotate(-12.74deg)}17.5%{transform:rotate(-9.79deg)}20%{transform:rotate(-6.66deg)}22.5%{transform:rotate(-3.38deg)}25%{transform:rotate(0.0deg)}27.5%{transform:rotate(3.42deg)}30%{transform:rotate(6.81deg)}32.5%{transform:rotate(10.07deg)}35%{transform:rotate(13.12deg)}37.5%{transform:rotate(15.87deg)}40%{transform:rotate(18.22deg)}42.5%{transform:rotate(20.11deg)}45%{transform:rotate(21.42deg)}47.5%{transform:rotate(22.08deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(21.12deg)}55%{transform:rotate(19.51deg)}57.5%{transform:rotate(17.28deg)}60%{transform:rotate(14.52deg)}62.5%{transform:rotate(11.33deg)}65%{transform:rotate(7.83deg)}67.5%{transform:rotate(4.12deg)}70%{transform:rotate(0.3deg)}72.5%{transform:rotate(-3.53deg)}75%{transform:rotate(-7.26deg)}77.5%{transform:rotate(-10.79deg)}80%{transform:rotate(-14.0deg)}82.5%{transform:rotate(-16.82deg)}85%{transform:rotate(-19.21deg)}87.5%{transform:rotate(-21.16deg)}90%{transform:rotate(-22.66deg)}92.5%{transform:rotate(-23.71deg)}95%{transform:rotate(-24.29deg)}97.5%{transform:rotate(-24.39deg)}100%{transform:rotate(-24.0deg)}}
 @keyframes hk-shin{0%{transform:rotate(4.0deg)}2.5%{transform:rotate(2.11deg)}5%{transform:rotate(1.28deg)}7.5%{transform:rotate(1.32deg)}10%{transform:rotate(2.05deg)}12.5%{transform:rotate(3.27deg)}15%{transform:rotate(4.78deg)}17.5%{transform:rotate(6.4deg)}20%{transform:rotate(7.94deg)}22.5%{transform:rotate(9.2deg)}25%{transform:rotate(10.0deg)}27.5%{transform:rotate(10.21deg)}30%{transform:rotate(10.0deg)}32.5%{transform:rotate(9.61deg)}35%{transform:rotate(9.28deg)}37.5%{transform:rotate(9.25deg)}40%{transform:rotate(9.76deg)}42.5%{transform:rotate(11.05deg)}45%{transform:rotate(13.36deg)}47.5%{transform:rotate(16.93deg)}50%{transform:rotate(22.0deg)}52.5%{transform:rotate(28.63deg)}55%{transform:rotate(36.16deg)}57.5%{transform:rotate(43.77deg)}60%{transform:rotate(50.62deg)}62.5%{transform:rotate(55.89deg)}65%{transform:rotate(59.04deg)}67.5%{transform:rotate(60.22deg)}70%{transform:rotate(59.68deg)}72.5%{transform:rotate(57.65deg)}75%{transform:rotate(54.36deg)}77.5%{transform:rotate(50.07deg)}80%{transform:rotate(45.0deg)}82.5%{transform:rotate(39.4deg)}85%{transform:rotate(33.48deg)}87.5%{transform:rotate(27.48deg)}90%{transform:rotate(21.61deg)}92.5%{transform:rotate(16.11deg)}95%{transform:rotate(11.19deg)}97.5%{transform:rotate(7.08deg)}100%{transform:rotate(4.0deg)}}
@@ -4888,7 +4933,7 @@ function renderControls(){
 
 function renderAddMountainSection(){
   if(state.showBulkImport){
-    return `<div class="card editing" style="max-width:480px; margin:2px 0 24px;">
+    return `<div class="card editing" style="max-width:520px; margin:2px 0 24px;">
       <label class="modal-field-label">Paste rows: Mountain, Place, Difficulty, MASL</label>
       <textarea id="bulk-import-text" rows="8" placeholder="Mt. Example,Province,Moderate,1234
 Mt. Another,Province,Difficult,987+"></textarea>
@@ -4905,7 +4950,7 @@ Mt. Another,Province,Difficult,987+"></textarea>
       <button class="toggle-btn" data-action="show-bulk-import" style="width:auto; margin-top:0;">${icon("clipboard",16)} Paste a list instead</button>
     </div>`;
   }
-  return `<div class="card editing" style="max-width:340px; margin:2px 0 24px;">
+  return `<div class="card editing" style="max-width:440px; margin:2px 0 24px;">
     <div class="edit-field"><label>Name</label><input type="text" id="add-name" placeholder="Mt. Example"></div>
     <div class="edit-field"><label>Place</label><input type="text" id="add-place" placeholder="Province"></div>
     <div class="edit-field"><label>Difficulty</label>
