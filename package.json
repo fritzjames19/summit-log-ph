@@ -1,0 +1,26 @@
+{
+  "name": "summit-log-ph",
+  "version": "1.0.0",
+  "description": "Summit Log PH",
+  "main": "index.js",
+  "scripts": {
+    "sync": "mkdir -p www && cp summit-log-web.html www/index.html && cap sync android"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fritzjames19/summit-log-ph.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/fritzjames19/summit-log-ph/issues"
+  },
+  "homepage": "https://github.com/fritzjames19/summit-log-ph#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^9.2.0"
+  },
+  "private": true
+}

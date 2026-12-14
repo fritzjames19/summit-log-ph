@@ -1,0 +1,7 @@
+{
+  "appId": "ph.summitlog.app",
+  "appName": "Summit Log PH",
+  "webDir": "www",
+  "backgroundColor": "#202b21",
+  "android": { "allowMixedContent": false }
+}
