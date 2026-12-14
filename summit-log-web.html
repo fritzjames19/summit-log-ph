@@ -1810,7 +1810,19 @@ async function loadFeed(){
   if(postIds.length){
     const likesRes = await sb.from("post_likes").select("post_id, user_id").in("post_id", postIds);
     likesData = likesRes.data || [];
-    const commentsRes = await sb.from("post_comments").select(commentCols()).in("post_id", postIds).order("created_at", {ascending:true});
+    let commentsRes = await sb.from("post_comments").select(commentCols()).in("post_id", postIds).order("created_at", {ascending:true});
+    // a missing optional column must never hide every comment: drop it and ask again
+    if(commentsRes.error && commentReplyToOk && /reply_to_comment_id/i.test(commentsRes.error.message || "")){
+      commentReplyToOk = false;
+      commentsRes = await sb.from("post_comments").select(commentCols()).in("post_id", postIds).order("created_at", {ascending:true});
+    }
+    if(commentsRes.error){
+      for(const cols of ["id, post_id, user_id, content, created_at, parent_comment_id, profiles(display_name, avatar_url)", "id, post_id, user_id, content, created_at, parent_comment_id", "id, post_id, user_id, content, created_at"]){
+        commentsRes = await sb.from("post_comments").select(cols).in("post_id", postIds).order("created_at", {ascending:true});
+        if(!commentsRes.error) break;
+      }
+      if(commentsRes.error) showToast("Could not load comments: " + commentsRes.error.message);
+    }
     commentsData = commentsRes.data || [];
   }
   state.feedPosts = (postsData||[]).map(p=>{
