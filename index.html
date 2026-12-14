@@ -868,6 +868,50 @@ svg.medal{display:block; overflow:visible; filter:drop-shadow(0 4px 5px rgba(0,0
 .auth-patch svg{width:100%; height:100%;}
 .fb-badge-row svg.medal{filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));}
 @media (max-width:600px){ .wall-badge svg.medal{width:78px; height:78px;} }
+
+/* ===== Mountain information page ===== */
+.mt-link{cursor:pointer;}
+a.mt-link{color:inherit; text-decoration:none;}
+a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
+.mt-hero{display:flex; gap:26px; align-items:center; background:var(--bg-raised); border:1px solid rgba(242,233,208,0.1); border-radius:24px; padding:26px 28px; box-shadow:var(--shadow-sm);}
+.mt-hero-medal{flex:0 0 auto;}
+.mt-hero-text{min-width:0;}
+.mt-hero h2{font-size:32px; letter-spacing:0.02em; margin:0 0 6px; color:var(--canvas); overflow-wrap:anywhere;}
+.mt-place{display:flex; align-items:center; gap:6px; color:var(--ink-soft); font-size:14px; margin:0 0 14px;}
+.mt-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+.mt-chip{font-size:12px; font-weight:700; padding:5px 12px; border-radius:20px;}
+.mt-chip-line{border:1px solid rgba(242,233,208,0.22); color:var(--ink);}
+.mt-status{display:flex; flex-wrap:wrap; align-items:center; gap:12px;}
+.mt-muted{color:var(--ink-soft); font-size:13px; margin:0;}
+.mt-muted a{color:var(--gold); cursor:pointer; text-decoration:underline;}
+.mt-h{margin:30px 0 4px; font-size:17px;}
+.mt-box{background:var(--bg-raised); border:1px solid rgba(242,233,208,0.1); border-radius:18px; padding:18px 20px; margin-top:10px;}
+.mt-box .stat-row:last-child{margin-bottom:0;}
+.mt-bar.me .stat-label{color:var(--gold);}
+.mt-bar[data-open-mountain]:hover .stat-label{text-decoration:underline;}
+.mt-climbers{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px;}
+.mt-climber{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; cursor:pointer; background:rgba(242,233,208,0.05);}
+.mt-climber:hover{background:rgba(242,233,208,0.1);}
+.mt-climber.me{box-shadow:inset 0 0 0 1px rgba(201,162,39,0.55);}
+.mt-climber-t{display:flex; flex-direction:column; min-width:0;}
+.mt-climber-t b{font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.mt-climber-t span{font-size:11.5px; color:var(--ink-soft);}
+.mt-post{padding:12px 0; border-bottom:1px solid rgba(242,233,208,0.08);}
+.mt-post:last-child{border-bottom:none; padding-bottom:0;}
+.mt-post:first-child{padding-top:0;}
+.mt-post-h{display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13.5px;}
+.mt-post-h span{color:var(--ink-soft); font-size:11.5px;}
+.mt-post p{margin:8px 0 0; font-size:14px; line-height:1.55; white-space:pre-wrap;}
+.mt-near{display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; margin-top:10px;}
+.mt-near-i{display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:14px 8px; background:var(--bg-raised); border:1px solid rgba(242,233,208,0.1); border-radius:18px; cursor:pointer; transition:transform .2s var(--ease);}
+.mt-near-i:hover{transform:translateY(-3px);}
+.mt-near-i b{font-size:12.5px; line-height:1.25;}
+.mt-near-i span{font-size:11px; color:var(--ink-soft);}
+@media (max-width:640px){
+  .mt-hero{flex-direction:column; align-items:flex-start; gap:16px; padding:20px;}
+  .mt-hero h2{font-size:26px;}
+  .mt-hero-medal svg.medal{width:116px; height:116px;}
+}
 </style>
 </head>
 <body>
@@ -1388,7 +1432,7 @@ function badgeSVG(m, size){
   return `<svg class="medal" width="${size}" height="${size}" viewBox="9 18 46 46" aria-hidden="true">${medalMarkup(m, size)}</svg>`;
 }
 
-let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{} };
+let state = { viewingMountain:null, mountainReturnView:"log", view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{} };
 const app = document.getElementById("app");
 
 const HEX = {
@@ -3010,7 +3054,7 @@ function renderPublicTimeline(vp){
       return `<div class="timeline-row">
         <div class="timeline-dot" style="background:${c.fill}"></div>
         <div class="timeline-date">${d ? esc(formatDate(d)) : "No date"}</div>
-        <div class="timeline-name">${esc(m.name)}</div>
+        <div class="timeline-name" data-open-mountain="${m.id}" style="cursor:pointer">${esc(m.name)}</div>
         <div class="timeline-place">${esc(m.place)}</div>
       </div>`;
     }).join("")}
@@ -3071,7 +3115,7 @@ function renderProfile(){
   <h3 style="margin:26px 0 4px;">Earned badges</h3>
   <div class="wall-grid" style="margin-top:10px;">
     ${done.map(m=>`
-      <div class="wall-badge">
+      <div class="wall-badge" data-open-mountain="${m.id}" role="link" tabindex="0" style="cursor:pointer">
         ${badgeSVG(m, 92)}
         <div class="wall-name">${esc(m.name)}</div>
         <div class="wall-place">${esc(m.place)}</div>
@@ -3203,6 +3247,7 @@ function render(){
     : state.view==="feed" ? renderFeed()
     : state.view==="wall" ? renderWall()
     : state.view==="profile" ? renderProfile()
+    : state.view==="mountain" ? renderMountain()
     : state.view==="reports" ? renderReportsPanel()
     : state.view==="people" ? renderPeople()
     : renderRankings();
@@ -3691,6 +3736,102 @@ function renderTerrainImage(){
   return terrainCache.url;
 }
 
+// ---- Mountain information page ----
+async function openMountain(id){
+  if(state.view !== "mountain") state.mountainReturnView = state.view;
+  state.viewingMountain = { id, loading:true, climbers:[], posts:[] };
+  state.view = "mountain"; state.accountMenuOpen = false; state.globalSearch = "";
+  render();
+  try{ window.scrollTo(0, 0); }catch(e){}
+  const vm = state.viewingMountain;
+  try{
+    const { data: cl } = await sb.from("climbs").select("user_id, climbed_on").eq("mountain_id", id).order("climbed_on", { ascending:false, nullsFirst:false }).limit(200);
+    let pr = null;
+    try{ const r = await sb.from("posts").select("id, user_id, content, created_at").eq("mountain_id", id).order("created_at", { ascending:false }).limit(5); pr = r.data || []; }catch(e){ pr = []; }
+    const ids = Array.from(new Set([...(cl||[]).map(x => x.user_id), ...pr.map(x => x.user_id)]));
+    const names = {};
+    if(ids.length){
+      const { data: profs } = await sb.from("profiles").select("id, display_name, avatar_url").in("id", ids);
+      (profs||[]).forEach(p => { names[p.id] = p; });
+    }
+    vm.climbers = (cl||[]).map(x => ({ userId:x.user_id, date:x.climbed_on, name:(names[x.user_id]||{}).display_name || "Hiker", avatar:(names[x.user_id]||{}).avatar_url || null }));
+    vm.posts = pr.map(x => ({ id:x.id, userId:x.user_id, content:x.content, createdAt:x.created_at, name:(names[x.user_id]||{}).display_name || "Hiker", avatar:(names[x.user_id]||{}).avatar_url || null }));
+  }catch(e){ vm.error = true; }
+  vm.loading = false;
+  if(state.view === "mountain" && state.viewingMountain === vm) render();
+}
+
+function renderMountain(){
+  const vm = state.viewingMountain;
+  const m = vm ? MOUNTAINS.find(x => x.id === vm.id) : null;
+  const back = `<a data-action="back-from-mountain" style="font-size:12px; color:var(--gold); cursor:pointer; text-decoration:underline; display:inline-block; margin-bottom:10px;">← Back</a>`;
+  if(!m) return back + `<div class="empty">That mountain isn't in the list anymore.</div>`;
+  const c = CAT(m.difficulty);
+  const sorted = MOUNTAINS.slice().sort((a,b) => b.maslNum - a.maslNum);
+  const rank = sorted.findIndex(x => x.id === m.id) + 1;
+  const region = inferRegion(m.place);
+  const done = state.hiked.has(m.id);
+  const date = state.hikedDates[m.id];
+  const climbers = vm.climbers || [];
+  const mine = climbers.some(x => x.userId === state.user.id);
+  const count = Math.max(climbers.length, done && !mine ? climbers.length + 1 : 0);
+  const compare = sorted.slice(0, 5);
+  if(!compare.some(x => x.id === m.id)) compare.push(m);
+  const maxE = sorted[0].maslNum || 1;
+  const bars = compare.map(x => {
+    const pct = Math.max(6, Math.round(x.maslNum/maxE*100));
+    const me = x.id === m.id;
+    return `<div class="stat-row mt-bar ${me ? "me" : ""}" ${me ? "" : `data-open-mountain="${x.id}" style="cursor:pointer"`}>
+      <div class="stat-label">${esc(x.name)}</div>
+      <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${pct}%; background:${me ? c.fill : "rgba(242,233,208,0.28)"};"></div></div>
+      <div class="stat-value mono">${x.maslNum.toLocaleString()} m</div>
+    </div>`;
+  }).join("");
+  const near = MOUNTAINS.filter(x => x.id !== m.id && inferRegion(x.place) === region)
+    .sort((a,b) => Math.abs(a.maslNum - m.maslNum) - Math.abs(b.maslNum - m.maslNum)).slice(0, 6);
+  const climbersHtml = vm.loading ? `<p class="mt-muted">Loading hikers…</p>`
+    : climbers.length === 0 ? `<p class="mt-muted">No one has badged ${esc(m.name)} yet. ${done ? "" : "Be the first."}</p>`
+    : `<div class="mt-climbers">${climbers.slice(0, 24).map(x => `<div class="mt-climber ${x.userId === state.user.id ? "me" : ""}" data-view-profile="${esc(x.userId)}" data-profile-name="${esc(x.name)}">
+        ${renderAvatar(x.name, x.avatar, 38)}
+        <div class="mt-climber-t"><b>${esc(x.userId === state.user.id ? "You" : x.name)}</b><span>${x.date ? esc(formatDate(x.date)) : "No date logged"}</span></div>
+      </div>`).join("")}</div>${climbers.length > 24 ? `<p class="mt-muted">and ${climbers.length - 24} more.</p>` : ``}`;
+  const postsHtml = vm.loading ? `` : vm.posts.length === 0
+    ? `<p class="mt-muted">No posts about this mountain yet. Tag it when you post from the feed.</p>`
+    : vm.posts.map(p => `<div class="mt-post"><div class="mt-post-h" data-view-profile="${esc(p.userId)}" data-profile-name="${esc(p.name)}">${renderAvatar(p.name, p.avatar, 28)}<b>${esc(p.name)}</b><span>${esc(timeAgo(p.createdAt))}</span></div><p>${esc(p.content)}</p></div>`).join("");
+  return `
+  ${back}
+  <div class="mt-hero">
+    <div class="mt-hero-medal">${badgeSVG(m, 148)}</div>
+    <div class="mt-hero-text">
+      <h2>${esc(m.name)}</h2>
+      <p class="mt-place">${icon("map-pin",14)} ${esc(m.place)}</p>
+      <div class="mt-chips">
+        <span class="mt-chip" style="background:${c.tint}; color:${c.dk}">${esc(m.difficulty)}</span>
+        <span class="mt-chip mt-chip-line">${esc(region)}</span>
+        <span class="mt-chip mt-chip-line">#${rank} tallest of ${sorted.length}</span>
+      </div>
+      <div class="mt-status">
+        ${done ? `<button class="toggle-btn" data-toggle="${m.id}">${icon("check",14)} Badge earned</button><span class="mt-muted">${date ? esc(formatDate(date)) : "No date logged"} · <a data-edit-date="${m.id}">${date ? "edit" : "add date"}</a></span>`
+               : `<button class="btn" data-toggle="${m.id}">Mark as hiked</button>`}
+      </div>
+    </div>
+  </div>
+  <div class="pf-tiles">
+    <div class="pf-tile"><div class="pf-tile-n mono">${esc(m.maslRaw || String(m.maslNum))}</div><div class="pf-tile-l">Masl</div></div>
+    <div class="pf-tile"><div class="pf-tile-n mono">#${rank}</div><div class="pf-tile-l">Elevation rank</div></div>
+    <div class="pf-tile"><div class="pf-tile-n mono">${vm.loading ? "…" : count}</div><div class="pf-tile-l">${count === 1 ? "Hiker badged" : "Hikers badged"}</div></div>
+    <div class="pf-tile"><div class="pf-tile-n mono">${(m.maslNum/maxE*100).toFixed(0)}%</div><div class="pf-tile-l">Of the tallest</div></div>
+  </div>
+  <h3 class="mt-h">How it stacks up</h3>
+  <div class="mt-box">${bars}</div>
+  <h3 class="mt-h">Hikers who badged it</h3>
+  <div class="mt-box">${climbersHtml}</div>
+  <h3 class="mt-h">Recent posts</h3>
+  <div class="mt-box">${postsHtml || `<p class="mt-muted">Loading…</p>`}</div>
+  ${near.length ? `<h3 class="mt-h">More peaks in ${esc(region)}</h3>
+  <div class="mt-near">${near.map(x => `<div class="mt-near-i" data-open-mountain="${x.id}" role="link" tabindex="0">${badgeSVG(x, 64)}<b>${esc(x.name)}</b><span>${x.maslNum.toLocaleString()} m</span></div>`).join("")}</div>` : ``}`;
+}
+
 function renderLogHero(){
   const total = MOUNTAINS.length;
   const done = state.hiked.size;
@@ -3791,7 +3932,7 @@ function widgetBadges(){
   const done = MOUNTAINS.filter(m=>state.hiked.has(m.id)).sort((a,b)=>b.maslNum-a.maslNum).slice(0,6);
   return `<section class="fb-widget">
     ${widgetHead(icon("trophy",17)+" Badge Wall","See all","wall")}
-    ${done.length ? `<div class="fb-badge-row">${done.map(m=>`<div title="${esc(m.name)}">${badgeSVG(m, 46)}</div>`).join("")}</div><div class="fb-widget-sub">${state.hiked.size} of ${MOUNTAINS.length} peaks badged</div>` : `<div class="fb-widget-sub">No badges yet — mark a mountain as hiked to earn your first.</div>`}
+    ${done.length ? `<div class="fb-badge-row">${done.map(m=>`<div title="${esc(m.name)}" data-open-mountain="${m.id}" style="cursor:pointer">${badgeSVG(m, 46)}</div>`).join("")}</div><div class="fb-widget-sub">${state.hiked.size} of ${MOUNTAINS.length} peaks badged</div>` : `<div class="fb-widget-sub">No badges yet — mark a mountain as hiked to earn your first.</div>`}
   </section>`;
 }
 function widgetRankings(){
@@ -4127,10 +4268,10 @@ function cardHTML(m){
   return `<div class="card ${done?'done':''}">
     ${done ? `<div class="stamp">Summited</div>` : ``}
     <div class="card-top">
-      ${badgeSVG(m)}
+      <span class="mt-link" data-open-mountain="${m.id}">${badgeSVG(m)}</span>
       ${canEdit ? `<a class="edit-link" data-edit="${m.id}">Edit</a>` : ``}
     </div>
-    <p class="card-name">${esc(m.name)}</p>
+    <p class="card-name"><a class="mt-link" data-open-mountain="${m.id}">${esc(m.name)}</a></p>
     <p class="card-place">${esc(m.place)}</p>
     <div class="card-bottom">
       <div class="masl">${m.maslRaw}<small> masl</small></div>
@@ -4391,7 +4532,7 @@ function renderWall(){
   ${myHeader}
   <div class="wall-grid">
     ${done.map(m=>`
-      <div class="wall-badge">
+      <div class="wall-badge" data-open-mountain="${m.id}" role="link" tabindex="0" style="cursor:pointer">
         ${badgeSVG(m, 92)}
         <div class="wall-name">${esc(m.name)}</div>
         <div class="wall-place">${esc(m.place)}</div>
@@ -4410,7 +4551,7 @@ function renderWall(){
       return `<div class="timeline-row">
         <div class="timeline-dot" style="background:${c.fill}"></div>
         <div class="timeline-date">${d ? esc(formatDate(d)) : "No date"} <a data-edit-date="${m.id}" style="font-size:10px; margin-left:2px;">edit</a></div>
-        <div class="timeline-name">${photoUrl ? `<img class="climb-photo-thumb" style="width:20px; height:20px; vertical-align:middle; margin-right:6px;" src="${esc(photoUrl)}" data-view-photo="${esc(photoUrl)}">` : ``}${esc(m.name)}</div>
+        <div class="timeline-name" data-open-mountain="${m.id}" style="cursor:pointer">${photoUrl ? `<img class="climb-photo-thumb" style="width:20px; height:20px; vertical-align:middle; margin-right:6px;" src="${esc(photoUrl)}" data-view-photo="${esc(photoUrl)}">` : ``}${esc(m.name)}</div>
         <div class="timeline-place">${esc(m.place)}${notesStr ? `<br><span style="font-style:italic; opacity:0.8;">${esc(notesStr)}</span>` : ``}</div>
       </div>`;
     }).join("")}
@@ -5034,11 +5175,10 @@ app.addEventListener("click", async (e)=>{
 
   const pickMtn = e.target.closest('[data-action="search-pick-mountain"]');
   if(pickMtn){
+    const hit = MOUNTAINS.find(x => x.name === pickMtn.dataset.name);
     state.globalSearch = "";
-    state.search = pickMtn.dataset.name;
-    state.status = "all"; state.region = "all"; state.sort = "groups"; state.visibleCounts = {};
-    state.view = "log"; state.viewingProfile = null;
-    render();
+    if(hit){ await openMountain(hit.id); return; }
+    state.search = pickMtn.dataset.name; state.view = "log"; render();
     return;
   }
 
@@ -5114,6 +5254,19 @@ app.addEventListener("click", async (e)=>{
 
   const resolveDismissBtn = e.target.closest('[data-action="resolve-report-dismiss"]');
   if(resolveDismissBtn){ await resolveReport(resolveDismissBtn.dataset.report, false); return; }
+
+  const openMtnEl = e.target.closest("[data-open-mountain]");
+  if(openMtnEl && !e.target.closest("[data-view-photo], [data-edit-date], button, input, select, textarea")){
+    await openMountain(openMtnEl.dataset.openMountain);
+    return;
+  }
+  const backFromMtn = e.target.closest('[data-action="back-from-mountain"]');
+  if(backFromMtn){
+    state.view = state.mountainReturnView || "log";
+    state.viewingMountain = null;
+    render();
+    return;
+  }
 
   const viewProfileEl = e.target.closest("[data-view-profile]");
   if(viewProfileEl){
