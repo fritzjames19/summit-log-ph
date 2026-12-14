@@ -221,6 +221,19 @@ h1,h2,h3{font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spaci
 .stat-bar-track{background:rgba(0,0,0,0.1); border-radius:20px; height:9px; overflow:hidden;}
 .stat-bar-fill{height:100%; border-radius:20px; transition:width 0.3s ease;}
 .stat-value{color:var(--ink-soft); text-align:right; font-size:10.5px;}
+.pf-tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px;}
+.pf-tile{background:var(--bg-raised); border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); padding:14px 10px; text-align:center;}
+.pf-tile-n{font-size:22px; font-weight:700; color:var(--ink);}
+.pf-tile-l{font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-top:3px;}
+.ms-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-top:10px;}
+.ms-card{display:flex; gap:12px; align-items:flex-start; background:var(--bg-raised); border:1px solid rgba(0,0,0,0.1); border-radius:var(--radius-md); padding:13px 14px;}
+.ms-ico{flex:0 0 34px; height:34px; border-radius:50%; background:rgba(0,0,0,0.07); display:flex; align-items:center; justify-content:center; color:var(--ink);}
+.ms-body{min-width:0;}
+.ms-title{font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft);}
+.ms-text{font-weight:600; color:var(--ink); font-size:13.5px; margin-top:1px; overflow-wrap:anywhere;}
+.ms-sub{font-size:11.5px; color:var(--ink-soft); margin-top:1px;}
+@media (max-width:600px){ .pf-tiles{grid-template-columns:repeat(2,1fr);} .ms-grid{grid-template-columns:1fr;} }
+
 @media (max-width:600px){ .stats-grid{grid-template-columns:1fr;} }
 
 .rank-wrap{background:var(--bg-raised); border-radius:var(--radius-md); padding:6px 0; margin-top:10px; border:1px solid rgba(0,0,0,0.08);}
@@ -409,7 +422,7 @@ body.auth-mode #app{position:relative; z-index:1;}
 .group-head .swatch{box-shadow:0 0 0 3px rgba(242,233,208,0.1);}
 .controls-row input[type=text], .controls-row select{border-color:rgba(242,233,208,0.22);}
 .controls-row input[type=text]:focus, .controls-row select:focus, .dm-input-row input:focus{border-color:var(--gold);}
-.wall-grid, .stats-grid, .timeline, .rank-wrap{border-color:rgba(242,233,208,0.1);}
+.wall-grid, .stats-grid, .timeline, .rank-wrap, .pf-tile, .ms-card{border-color:rgba(242,233,208,0.1);}
 .timeline-row, .rank-row{border-bottom-color:rgba(242,233,208,0.08);}
 .rank-row.head{border-bottom-color:rgba(242,233,208,0.18);}
 .stat-bar-track{background:rgba(242,233,208,0.1);}
@@ -578,6 +591,8 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
 .cm-replychip{display:flex; align-items:center; gap:6px; margin:0 0 6px 4px; font-size:12px; color:var(--ink-soft);}
 .cm-replychip b{color:var(--ink);}
 .cm-replychip button{display:flex; align-items:center; justify-content:center; width:22px; height:22px; border:none; border-radius:50%; background:rgba(0,0,0,0.08); color:var(--ink); cursor:pointer; padding:0;}
+.cm-error{margin:8px 0 0 43px; padding:8px 12px; border-radius:10px; background:var(--brick-tint); color:#7a2a2a; font-size:12.5px; line-height:1.4; border:1px solid rgba(139,58,58,0.35);}
+.cm-sending{margin:6px 0 0 43px; font-size:12px; color:var(--ink-soft);}
 .cm-empty{font-size:13px; color:var(--ink-soft); text-align:center; padding:4px 0 12px;}
 @media (max-width:760px){ .cm-replies{margin-left:13px; padding-left:10px;} .cm-bubble{padding:8px 12px 9px;} }
 /* ===== Messaging tools ===== */
@@ -715,7 +730,7 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
   .wall-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:14px; padding:16px;}
 
   .stats-grid{padding:16px 14px; gap:20px;}
-  .stat-row{grid-template-columns:64px 1fr 76px; gap:6px;}
+  .stat-row{grid-template-columns:64px 1fr 92px; gap:6px;} .stat-value{white-space:nowrap;}
   .stat-label{font-size:10.5px;}
   .stat-value{font-size:9.5px;}
 
@@ -746,6 +761,47 @@ html.chat-fullscreen, html.chat-fullscreen body{overflow:hidden; overscroll-beha
 
   .settings-row{flex-wrap:wrap;}
 }
+
+/* ===== Auth redesign: hero + form panel ===== */
+.auth-shell{min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr) 480px; position:relative;}
+.auth-hero{display:flex; flex-direction:column; justify-content:space-between; padding:36px 56px 64px; color:#f2e9d0; background:linear-gradient(90deg, rgba(20,28,21,0.78) 0%, rgba(20,28,21,0.42) 55%, rgba(20,28,21,0) 100%);}
+.auth-hero-top{display:flex; align-items:center; gap:12px; font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:0.06em; font-size:17px;}
+.auth-hero-top img{height:44px; width:auto; display:block;}
+.auth-hero-copy{max-width:600px;}
+.auth-hero h1{font-size:clamp(40px, 5.2vw, 76px); line-height:1.02; letter-spacing:0.01em; color:#f6eed7; text-shadow:0 2px 24px rgba(0,0,0,0.35); margin:0 0 18px; text-wrap:balance;}
+.auth-hero p{font-size:16px; line-height:1.6; color:rgba(246,238,215,0.86); max-width:46ch; margin:0 0 30px;}
+.auth-patches{display:flex; align-items:center; padding-left:6px;}
+.auth-patch{width:96px; height:96px; flex:0 0 auto; margin-left:-14px; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.45)); transition:transform .25s ease;}
+.auth-patch:first-child{margin-left:0;}
+.auth-shell .onboard.auth-panel{max-width:none; margin:0; border-radius:0; border:none; display:flex; flex-direction:column; justify-content:center; padding:56px 52px; box-shadow:-30px 0 70px rgba(0,0,0,0.38);}
+.auth-tabs{display:flex; gap:4px; background:rgba(42,47,34,0.08); padding:4px; border-radius:12px; margin-bottom:30px;}
+.onboard .auth-tabs .auth-tab{flex:1; background:none; color:#5b5c47; box-shadow:none; text-transform:none; font-family:'Inter',sans-serif; font-size:14px; font-weight:600; letter-spacing:0; padding:10px 12px; border-radius:9px; transform:none;}
+.onboard .auth-tabs .auth-tab:hover{background:rgba(42,47,34,0.07); color:#2a2f22; transform:none; box-shadow:none;}
+.onboard .auth-tabs .auth-tab.on{background:#fffdf4; color:#2a2f22; box-shadow:0 1px 4px rgba(0,0,0,0.14);}
+.auth-panel h2{font-size:30px; letter-spacing:0.02em; margin:0 0 6px;}
+.onboard .auth-sub{font-size:14.5px; margin:0 0 26px;}
+.auth-label{display:block; font-size:12.5px; font-weight:600; color:#46472f; margin:0 0 6px;}
+.auth-form input{margin-bottom:18px;}
+.auth-form .pw-wrap{margin-bottom:18px;}
+.onboard .auth-submit{width:100%; padding:14px 18px; font-size:15px; border-radius:12px; margin-top:4px;}
+.auth-error{color:var(--rust); background:rgba(181,80,46,0.1); border:1px solid rgba(181,80,46,0.28); border-radius:10px; font-size:13px; padding:10px 12px; margin:0 0 14px !important; line-height:1.45;}
+.onboard .auth-forgot{text-align:center; margin-top:16px;}
+.onboard .auth-note{margin-top:26px; padding-top:18px; border-top:1px solid rgba(42,47,34,0.12);}
+.onboard .pw-wrap .pw-eye{position:absolute; top:0; bottom:0; right:6px; margin:auto 0;}
+.auth-submit:focus-visible, .auth-tab:focus-visible{outline:3px solid rgba(181,80,46,0.45); outline-offset:2px;}
+@media (max-width:900px){
+  .auth-shell{grid-template-columns:1fr; grid-template-rows:auto 1fr;}
+  .auth-hero{padding:22px 22px 54px; gap:22px; background:linear-gradient(180deg, rgba(20,28,21,0.55), rgba(20,28,21,0.15));}
+  .auth-hero-top img{height:34px;}
+  .auth-hero h1{font-size:clamp(30px, 8.4vw, 44px); margin-bottom:0;}
+  .auth-hero p{display:none;}
+  .auth-patches{display:none;}
+  .auth-shell .onboard.auth-panel{border-radius:26px 26px 0 0; margin-top:-28px; padding:28px 22px 40px; box-shadow:0 -14px 40px rgba(0,0,0,0.35); justify-content:flex-start;}
+  .auth-tabs{margin-bottom:22px;}
+  .auth-panel h2{font-size:25px;}
+  .onboard .auth-sub{margin-bottom:20px;}
+}
+@media (prefers-reduced-motion: reduce){ .auth-patch{transition:none;} }
 </style>
 </head>
 <body>
@@ -1216,7 +1272,7 @@ function badgeSVG(m, size){
   </svg>`;
 }
 
-let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false };
+let state = { view:"log", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{} };
 const app = document.getElementById("app");
 
 const HEX = {
@@ -1851,33 +1907,59 @@ function cancelCommentReply(postId){
   if(composeFor(postId)) state.commentCompose = null;
   render(); focusComment(postId);
 }
+function plainCommentError(msg){
+  msg = String(msg || "");
+  if(/row-level security|permission denied|not allowed/i.test(msg)) return "The database refused it (permission rule). " + msg;
+  if(/timed out|failed to fetch|network|load failed/i.test(msg)) return "Couldn't reach the server. Check your connection and try again.";
+  return msg;
+}
 async function submitComment(postId){
   if(state.commentSending) return;
   const compose = composeFor(postId);
   const el = document.getElementById("cm-input-" + postId);
   const content = (el ? el.value : (state.commentDrafts[postId] || "")).trim();
   if(!content) return;
-  if(content.length > 500){ showToast("Comments can be up to 500 characters."); return; }
+  if(content.length > 500){ state.commentErrors[postId] = "Comments can be up to 500 characters."; render(); return; }
   state.commentDrafts[postId] = content;
+  delete state.commentErrors[postId];
   const row = { post_id: postId, user_id: state.user.id, content, parent_comment_id: compose ? compose.rootId : null };
   if(compose && compose.replyToId !== compose.rootId && commentReplyToOk) row.reply_to_comment_id = compose.replyToId;
   state.commentSending = true; render();
-  let res = await sb.from("post_comments").insert(row).select().single();
-  if(res.error && "reply_to_comment_id" in row && /reply_to_comment_id/i.test(res.error.message || "")){
-    commentReplyToOk = false; delete row.reply_to_comment_id;
-    if(compose && !content.startsWith("@")) row.content = "@" + compose.replyToName + " " + content;
-    res = await sb.from("post_comments").insert(row).select().single();
+  const send = () => Promise.race([
+    sb.from("post_comments").insert(row).select().single(),
+    new Promise(resolve => setTimeout(() => resolve({ error: { message: "Request timed out" } }), window.__commentTimeoutMs || 15000))
+  ]);
+  let res, reloaded = false;
+  try{
+    res = await send();
+    if(res.error && "reply_to_comment_id" in row && /reply_to_comment_id/i.test(res.error.message || "")){
+      commentReplyToOk = false; delete row.reply_to_comment_id;
+      if(compose && !content.startsWith("@")) row.content = "@" + compose.replyToName + " " + content;
+      res = await send();
+    }
+    // saved, but the database would not hand the new row back: the comment exists, so just reload instead of re-sending
+    if(res.error && /JSON object requested|no rows|multiple \(or no\) rows/i.test(res.error.message || "")){
+      await loadFeed(); reloaded = true; res = { data: null };
+    }
+  }catch(err){
+    res = { error: { message: (err && err.message) || "Something went wrong" } };
   }
   state.commentSending = false;
-  if(res.error){ render(); showToast("Could not post your comment: " + res.error.message); return; }
-  const d = res.data, post = state.feedPosts.find(p => p.id === postId);
+  if(res.error){
+    state.commentErrors[postId] = "Could not post your comment. " + plainCommentError(res.error.message);
+    render(); showToast("Could not post your comment.");
+    return;
+  }
   delete state.commentDrafts[postId];
   if(compose) state.expandedThreads.add(compose.rootId);
   state.commentCompose = null;
   state.expandedComments.add(postId);
-  if(post) post.comments.push({ id: d.id, userId: state.user.id, authorName: state.profile.display_name, authorAvatar: state.profile.avatar_url, content: d.content, createdAt: d.created_at, parentId: d.parent_comment_id || null, replyToId: d.reply_to_comment_id || null, likeCount: 0, likedByMe: false });
+  if(!reloaded){
+    const d = res.data, post = state.feedPosts.find(p => p.id === postId);
+    if(post) post.comments.push({ id: d.id, userId: state.user.id, authorName: state.profile.display_name, authorAvatar: state.profile.avatar_url, content: d.content, createdAt: d.created_at, parentId: d.parent_comment_id || null, replyToId: d.reply_to_comment_id || null, likeCount: 0, likedByMe: false });
+  }
   render();
-  setTimeout(() => { const n = document.querySelector('[data-comment-id="' + d.id + '"]'); if(n && n.scrollIntoView) n.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 60);
+  setTimeout(() => { const last = [...document.querySelectorAll('.post-card')].find(x => x.contains(document.getElementById("cm-input-" + postId))); const n = last && last.querySelectorAll(".cm").length ? [...last.querySelectorAll(".cm")].pop() : null; if(n && n.scrollIntoView) n.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 60);
 }
 async function toggleCommentLike(postId, commentId){
   const post = state.feedPosts.find(p => p.id === postId);
@@ -2787,6 +2869,86 @@ async function openUserProfile(userId, displayName){
   render();
 }
 
+function computeMilestones(vp){
+  const done = MOUNTAINS.filter(m=>vp.hiked.has(m.id));
+  const out = [];
+  if(done.length === 0) return out;
+  const dated = done.filter(m=>vp.dates[m.id]).sort((a,b)=>vp.dates[a.id].localeCompare(vp.dates[b.id]) || a.name.localeCompare(b.name));
+  if(dated.length){
+    const f = dated[0];
+    out.push({ icon:"flag", title:"First summit", text:f.name, sub:formatDate(vp.dates[f.id]) });
+  }
+  const high = done.slice().sort((a,b)=>b.maslNum-a.maslNum)[0];
+  out.push({ icon:"mountain", title:"Highest summit", text:high.name, sub:high.maslNum.toLocaleString()+" masl" });
+  for(const g of GROUP_ORDER){
+    const inG = done.filter(m=>CAT(m.difficulty).label === g).sort((a,b)=>b.maslNum-a.maslNum);
+    if(inG.length){
+      out.push({ icon:"award", title:"Toughest climb", text:inG[0].name, sub:g });
+      break;
+    }
+  }
+  [5,10,25,50,100].forEach(n=>{
+    if(dated.length >= n){
+      const m = dated[n-1];
+      out.push({ icon:"trophy", title:n+"th peak", text:m.name, sub:formatDate(vp.dates[m.id]) });
+    }
+  });
+  const regions = new Set(done.map(m=>inferRegion(m.place)).filter(r=>r!=="Other"));
+  if(regions.size){
+    out.push({ icon:"route", title:regions.size>=3 ? "All three island groups" : "Island groups climbed", text:Array.from(regions).join(", "), sub:regions.size+" of 3" });
+  }
+  return out;
+}
+
+function renderPublicTimeline(vp){
+  const done = MOUNTAINS.filter(m=>vp.hiked.has(m.id)).sort((a,b)=>{
+    const da = vp.dates[a.id], db = vp.dates[b.id];
+    if(da && db) return db.localeCompare(da);
+    if(da && !db) return -1;
+    if(!da && db) return 1;
+    return a.name.localeCompare(b.name);
+  });
+  return `
+  <h3 style="margin:30px 0 4px;">Climb timeline</h3>
+  <p style="font-size:13px; color:var(--ink-soft); margin:0 0 4px;">Most recent climbs first.</p>
+  <div class="timeline">
+    ${done.map(m=>{
+      const c = CAT(m.difficulty);
+      const d = vp.dates[m.id];
+      return `<div class="timeline-row">
+        <div class="timeline-dot" style="background:${c.fill}"></div>
+        <div class="timeline-date">${d ? esc(formatDate(d)) : "No date"}</div>
+        <div class="timeline-name">${esc(m.name)}</div>
+        <div class="timeline-place">${esc(m.place)}</div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function renderProfileSummary(vp, done, totalElev, streak){
+  const regions = new Set(done.map(m=>inferRegion(m.place)).filter(r=>r!=="Other")).size;
+  const tiles = [
+    [done.length, done.length===1 ? "Peak" : "Peaks"],
+    [totalElev.toLocaleString(), "Masl climbed"],
+    [regions+"/3", "Island groups"],
+    [streak, "Week streak"]
+  ];
+  return `<div class="pf-tiles">${tiles.map(t=>`<div class="pf-tile"><div class="pf-tile-n mono">${esc(String(t[0]))}</div><div class="pf-tile-l">${esc(t[1])}</div></div>`).join("")}</div>`;
+}
+
+function renderMilestones(vp){
+  const list = computeMilestones(vp);
+  if(!list.length) return "";
+  return `
+  <h3 style="margin:30px 0 4px;">Milestones</h3>
+  <div class="ms-grid">
+    ${list.map(x=>`<div class="ms-card">
+      <div class="ms-ico">${icon(x.icon,18)}</div>
+      <div class="ms-body"><div class="ms-title">${esc(x.title)}</div><div class="ms-text">${esc(x.text)}</div><div class="ms-sub">${esc(x.sub)}</div></div>
+    </div>`).join("")}
+  </div>`;
+}
+
 function renderProfile(){
   const vp = state.viewingProfile;
   if(!vp) return `<div class="empty">Hiker not found.</div>`;
@@ -2812,8 +2974,10 @@ function renderProfile(){
       </div>
     </div>
   </div>
-  ${done.length === 0 ? `<div class="empty">No badges yet.</div>` : `
-  <div class="wall-grid">
+  ${done.length === 0 ? `<div class="empty">${isMe ? "No badges yet." : esc(vp.displayName)+" hasn't badged a peak yet."}</div>` : `
+  ${renderProfileSummary(vp, done, totalElev, streak)}
+  <h3 style="margin:26px 0 4px;">Earned badges</h3>
+  <div class="wall-grid" style="margin-top:10px;">
     ${done.map(m=>`
       <div class="wall-badge">
         ${badgeSVG(m, 84)}
@@ -2821,7 +2985,10 @@ function renderProfile(){
         <div class="wall-place">${esc(m.place)}</div>
       </div>
     `).join("")}
-  </div>`}`;
+  </div>
+  ${renderMilestones(vp)}
+  ${renderStats(vp.hiked, "Climbing breakdown")}
+  ${renderPublicTimeline(vp)}`}`;
 }
 
 // ---- Notifications (likes/comments on my own posts) ----
@@ -3196,29 +3363,56 @@ function renderAuthInner(){
   }
 
   const isSignup = mode === "signup";
+  const err = state.authError ? `<p class="auth-error" role="alert">${esc(state.authError)}</p>` : ``;
   app.innerHTML = `
-  <div class="onboard">
-    <div class="auth-brand"><img src="${LOGO_SRC}" alt=""><h2>Summit Log <b>PH</b></h2></div>
-    <p>Track the Philippine mountains you've climbed, earn a badge for each one, and see how you stack up against other hikers.</p>
-    <div class="auth-chips">
-      <span class="auth-chip">${icon("mountain",14)} A badge for every peak</span>
-      <span class="auth-chip">${icon("trophy",14)} Climb the rankings</span>
-      <span class="auth-chip">${icon("users",14)} Meet fellow hikers</span>
-    </div>
-    <div>
-      ${isSignup ? `<input type="text" id="auth-display-name" placeholder="Your trail name (shown publicly)" maxlength="24">` : ``}
-      <input type="email" id="auth-email" placeholder="Email" autocomplete="email">
-      ${pwField("auth-password", "Password", isSignup ? "new-password" : "current-password")}
-      ${state.authError ? `<p style="color:var(--rust); font-size:12.5px; margin:-6px 0 12px;">${esc(state.authError)}</p>` : ``}
-      <button type="button" data-action="submit-auth" ${state.authLoading ? "disabled" : ""}>${state.authLoading ? "Please wait…" : (isSignup ? "Create account" : "Sign in")}</button>
-    </div>
-    <p class="fine">
-      ${isSignup ? `Already have an account? <a data-action="switch-auth-mode" data-mode="signin" style="color:var(--rust); cursor:pointer; text-decoration:underline;">Sign in</a>`
-                 : `New here? <a data-action="switch-auth-mode" data-mode="signup" style="color:var(--rust); cursor:pointer; text-decoration:underline;">Create an account</a>
-                    &nbsp;·&nbsp; <a data-action="switch-auth-mode" data-mode="reset" style="color:var(--rust); cursor:pointer; text-decoration:underline;">Forgot password?</a>`}
-    </p>
-    <p class="fine">Your trail name and climb count appear on the public rankings, visible to anyone signed in to this site.</p>
+  <div class="auth-shell">
+    <section class="auth-hero">
+      <div class="auth-hero-top"><img src="${LOGO_SRC}" alt=""><span>Summit Log PH</span></div>
+      <div class="auth-hero-copy">
+        <h1>Every peak you climb earns a patch.</h1>
+        <p>Log your Philippine summits, collect a badge for each one, and see who is climbing alongside you.</p>
+        <div class="auth-patches" aria-hidden="true">${authPatches()}</div>
+      </div>
+    </section>
+    <section class="onboard auth-panel">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" class="auth-tab ${isSignup ? "" : "on"}" aria-selected="${isSignup ? "false" : "true"}" data-action="switch-auth-mode" data-mode="signin">Sign in</button>
+        <button type="button" role="tab" class="auth-tab ${isSignup ? "on" : ""}" aria-selected="${isSignup ? "true" : "false"}" data-action="switch-auth-mode" data-mode="signup">Create account</button>
+      </div>
+      <h2>${isSignup ? "Start your trail log" : "Welcome back"}</h2>
+      <p class="auth-sub">${isSignup ? "Pick a trail name and you can start badging peaks right away." : "Sign in to pick up where your last climb left off."}</p>
+      <div class="auth-form">
+        ${isSignup ? `<label class="auth-label" for="auth-display-name">Trail name</label>
+        <input type="text" id="auth-display-name" placeholder="Shown on rankings and posts" maxlength="24" autocomplete="nickname">` : ``}
+        <label class="auth-label" for="auth-email">Email</label>
+        <input type="email" id="auth-email" placeholder="you@example.com" autocomplete="email">
+        <label class="auth-label" for="auth-password">Password</label>
+        ${pwField("auth-password", isSignup ? "At least 6 characters" : "Your password", isSignup ? "new-password" : "current-password")}
+        ${err}
+        <button type="button" class="auth-submit" data-action="submit-auth" ${state.authLoading ? "disabled" : ""}>${state.authLoading ? "Please wait…" : (isSignup ? "Create account" : "Sign in")}</button>
+      </div>
+      ${isSignup ? `` : `<p class="fine auth-forgot"><a data-action="switch-auth-mode" data-mode="reset" style="color:var(--rust); cursor:pointer; text-decoration:underline;">Forgot your password?</a></p>`}
+      <p class="fine auth-note">Your trail name and climb count appear on the public rankings, visible to anyone signed in to this site.</p>
+    </section>
   </div>`;
+}
+
+function authPatches(){
+  const P = [
+    {n:"Mt. Batulao", m:811,  c:"var(--teal)", d:"var(--teal-d)", r:-9},
+    {n:"Mt. Pinatubo", m:1486, c:"var(--moss)", d:"var(--moss-d)", r:5},
+    {n:"Mt. Pulag", m:2922, c:"var(--gold)", d:"var(--gold-d)", r:-4},
+    {n:"Mt. Apo", m:2954, c:"var(--rust)", d:"var(--rust-d)", r:8}
+  ];
+  return P.map(p => {
+    const h = 12 + 24 * (p.m / 3000);
+    const py = 46 - h;
+    return `<svg class="auth-patch" viewBox="0 0 64 64" style="transform:rotate(${p.r}deg)" role="img" aria-label="${p.n}">
+      <circle cx="32" cy="32" r="29" fill="#f2e9d0" stroke="${p.c}" stroke-width="4"/>
+      <path d="M12 46 L${(26 - h/6).toFixed(1)} ${(py+8).toFixed(1)} L33 ${(py+14).toFixed(1)} L40 ${py.toFixed(1)} L52 46 Z" fill="${p.c}" stroke="${p.d}" stroke-width="1" stroke-linejoin="round"/>
+      <text x="32" y="55.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#2a2f22">${p.m}</text>
+    </svg>`;
+  }).join("");
 }
 
 const ICONS = {
@@ -3745,8 +3939,9 @@ function editCardHTML(m){
 const REGION_ORDER = ["Luzon","Visayas","Mindanao","Other"];
 const REGION_COLOR = {Luzon:"var(--moss)", Visayas:"var(--teal)", Mindanao:"var(--rust)", Other:"var(--thread)"};
 
-function computeStats(){
-  const done = MOUNTAINS.filter(m=>state.hiked.has(m.id));
+function computeStats(hikedSet){
+  const src = hikedSet || state.hiked;
+  const done = MOUNTAINS.filter(m=>src.has(m.id));
   const byRegion = {}, byDiff = {};
   done.forEach(m=>{
     const r = inferRegion(m.place);
@@ -3773,10 +3968,10 @@ function renderBarRows(dataObj, orderList, colorFn){
   }).join("");
 }
 
-function renderStats(){
-  const {byRegion, byDiff} = computeStats();
+function renderStats(hikedSet, title){
+  const {byRegion, byDiff} = computeStats(hikedSet);
   return `
-  <h3 style="margin:30px 0 4px;">My climbing breakdown</h3>
+  <h3 style="margin:30px 0 4px;">${esc(title || "My climbing breakdown")}</h3>
   <p style="font-size:13px; color:var(--ink-soft); margin:0 0 4px;">Elevation climbed, by region and by difficulty.</p>
   <div class="stats-grid">
     <div class="stats-col">
@@ -3816,6 +4011,7 @@ function renderCommentComposer(p, inline){
   const compose = composeFor(p.id);
   const draft = state.commentDrafts[p.id] || "";
   const chip = compose ? `<div class="cm-replychip">${icon("reply",12)} Replying to <b>${esc(compose.replyToName)}</b><button type="button" data-action="cm-cancel-reply" data-post="${esc(p.id)}" aria-label="Cancel reply">${icon("x",12)}</button></div>` : ``;
+  const err = state.commentErrors[p.id] ? `<div class="cm-error" role="alert">${esc(state.commentErrors[p.id])}</div>` : ``;
   return `<div class="cm-composer ${inline ? "inline" : ""}">
     ${chip}
     <div class="cm-row">
@@ -3823,6 +4019,8 @@ function renderCommentComposer(p, inline){
       <input type="text" class="cm-input" id="cm-input-${esc(p.id)}" maxlength="500" placeholder="${compose ? "Write a reply…" : "Write a comment…"}" value="${esc(draft)}" autocomplete="off">
       <button class="cm-send" data-action="cm-send" data-post="${esc(p.id)}" aria-label="Post" title="Post" ${state.commentSending ? "disabled" : ""}>${icon("send",16)}</button>
     </div>
+    ${err}
+    ${state.commentSending ? `<div class="cm-sending">Posting…</div>` : ``}
   </div>`;
 }
 function renderCommentThread(p, root){
@@ -4266,7 +4464,7 @@ async function submitNewPassword(){
 async function signOutUser(){
   await sb.auth.signOut();
   unsubscribeFromMessages();
-  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true; state.commentDrafts = {}; state.commentCompose = null; state.expandedThreads = new Set(); state.fullComments = new Set(); state.commentSending = false; commentReplyToOk = true; commentLikesOk = true;
+  state.chatWindows = []; state.messenger = { open:false, search:"" }; state.conversations = []; state.unreadMessageCount = 0; state.accountMenuOpen = false; state.gallery = null; clearComposer(); state.posting = false; state.postProgress = ""; state.groups = []; state.groupComposer = null; state.unreadDm = 0; state.unreadGroups = 0; Object.keys(chatImageCache).forEach(k => { delete chatImageCache[k]; delete chatImageTried[k]; }); pendingChatImagePaths = []; chatPhotoOk = true; state.hiddenMsgs = new Set(); state.archived = new Set(); state.msgMenu = null; state.deleteDialog = null; state.forwardDraft = null; chatToolsOk = true; archiveOk = true; state.commentDrafts = {}; state.commentCompose = null; state.expandedThreads = new Set(); state.fullComments = new Set(); state.commentSending = false; state.commentErrors = {}; commentReplyToOk = true; commentLikesOk = true;
   state.user = null;
   state.profile = null;
   state.hiked = new Set();
@@ -4310,7 +4508,11 @@ async function handleSignedIn(user){
 }
 
 app.addEventListener("input", (e)=>{
-  if(e.target.classList && e.target.classList.contains("cm-input")){ state.commentDrafts[e.target.id.replace("cm-input-", "")] = e.target.value; }
+  if(e.target.classList && e.target.classList.contains("cm-input")){
+    const cpid = e.target.id.replace("cm-input-", "");
+    state.commentDrafts[cpid] = e.target.value;
+    if(state.commentErrors[cpid]){ delete state.commentErrors[cpid]; const eb = e.target.closest(".cm-composer"); const ee = eb && eb.querySelector(".cm-error"); if(ee) ee.remove(); }
+  }
   if(e.target.id === "fwd-search" && state.forwardDraft){ state.forwardDraft.search = e.target.value; render(); }
   if(e.target.id === "gc-name" && state.groupComposer){ state.groupComposer.name = e.target.value; }
   if(e.target.id === "gc-search" && state.groupComposer){ state.groupComposer.search = e.target.value; render(); }
