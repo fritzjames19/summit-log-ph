@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Summit Log · Philippine Mountain Badges</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://lpnpeyyoaeojznulhsce.supabase.co" crossorigin>
 <link rel="canonical" href="https://summit-log-ph.vercel.app/">
 <meta name="google-site-verification" content="t2aVyDtnqfCIFbWqgyEH2SaGEkq9ujyHygxAdlsSpCs" />
 <meta name="description" content="Log your Philippine summits, collect a medal for every peak you climb, and see who is climbing alongside you.">
@@ -5770,20 +5772,20 @@ async function handleSignedIn(user){
   state.profile = profile;
   celebrated = new Set(profile && profile.celebrated ? profile.celebrated : []);
   state.lastSeenNotifications = (profile && profile.last_seen_notifications_at) || null;
-  await loadMountains();
-  await loadMyClimbs();
-  await loadLeaderboard();
-  await loadFollowing();
-  await loadPeople();
-  await loadMessageExtras();
-  await probeCommentTools();
-  await loadConversations();
-  await loadGroups();
-  await refreshNotificationCount();
-  subscribeToMessages();
+  // Only what the first screen needs blocks the UI; everything else loads in parallel behind it.
+  await Promise.all([loadMountains(), loadMyClimbs()]);
   state.authLoading = false;
   state.loading = false;
   render();
+  const safe = (fn) => Promise.resolve().then(fn).catch(() => {});
+  const social = Promise.all([safe(loadLeaderboard), safe(loadFollowing), safe(loadPeople), safe(refreshNotificationCount)]).then(() => render());
+  const chat = (async () => {
+    await safe(loadMessageExtras);
+    await Promise.all([safe(probeCommentTools), safe(loadConversations), safe(loadGroups)]);
+    try{ subscribeToMessages(); }catch(e){}
+    render();
+  })();
+  await Promise.all([social, chat]);
 }
 
 app.addEventListener("input", (e)=>{
