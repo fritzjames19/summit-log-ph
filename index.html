@@ -4245,6 +4245,7 @@ document.addEventListener("click", (e) => {
   if(notif.open && e.target.closest(".notif-item")){ notif.open = false; render(); }
 });
 document.addEventListener("keydown", (e) => { if(e.key === "Escape" && notif.open){ notif.open = false; render(); } });
+const SHOW_APK_LINK = false; // set true once the site is cleared by Google Safe Browsing
 const APK_URL = "https://github.com/fritzjames19/summit-log-ph/releases/latest/download/SummitLogPH.apk";
 function buildAuthOverlays(){
   const W = 1600, H = 900;
@@ -4382,7 +4383,7 @@ function renderAuthInner(){
         <h1>Every peak you climb earns a patch.</h1>
         <p>Log your Philippine summits, collect a badge for each one, and see who is climbing alongside you.</p>
         <div class="auth-patches" aria-hidden="true">${authPatches()}</div>
-        ${(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ? "" : `<a class="apk-btn" href="${APK_URL}" rel="noopener">${icon("android",22)}<span><b>Get the Android app</b><small>Free APK download</small></span>${icon("download",18)}</a>`}
+        ${(!SHOW_APK_LINK || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) ? "" : `<a class="apk-btn" href="${APK_URL}" rel="noopener">${icon("android",22)}<span><b>Get the Android app</b><small>Free APK download</small></span>${icon("download",18)}</a>`}
       </div>
     </section>
     <section class="onboard auth-panel">
