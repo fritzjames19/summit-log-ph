@@ -1,13 +1,13 @@
 {
   "name": "Summit Log PH",
   "short_name": "Summit Log",
-  "description": "Track and badge every Philippine peak you climb.",
+  "description": "Log your Philippine summits, earn a badge for every peak and follow other hikers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#202b21",
-  "theme_color": "#202b21",
+  "background_color": "#0e2f33",
+  "theme_color": "#0e2f33",
   "icons": [
     {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

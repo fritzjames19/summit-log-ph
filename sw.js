@@ -1,5 +1,5 @@
 // Summit Log PH service worker: fast repeat loads, offline shell. Data (Supabase) is never cached.
-const CACHE = "summit-log-v1";
+const CACHE = "summit-log-v2";
 const SHELL = ["/", "/icons/icon-192.png", "/icons/icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
