@@ -881,12 +881,25 @@ body:not(.auth-mode){
 
 
 /* ===== Medal badges ===== */
-svg.medal{display:block; overflow:visible; filter:drop-shadow(0 4px 5px rgba(0,0,0,0.45));}
-.wall-badge:hover svg.medal{filter:drop-shadow(0 8px 10px rgba(0,0,0,0.5)) brightness(1.06);}
+.medal{position:relative; display:block; width:var(--s); height:var(--s); max-width:100%; aspect-ratio:1; filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); transition:transform .35s cubic-bezier(.2,.8,.3,1);}
+.medal > img, .medal > svg, .medal > canvas{display:block; width:100%; height:100%; user-select:none; -webkit-user-drag:none;}
+/* a band of light crosses the coin, cut to the coin's own shape */
+.medal > i{position:absolute; inset:0; overflow:hidden; pointer-events:none; -webkit-mask-size:100% 100%; mask-size:100% 100%;}
+.medal > i::before{content:""; position:absolute; inset:-20%; background:linear-gradient(112deg, transparent 38%, rgba(255,255,255,.18) 44%, rgba(255,255,255,.85) 50%, rgba(255,250,225,.25) 55%, transparent 62%); transform:translateX(-85%); animation:medal-sheen 9s linear var(--at,0s) infinite;}
+@keyframes medal-sheen{0%,3%{transform:translateX(-85%);} 14%,100%{transform:translateX(85%);}}
+/* and a star glints on the rim as it passes */
+.medal-lg::after{content:""; position:absolute; left:73%; top:3%; width:24%; height:24%; pointer-events:none; opacity:0; background:radial-gradient(closest-side, #fff 0 9%, transparent 40%), radial-gradient(50% 5% at 50% 50%, #fff, transparent), radial-gradient(5% 50% at 50% 50%, #fff, transparent); animation:medal-glint 9s linear var(--at,0s) infinite;}
+@keyframes medal-glint{0%,8.5%{opacity:0; transform:scale(.2) rotate(0);} 11.5%{opacity:1; transform:scale(1) rotate(28deg);} 16%,100%{opacity:0; transform:scale(.3) rotate(60deg);}}
+@media (hover:hover){ [data-open-mountain]:hover > .medal, .wall-badge:hover .medal, .fresh-medal:hover .medal{transform:perspective(420px) rotateY(20deg) rotateX(-6deg) scale(1.07);} }
+.medal.is-live{transform:none;}
+.medal.is-live > img{visibility:hidden;}
+.medal > canvas{position:absolute; inset:0; touch-action:pan-y; cursor:grab;}
+.medal > canvas:active{cursor:grabbing;}
+.medal.is-live > i{display:none;}
+@media (prefers-reduced-motion:reduce){ .medal{transition:none;} .medal > i, .medal-lg::after{display:none;} }
 .auth-patch{display:block; width:104px; height:104px; margin-left:-16px;}
-.auth-patch svg{width:100%; height:100%;}
-.fb-badge-row svg.medal{filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));}
-@media (max-width:600px){ .wall-badge svg.medal{width:78px; height:78px;} }
+.fb-badge-row .medal{filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));}
+@media (max-width:600px){ .wall-badge .medal{--s:78px !important;} }
 
 /* ===== Mountain information page ===== */
 .mt-link{cursor:pointer;}
@@ -929,7 +942,7 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 @media (max-width:640px){
   .mt-hero{flex-direction:column; align-items:flex-start; gap:16px; padding:20px;}
   .mt-hero h2{font-size:26px;}
-  .mt-hero-medal svg.medal{width:116px; height:116px;}
+  .mt-hero-medal .medal{--s:140px !important;}
 }
 
 /* ===== Trail cards, groups and filters ===== */
@@ -943,8 +956,9 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .card-done-tag{display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; color:#5a4408; background:var(--gold-tint); border:1px solid rgba(201,162,39,0.5); padding:3px 9px; border-radius:20px;}
 .card-main{display:flex; gap:14px; align-items:center;}
 .card-medal{flex:0 0 auto; display:block; line-height:0;}
-.card:not(.done) .card-medal svg.medal{filter:grayscale(0.92) brightness(0.86) drop-shadow(0 3px 4px rgba(0,0,0,0.3)); opacity:0.78; transition:filter .25s, opacity .25s;}
-.card:not(.done):hover .card-medal svg.medal{filter:grayscale(0.2) drop-shadow(0 4px 5px rgba(0,0,0,0.4)); opacity:1;}
+.card:not(.done) .card-medal .medal > i, .card:not(.done) .card-medal .medal::after{display:none;}
+.card:not(.done) .card-medal .medal{filter:grayscale(0.92) brightness(0.86) drop-shadow(0 3px 4px rgba(0,0,0,0.3)); opacity:0.78; transition:filter .25s, opacity .25s;}
+.card:not(.done):hover .card-medal .medal{filter:grayscale(0.2) drop-shadow(0 4px 5px rgba(0,0,0,0.4)); opacity:1;}
 .card-info{min-width:0; flex:1;}
 .card-name{font-size:17px; line-height:1.15; overflow-wrap:anywhere;}
 .card-place{display:flex; align-items:center; gap:4px; font-style:normal; font-size:12px; margin:5px 0 10px;}
@@ -1032,11 +1046,8 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 @keyframes be-fall{0%{opacity:0; transform:translate(0,0) rotate(0);} 8%{opacity:1;} 100%{opacity:0; transform:translate(var(--dx),115vh) rotate(var(--r));}}
 .be-card{position:relative; text-align:center; max-width:440px; width:100%; color:#f2f8f5;}
 .be-medal-wrap{position:relative; width:220px; height:220px; margin:0 auto 18px;}
-.be-medal{position:relative; width:220px; height:220px; border-radius:50%; overflow:hidden; animation:be-drop .95s cubic-bezier(.2,.9,.3,1.15) .1s both; filter:drop-shadow(0 18px 24px rgba(0,0,0,.55));}
-.be-medal svg{display:block; width:220px; height:220px;}
+.be-medal{position:relative; width:220px; height:220px; animation:be-drop .95s cubic-bezier(.2,.9,.3,1.15) .1s both; filter:drop-shadow(0 18px 24px rgba(0,0,0,.55));}
 @keyframes be-drop{0%{transform:translateY(-130vh) rotate(-24deg) scale(1.5);} 55%{transform:translateY(0) rotate(5deg) scale(1);} 72%{transform:translateY(-26px) rotate(-2deg) scale(1.02);} 100%{transform:translateY(0) rotate(0) scale(1);}}
-.be-shine{position:absolute; inset:0; background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%); transform:translateX(-120%); animation:be-sweep 1.3s ease-in-out 1.05s both;}
-@keyframes be-sweep{to{transform:translateX(120%);}}
 .be-burst{position:absolute; left:50%; top:50%; width:220px; height:220px; margin:-110px 0 0 -110px; border-radius:50%; border:3px solid rgba(232,199,90,.85); opacity:0; animation:be-ring .9s ease-out .75s both;}
 @keyframes be-ring{0%{opacity:.9; transform:scale(.8);} 100%{opacity:0; transform:scale(2.6);}}
 .be-kicker{margin:0; font:600 14px 'Barlow Condensed',sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#c9a227; animation:be-up .5s ease-out 1s both;}
@@ -1147,7 +1158,6 @@ a.mt-link:hover{text-decoration:underline; text-decoration-color:var(--rust);}
 .pod-slot.p2 .pod-plinth{height:98px; border-top:3px solid #cfd6db;}
 .pod-slot.p3 .pod-plinth{height:76px; border-top:3px solid #cd8d5c;}
 .pod-slot.me .pod-name{color:#ffd9bf;} .pod-slot.me .pod-name::after{content:" (you)"; font-weight:500; opacity:.8;}
-.rank-medal{display:block; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));}
 .rk-mine{margin:0 0 12px; padding:12px 16px; border-radius:14px; background:rgba(212,66,15,0.2); border:1px solid rgba(232,162,127,0.45); color:#ffe3d2; font-size:14px;}
 .rk-list{display:flex; flex-direction:column; gap:8px;}
 .rk-row{display:flex; align-items:center; gap:12px; padding:11px 16px 11px 12px; border-radius:16px; background:rgba(20,38,43,0.07); border:1px solid rgba(20,38,43,0.08); cursor:pointer; transition:background .15s, transform .15s;}
@@ -1403,7 +1413,7 @@ h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif; text-transfor
 .lvl-bar{display:block; height:7px; border-radius:7px; background:rgba(20,38,43,0.1); overflow:hidden;} .lvl-bar i{display:block; height:100%; background:var(--ribbon); border-radius:7px;}
 .exp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px;}
 .exp{background:#fff; border:1px solid var(--hair); border-radius:16px; padding:16px; display:flex; flex-direction:column;} .exp header{display:flex; justify-content:space-between; gap:10px; align-items:baseline;} .exp h4{margin:0; font:700 21px/1.1 'Barlow Condensed',sans-serif;} .exp header b{font-size:13.5px; white-space:nowrap; color:var(--ink-soft);} .exp p{margin:3px 0 10px; font-size:13.5px; color:var(--ink-soft);}
-.exp-row{display:flex; justify-content:flex-start; gap:2px; margin:auto 0 12px -3px;} .exp-row button{border:0; background:none; padding:2px; cursor:pointer; min-width:0; flex:0 1 50px;} .exp-row svg{width:100%; height:auto;} .exp-row .todo{filter:grayscale(1); opacity:.42;} .exp-row .todo:hover{filter:none; opacity:1;}
+.exp-row{display:flex; justify-content:flex-start; gap:2px; margin:auto 0 12px -3px;} .exp-row button{border:0; background:none; padding:2px; cursor:pointer; min-width:0; flex:0 1 50px;} .exp-row .medal{width:100%; height:auto;} .exp-row .todo{filter:grayscale(1); opacity:.42;} .exp-row .todo:hover{filter:none; opacity:1;}
 .exp.full{border-color:var(--moss);} .exp.full header b{color:var(--moss);} .exp.full .lvl-bar i{background:var(--moss);}
 .next-peak{background:var(--pine) var(--topo-d) 60% 20%/640px !important; color:#fff; border:0 !important; cursor:pointer;} .next-peak small{font-size:14px; color:var(--mint); font-weight:600;} .next-peak h4{margin:0 0 3px; font:700 27px/1 'Barlow Condensed',sans-serif;} .next-peak p{margin:0; font-size:14px; color:#c6dcd7;} .next-peak p b{color:#fff;} .np-row{display:flex; align-items:center; gap:14px; margin:10px 0;}
 
@@ -1970,9 +1980,389 @@ function medalMarkup(m, size){
     <circle cx="32" cy="41" r="21.9" fill="url(#mg-${k})"/>
   </g>`;
 }
-function badgeSVG(m, size){
-  size = size || 52;
-  return `<svg class="medal" width="${size}" height="${size}" viewBox="9 18 46 46" aria-hidden="true">${medalMarkup(m, size)}</svg>`;
+// ---- 3D medals: each badge is a real struck coin (height map + metal lighting) drawn with WebGL ----
+// The usual badges are pictures baked with this same renderer (/badges/*.webp, see BADGE_BAKED). It runs live for
+// the turning medal on peak pages and in the "badge earned" moment, and for peaks that have no baked picture yet.
+const MEDAL_3D = {
+  //           metal colour          field enamel (null = bare metal)
+  bronze:   { f:[0.86,0.49,0.26],  e:[0.030,0.150,0.050] },
+  silver:   { f:[0.90,0.93,0.95],  e:[0.004,0.150,0.150] },
+  gold:     { f:[1.00,0.74,0.27],  e:[0.008,0.070,0.260] },
+  rose:     { f:[0.98,0.60,0.44],  e:[0.420,0.075,0.004] },
+  platinum: { f:[0.88,0.94,1.00],  e:[0.360,0.012,0.012] },
+  obsidian: { f:[1.00,0.72,0.26],  e:[0.010,0.010,0.018] },
+  rank1:    { f:[1.00,0.74,0.27],  e:[0.004,0.070,0.080] },
+  rank2:    { f:[0.90,0.93,0.95],  e:[0.004,0.070,0.080] },
+  rank3:    { f:[0.86,0.49,0.26],  e:[0.004,0.070,0.080] }
+};
+const Medal3D = (() => {
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const tri = x => Math.abs(((x % 1) + 1) % 1 - 0.5) * 2;
+
+  // Silhouette in coin units (x right, y up): the peak's own outline when we have one, otherwise a seeded one.
+  function outline(m){
+    const top = Math.max(2954, m.maslNum || 0);
+    const tall = 0.62 + 0.38 * Math.sqrt((m.maslNum || 300) / top);
+    const iconic = ICONIC_SHAPES[m.legacyId];
+    let pts;
+    if(iconic){
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", iconic.path);
+      const L = p.getTotalLength(); pts = [];
+      for(let i = 0; i <= 160; i++){ const q = p.getPointAtLength(L * i / 160); if(q.y < 45.9) pts.push([(q.x - 32) / 28, (46 - q.y) / 36]); }
+    } else {
+      let h = hashId(m.name) || 1;
+      const rnd = () => { h = (h * 1103515245 + 12345) & 0x7fffffff; return h / 0x7fffffff; };
+      const cx = (rnd() - 0.5) * 0.34; pts = [[-1, 0]];
+      const side = s => { const n = 2 + (rnd() * 2 | 0), a = []; let x = cx, y = 1;
+        for(let i = 0; i < n; i++){ x += s * (0.12 + rnd() * 0.16); y -= 0.17 + rnd() * 0.17; a.push([x, y]); if(rnd() > 0.45){ x += s * (0.08 + rnd() * 0.08); y += 0.04 + rnd() * 0.10; a.push([x, y]); } }
+        return a; };
+      pts.push(...side(-1).reverse(), [cx, 1], ...side(1), [1, 0]);
+    }
+    const mx = Math.max(...pts.map(p => p[1]));
+    pts = pts.map(p => [p[0], p[1] / mx * tall]);
+    return pts.sort((a, b) => a[0] - b[0]);
+  }
+
+  // White lettering on black, used as raised metal text.
+  function lettering(N, big, m, rank){
+    const cv = document.createElement("canvas"); cv.width = cv.height = N;
+    const g = cv.getContext("2d", { willReadFrequently: true }), R = N / 2;
+    const paint = (txt, r, size, bottom, maxA) => {
+      let fs = size * R, sp = 0.012 * R; const font = () => { g.font = `700 ${fs}px "Barlow Condensed", "Arial Narrow", Impact, sans-serif`; };
+      font(); const wid = () => [...txt].reduce((s, c) => s + g.measureText(c).width + sp, 0);
+      let w = wid(); while(w / (r * R) > maxA && fs > 4){ fs *= 0.96; font(); w = wid(); }
+      let a = -w / (r * R) / 2;
+      for(const c of txt){ const cw = (g.measureText(c).width + sp) / (r * R); g.save(); g.translate(R, R);
+        if(bottom){ g.rotate(-(a + cw / 2)); g.translate(0, r * R); } else { g.rotate(a + cw / 2); g.translate(0, -r * R); }
+        g.fillText(c, 0, 0); g.restore(); a += cw; }
+      return w / (r * R) / 2;
+    };
+    g.fillStyle = "#000"; g.fillRect(0, 0, N, N); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    const front = () => {
+      if(rank){ g.font = `700 ${1.4 * R}px "Barlow Condensed", Impact, sans-serif`; const b = g.measureText(String(rank)); g.fillText(String(rank), R, R + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2); return; }
+      if(!big) return;
+      const a = paint(m.name.toUpperCase(), 0.817, 0.135, false, 3.5), b = paint(`${(m.maslNum || 0).toLocaleString("en-US")} MASL`, 0.817, 0.115, true, 1.6);
+      const mid = (a + (Math.PI - b)) / 2;
+      for(const s of [-1, 1]){ g.beginPath(); g.arc(R + s * Math.sin(mid) * 0.817 * R, R - Math.cos(mid) * 0.817 * R, 0.022 * R, 0, 7); g.fill(); }
+    };
+    front(); const f = g.getImageData(0, 0, N, N).data;
+    g.fillStyle = "#000"; g.fillRect(0, 0, N, N); g.fillStyle = "#fff";
+    paint("SUMMIT LOG PH", 0.817, 0.135, false, 3.2); paint("EARNED ON FOOT", 0.817, 0.105, true, 1.9);
+    return [f, g.getImageData(0, 0, N, N).data];
+  }
+
+  // Height, normal and material maps. Left half of the texture is the front, right half is the back.
+  function maps(m, N, big, rank){
+    const W = N * 2, nrm = new Uint8Array(W * N * 4), mat = new Uint8Array(W * N * 4);
+    const txt = lettering(N, big, m, rank);
+    const S = big ? 0.70 : 0.80; // radius of the picture field
+    const pts = rank ? null : outline(m), base = (big ? -0.40 : -0.55) * S;
+    const seed = hashId(m.name) % 97, snow = (m.maslNum || 0) >= 2500;
+    const topAt = new Float32Array(N), peaks = [];
+    if(pts){
+      const sx = S * 1.02, sy = S * (big ? 1.12 : 1.26);
+      for(let i = 0, j = 0; i < N; i++){
+        const x = ((i + 0.5) / N * 2 - 1) / sx;
+        while(j < pts.length - 2 && pts[j + 1][0] < x) j++;
+        const a = pts[j], b = pts[j + 1], t = clamp((x - a[0]) / Math.max(1e-4, b[0] - a[0]), 0, 1);
+        topAt[i] = base + (a[1] + (b[1] - a[1]) * t) * sy + (Math.sin(x * 61 + seed) + Math.sin(x * 113 + seed * 2)) * 0.0035;
+      }
+      const w = Math.round(N * 0.035);
+      for(let i = w; i < N - w; i++){ let k = true; for(let d = 1; d <= w; d++) if(topAt[i - d] > topAt[i] || topAt[i + d] >= topAt[i]){ k = false; break; }
+        if(k && topAt[i] > base + 0.12) peaks.push([(i + 0.5) / N * 2 - 1, topAt[i]]); }
+    }
+    const summit = peaks.reduce((a, p) => p[1] > a[1] ? p : a, [0, base]);
+    const hill = x => base + 0.085 * S + 0.05 * S * Math.sin(x * 5.1 + seed) + 0.022 * S * Math.sin(x * 11 + seed * 1.7);
+    for(let back = 0; back < 2; back++){
+      const H = new Float32Array(N * N), E = new Float32Array(N * N), W1 = new Float32Array(N * N), P = new Float32Array(N * N), T = txt[back];
+      for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
+        const x = (i + 0.5) / N * 2 - 1, y = 1 - (j + 0.5) / N * 2, r = Math.hypot(x, y), k = j * N + i;
+        if(r > 1.02) continue;
+        const ang = Math.atan2(y, x);
+        // rim: a rounded ring with a crisp inner step
+        let h = 0.30 + 0.70 * Math.sqrt(clamp(1 - Math.pow((r - 0.945) / 0.062, 2), 0, 1));
+        if(r > 0.945) h = Math.max(h, 0.62);
+        let en = 0, wh = 0, pa = 0;
+        if(r < 0.8965){
+          if(big || back){
+            h = 0.34 + 0.38 * T[k * 4] / 255; pa = 0.9 * (1 - smooth(0.25, 0.7, T[k * 4] / 255));                              // lettering band
+            const rr = back ? 0.725 : S + 0.025;
+            h += 0.42 * Math.sqrt(clamp(1 - Math.pow((r - rr) / 0.018, 2), 0, 1));
+            if(r < rr) h = 0; if(r < rr + 0.02) pa = 0;
+          } else h = 0.42 * Math.sqrt(clamp(1 - Math.pow((r - S - 0.03) / 0.045, 2), 0, 1));
+          const F = back ? 0.707 : (big ? S + 0.007 : S - 0.005);
+          if(r < F){
+            if(back){                                                        // contour lines of a peak
+              const q = Math.hypot(x * 1.0 + 0.10 + 0.07 * Math.sin(y * 6), y * 1.12 - 0.05 + 0.06 * Math.sin(x * 7 + 1)) + 0.03 * Math.sin(ang * 3 + 1);
+              const l = tri(q * 7.2); h = 0.10 + 0.34 * smooth(0.70, 0.86, l); en = 1 - smooth(0.66, 0.74, l);
+              if(q < 0.055){ h = 0.62 * Math.sqrt(1 - q / 0.056) + 0.1; en = 0; }
+            } else if(rank){
+              h = 0.10 + 0.05 * tri(ang / 6.28318 * 48) * smooth(0.05, 0.3, r); en = 1;
+              const t = T[k * 4] / 255; h = Math.max(h, t * 0.72); en *= 1 - smooth(0.3, 0.6, t);
+            } else {
+              // sky: sun rays cut into the metal under the enamel
+              const sa = Math.atan2(y - summit[1] + 0.10, x - summit[0]);
+              h = 0.10 + 0.055 * tri(sa / 6.28318 * 40); en = 1;
+              const ty = topAt[i], d = ty - y;
+              if(d > 0){
+                // mountain: ridges run down from each summit, the nearest or highest one wins
+                let z = 0;
+                for(const p of peaks){
+                  const dy = p[1] - y, dx = x - p[0]; if(dy < -0.02) continue;
+                  const wob = 0.020 * Math.sin(dy * 11 + p[0] * 40 + seed) + 0.009 * Math.sin(dy * 29 + dx * 14 + seed) + 0.004 * Math.sin(dy * 67 - dx * 31), u = dx + wob * smooth(0, 0.2, dy);
+                  const body = 1 - Math.abs(u) / (0.95 * Math.max(dy, 0) + 0.10);
+                  const fan = Math.atan2(u, Math.max(dy, 0) + 0.02);
+                  const spur = tri(fan * 1.55 + 0.5 + 0.05 * Math.sin(dy * 9 + dx * 6 + p[0] * 30 + seed)) * smooth(0.03, 0.30, dy);
+                  const fine = tri(fan * 4.6 + 0.12 * Math.sin(dy * 19 + seed)) * smooth(0.12, 0.45, dy);
+                  z = Math.max(z, 0.38 * Math.max(body, 0) + 0.50 * spur + 0.10 * fine);
+                }
+                h = 0.30 + 0.62 * z * smooth(0, 0.07, d) + 0.10 * smooth(0, 0.018, d);
+                en = 1 - smooth(0, 0.012, d); pa = 0.55 * (1 - smooth(0.15, 0.55, z));
+                if(snow){
+                  const line = summit[1] - 0.19 * S - 0.055 * S * (tri(x * 9 + seed) + 0.6 * tri(x * 21 + 0.3));
+                  wh = smooth(-0.008, 0.008, y - line) * (1 - en); h += 0.05 * wh;
+                }
+              }
+              const hy = hill(x), hd = hy - y;                               // foothills with raised contour lines
+              if(hd > 0){
+                const l = tri(Math.pow(Math.max(0, hd + 0.012 * Math.sin(x * 8 + seed)) / S, 0.72) * 6.2 + 0.5);
+                h = 0.46 + 0.10 * smooth(0, 0.03, hd) + 0.22 * hd / S + 0.17 * smooth(0.72, 0.9, l); wh = 0;
+                en = 0; pa = 0.6 * (1 - smooth(0.70, 0.86, l)) * smooth(0.02, 0.05, hd);
+              }
+              if(r > F - 0.02) h = Math.min(h, 0.10 + (F - r) * 45);
+            }
+          }
+        }
+        H[k] = h; E[k] = en; W1[k] = wh; P[k] = pa;
+      }
+      // a light blur keeps steep walls free of stair steps
+      const soft = M => { const q = M.slice(); for(let j = 1; j < N - 1; j++) for(let i = 1; i < N - 1; i++){ const k = j * N + i;
+        M[k] = (q[k] * 4 + (q[k - 1] + q[k + 1] + q[k - N] + q[k + N]) * 2 + q[k - N - 1] + q[k - N + 1] + q[k + N - 1] + q[k + N + 1]) / 16; } };
+      soft(H); if(N > 600) soft(H); if(rank) for(let q = 0; q < 5; q++) soft(H); soft(E); soft(P); soft(W1);
+      // normals from the float heights, soft shadowing in the hollows
+      const D = MED_DEPTH * N / 4, A = new Float32Array(N * N), rad = Math.max(2, Math.round(N / 90));
+      for(let j = 0; j < N; j++){ for(let i = 0; i < N; i++){ const k = j * N + i; let s = 0, n = 0;
+        for(const [dx, dy] of AO){ const a = i + dx * rad, b = j + dy * rad; if(a < 0 || b < 0 || a >= N || b >= N) continue; s += Math.max(0, H[b * N + a] - H[k]); n++; }
+        A[k] = clamp(1 - 1.5 * s / Math.max(1, n), 0.25, 1); } }
+      for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
+        const k = j * N + i, o = (j * W + i + back * N) * 4;
+        const l = H[j * N + Math.max(0, i - 1)], r = H[j * N + Math.min(N - 1, i + 1)], u = H[Math.max(0, j - 1) * N + i], d = H[Math.min(N - 1, j + 1) * N + i];
+        let nx = (l - r) * D, ny = (d - u) * D; const q = 1 / Math.sqrt(nx * nx + ny * ny + 1); nx *= q; ny *= q;
+        nrm[o] = 127.5 + nx * 127; nrm[o + 1] = 127.5 + ny * 127; nrm[o + 2] = clamp(H[k], 0, 1) * 255; nrm[o + 3] = 255;
+        mat[o] = E[k] * 255; mat[o + 1] = W1[k] * 255; mat[o + 2] = A[k] * 255; mat[o + 3] = P[k] * 255;
+      }
+    }
+    return { W, N, nrm, mat };
+  }
+  const MED_DEPTH = 0.13, AO = [[2,0],[-2,0],[0,2],[0,-2],[4,4],[-4,4],[4,-4],[-4,-4],[7,0],[-7,0],[0,7],[0,-7]];
+
+  const VS = "attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
+  const FS = `precision highp float;
+varying vec2 v; uniform sampler2D uN, uM; uniform mat3 R; uniform vec3 F, Em; uniform float px; 
+const float Z = .115, D = .13;                      // half thickness, relief depth
+float hgt(vec2 p, float b){ return texture2D(uN, vec2((p.x*.5+.5)*.5+b, .5-p.y*.5)).b; }
+float box(float x, float c, float w, float s){ return smoothstep(c-w-s, c-w+s, x) * (1. - smoothstep(c+w-s, c+w+s, x)); }
+// photo studio: dark room, big soft box up left, strip light right, warm floor
+vec3 env(vec3 d, float r){
+  float s = .05 + r*.55;
+  vec3 c = mix(vec3(.07,.085,.10), vec3(.34,.38,.42), smoothstep(-.5, 1., d.y));
+  c += vec3(.30,.20,.12) * smoothstep(.1, -.9, d.y);
+  c += vec3(2.5,2.45,2.3) * box(d.y - d.x*.35, .62, .24, s) * box(d.x, -.28, .55, s+.1) * smoothstep(-.4,.2,d.z) / (1.+r*1.3);
+  c += vec3(1.5,1.65,1.8) * box(d.x, .74, .10, s*.8) * box(d.y, .05, .62, s+.1) / (1.+r);
+  c += vec3(.9,.62,.4) * box(d.y, -.62, .10, s) * box(d.x, .1, .6, s+.2) / (1.+r);
+  c += vec3(.55) * box(d.y, .16, .05, s*.6);
+  c *= 1. - .55 * smoothstep(.75, 1., d.z) * (1.-r);           // the dark camera itself, gives metal its contrast
+  return c;
+}
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0., 1.); }
+vec4 shade(vec2 q){
+  vec3 ro = vec3(0.,0.,5.4), rd = normalize(vec3(q*1.085, 0.) - ro);
+  vec3 o = ro*R, d = rd*R;                                      // into the coin's own space
+  float a = dot(d.xy,d.xy), b = dot(o.xy,d.xy), c = dot(o.xy,o.xy) - 1., k = b*b - a*c;
+  float sgn = d.z < 0. ? 1. : -1., tz = (sgn*Z - o.z)/d.z;
+  float t0 = -1e3, t1 = 1e3;
+  if(a > 1e-7){ if(k < 0.) return vec4(0.); k = sqrt(k); t0 = (-b-k)/a; t1 = (-b+k)/a; }
+  float te = max(tz, t0), tb = (-sgn*Z - o.z)/d.z, tx = min(tb, t1);
+  if(te >= tx) return vec4(0.);
+  vec3 p = o + d*te, n; float en = 0., wh = 0., pa = 0., ao = 1., rough = .10;
+  float bk = sgn > 0. ? 0. : .5;
+  if(abs(p.z)*1. <= Z - D*.37 && t0 > tz){                     // the reeded edge
+    float an = atan(p.y, p.x), rr = sin(an*96.); n = normalize(vec3(p.xy, 0.) + .42*cos(an*96.)*vec3(-p.y, p.x, 0.)); ao = .62 + .38*rr*rr; rough = .22; 
+  } else {
+    float st = min((tx - te), D/abs(d.z)) / 28.; vec3 s = d*st, pp = p;
+    for(int i = 0; i < 28; i++){
+      vec2 u = vec2(p.x*sgn, p.y); float g = Z - D + D*hgt(u, bk), dz = p.z*sgn - g;
+      if(dz <= 0. || dot(p.xy,p.xy) > 1.004){ if(dz <= 0.){ for(int j = 0; j < 6; j++){ vec3 h = (pp + p)*.5; if(h.z*sgn - (Z - D + D*hgt(vec2(h.x*sgn, h.y), bk)) > 0.) pp = h; else p = h; } } break; }
+      pp = p; p += s;
+    }
+    if(dot(p.xy,p.xy) > 1.006) return vec4(0.);
+    vec2 u = vec2(p.x*sgn, p.y), uv = vec2((u.x*.5+.5)*.5+bk, .5-u.y*.5);
+    vec4 N = texture2D(uN, uv), M = texture2D(uM, uv);
+    n = vec3(N.xy*2.-1., 0.); n.z = sqrt(max(0., 1.-dot(n.xy,n.xy))); n.x *= sgn; n.z *= sgn;
+    en = M.r; wh = M.g; ao = M.b; pa = M.a; rough += .10*pa;
+  }
+  vec3 V = -rd, nw = normalize(R*n), fw = R*vec3(0.,0.,sgn);
+  float nv = max(dot(nw, V), 0.), fr = pow(1.-nv, 5.);
+  vec3 metal = env(reflect(rd, nw), rough) * mix(F, vec3(1.), fr);
+  metal = mix(metal, metal*F, .25) * ao*1.22; metal *= mix(vec3(1.), .30*F + .08, pa);
+  vec3 key = normalize(vec3(-.45,.75,.6)); float dl = max(dot(nw, key), 0.), df = max(dot(fw, key), 0.);
+  vec3 cn = normalize(mix(fw, nw, .22)); float cf = .045 + .75*pow(1.-max(dot(cn, V),0.), 5.);
+  vec3 coat = env(reflect(rd, cn), .04)*cf*1.9;                 // glass surface of the enamel
+  float gl = smoothstep(.0, 1., length(p.xy));
+  vec3 enamel = (Em*(.55 + 1.15*dl) + Em*metal*1.5/ (F+.25)) * (.72 + .45*ao) * mix(1.35, .72, gl) + coat;
+  vec3 white = vec3(.93,.96,1.)*(.22 + .95*dl)*ao + coat*.8;
+  vec3 col = mix(metal, enamel, en); col = mix(col, white, wh);
+  return vec4(aces(col*1.02), 1.);
+}
+void main(){
+  vec4 s = vec4(0.);
+  #if AA > 1
+  for(int i = 0; i < AA; i++) for(int j = 0; j < AA; j++) s += shade(v + (vec2(float(i),float(j)) + .5 - float(AA)*.5)/float(AA)*px*2.);
+  s /= float(AA*AA);
+  #else
+  s = shade(v);
+  #endif
+  if(s.a <= 0.) { gl_FragColor = vec4(0.); return; }
+  gl_FragColor = vec4(pow(s.rgb/s.a, vec3(1./2.2))*s.a, s.a);
+}`;
+
+  function engine(canvas, aa){
+    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: aa > 1 });
+    if(!gl) return null;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#define AA ${aa}\n` + FS));
+    gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)){ console.warn("medal shader", gl.getProgramInfoLog(pr)); return null; }
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "p"), 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n), u = { R: U("R"), F: U("F"), Em: U("Em"), px: U("px"), uN: U("uN"), uM: U("uM") };
+    const tex = [gl.createTexture(), gl.createTexture()];
+    return {
+      gl,
+      load(m, N, big, rank){
+        const t = MEDAL_3D[rank ? "rank" + rank : (MEDAL_METALS[CAT(m.difficulty).label] || {}).k] || MEDAL_3D.bronze, d = maps(m, N, big, rank);
+        [d.nrm, d.mat].forEach((px, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, d.W, d.N, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); });
+        gl.uniform1i(u.uN, 0); gl.uniform1i(u.uM, 1); gl.uniform3fv(u.F, t.f); gl.uniform3fv(u.Em, t.e);
+      },
+      draw(yaw, pitch){
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+        gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u.px, 1 / canvas.width);
+        gl.uniformMatrix3fv(u.R, false, [cy, sx*sy, -cx*sy, 0, cx, sx, sy, -sx*cy, cx*cy]); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+
+  // One still picture, as a canvas. Used for baking, share pictures and peaks without a baked picture.
+  let still;
+  function picture(m, size, big, rank, yaw, pitch){
+    if(still === undefined) still = engine(document.createElement("canvas"), 3);
+    if(!still || still.gl.isContextLost()) return null;
+    const cv = still.gl.canvas; cv.width = cv.height = size;
+    still.load(m, clamp(size * 2, 256, 768), big && !rank, rank); still.draw(yaw === undefined ? -0.30 : yaw, pitch === undefined ? (rank ? -0.17 : 0.20) : pitch);
+    return cv;
+  }
+  return { engine, picture };
+})();
+// Peaks with a baked picture. The value is a fingerprint of name, height and difficulty, so an edited peak is drawn fresh instead.
+const BADGE_BAKED = {"mt-amindueuen":"6ej","mt-apayang":"aoq","mt-apo":"cf","mt-arayat":"q9w","mt-balagbag":"jcj","mt-baloy":"9ez","mt-banahaw":"5zn","mt-bandilaan":"192","mt-batulao":"3cf","mt-baturay":"jvi","mt-bernacci":"kjh","mt-binacayan":"3mh","mt-binutasan":"zaw","mt-bulusan":"3oq","mt-buntot-palos":"6ax","mt-cabalantian":"szb","mt-cagua":"nge","mt-capoto-an":"p34","mt-cristobal":"qry","mt-dagat-dagatan":"h0e","mt-daguldol":"qza","mt-damas":"bpy","mt-daraitan":"anc","mt-dulang-dulang":"ivq","mt-guiting-guiting":"rkv","mt-gulugod-baboy":"z5z","mt-halcon":"l4r","mt-hamiguitan":"t0b","mt-hapunang-banoi":"6gb","mt-hibok-hibok":"2iz","mt-hilong-hilong":"mbb","mt-huraw":"vfh","mt-igmatongtong":"lji","mt-isarog":"udi","mt-kalatungan":"h5b","mt-kalawitan":"ux0","mt-kalisungan":"jm5","mt-kanlaon":"iyc","mt-kitanglad":"1e6","mt-komkompol":"v2q","mt-labo":"n35","mt-lanaya":"13","mt-lantik":"srl","mt-lidong":"ihi","mt-lobi":"bs0","mt-lobo":"2az","mt-lubog":"zwh","mt-lumot":"26z","mt-mabilog":"d4h","mt-maculot":"yp6","mt-madja-as":"mum","mt-makiling":"jij","mt-malinao":"tik","mt-malindang":"fdi","mt-malipunyo":"nnw","mt-manabu":"ycu","mt-manalmon":"4t8","mt-mandalagan":"p4c","mt-mantalingahan":"zlq","mt-manunggal":"46c","mt-marami":"8i2","mt-mariglem":"l3o","mt-mariveles":"ulr","mt-masaraga":"w2","mt-mayo":"mu6","mt-mayon":"bld","mt-mogao":"qiv","mt-nangtud":"pj","mt-napulak":"sjd","mt-naupa":"5ur","mt-pamitinan":"are","mt-panay":"vt3","mt-pangasugan":"cdh","mt-pico-de-loro":"bpd","mt-pinatubo":"8tx","mt-pulag":"8mv","mt-pundaquit":"2x0","mt-purgatory":"vv8","mt-romelo":"7te","mt-samat":"vkx","mt-silay":"80j","mt-sipit-ulang":"c3x","mt-sto-tomas":"yyp","mt-tabayoc":"6wq","mt-talamitam":"m1e","mt-talinis":"wxg","mt-tapulao":"irz","mt-tarak":"gpp","mt-tenglawan":"3th","mt-tibig":"tf2","mt-timbac":"q77","mt-ugo":"12k","mt-ulap":"ah3","rank-1":"r","rank-2":"r","rank-3":"r"};
+const BADGE_V = 1;                              // raise this when the pictures in /badges are baked again
+const medalSlug = m => m.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const medalSig = m => (hashId([m.name, m.maslNum, CAT(m.difficulty).label].join("|")) % 46656).toString(36);
+const medalDrawn = new Map(), medalWanted = new Map();   // pictures drawn in this browser, and those still to draw
+let medalTimer = 0;
+function medalSrc(m, big, rank){
+  const slug = rank ? "rank-" + rank : medalSlug(m), key = slug + (big || rank ? "" : "-s");
+  if(BADGE_BAKED[slug] === (rank ? "r" : medalSig(m))) return { key, src: `/badges/${key}.webp?v=${BADGE_V}` };
+  return { key, src: medalDrawn.get(key) };
+}
+function medalQueue(key, m, big, rank){
+  if(!medalDrawn.has(key)) medalWanted.set(key, [m, big, rank]);
+  if(!medalTimer) medalTimer = setTimeout(medalDrawNext, 60);
+}
+// Draws one missing picture at a time so the page stays responsive.
+function medalDrawNext(){
+  medalTimer = 0;
+  const next = [...medalWanted.keys()].find(k => document.querySelector(`[data-medal="${k}"]`));
+  if(!next){ medalWanted.clear(); return; }
+  const [m, big, rank] = medalWanted.get(next); medalWanted.delete(next);
+  let cv = null; try{ cv = Medal3D.picture(m, big ? 320 : 144, big, rank); }catch(e){}
+  if(!cv){ medalWanted.clear(); return; }       // no WebGL here: the flat drawing stays
+  medalDrawn.set(next, cv.toDataURL("image/webp", 0.86));
+  document.querySelectorAll(`[data-medal="${next}"]`).forEach(el => { el.innerHTML = medalInner(medalDrawn.get(next)); });
+  medalTimer = setTimeout(medalDrawNext, 30);
+}
+const medalInner = src => `<img src="${src}" alt="" loading="lazy" decoding="async" draggable="false"><i style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"></i>`;
+function medalBox(size, m, rank, live){
+  const big = size >= 76, { key, src } = medalSrc(m, big, rank);
+  if(!src) medalQueue(key, m, big, rank);
+  // every medal keeps its own place in one shared shine cycle, so a redraw of the page never restarts it
+  const at = -((performance.now() / 1000 + hashId(key) % 90 / 10) % 9);
+  return `<span class="medal${big ? " medal-lg" : ""}" data-medal="${key}"${live ? ` data-medal-live="${m.id}"` : ""} style="--s:${size}px;--at:${at.toFixed(2)}s"${rank ? ` role="img" aria-label="Rank ${rank}"` : ` aria-hidden="true"`}>${src ? medalInner(src) : rank ? "" : `<svg width="100%" height="100%" viewBox="9 18 46 46">${medalMarkup(m, size)}</svg>`}</span>`;
+}
+document.addEventListener("error", e => {        // a baked picture that will not load is drawn here instead
+  const el = e.target.tagName === "IMG" && e.target.closest("[data-medal]"); if(!el) return;
+  const key = el.dataset.medal, rank = +(key.match(/^rank-(\d)$/) || [])[1] || 0, slug = key.replace(/-s$/, "");
+  const m = rank ? { name: key } : MOUNTAINS.find(x => medalSlug(x) === slug); if(!m) return;
+  delete BADGE_BAKED[slug]; el.innerHTML = rank ? "" : `<svg width="100%" height="100%" viewBox="9 18 46 46">${medalMarkup(m, 92)}</svg>`;
+  medalQueue(key, m, !key.endsWith("-s"), rank);
+}, true);
+function badgeSVG(m, size, live){ return medalBox(size || 52, m, 0, live); }
+
+// The turning medal: one canvas that moves to wherever a live medal is on screen (peak page, or the earned moment).
+const liveMedal = { cv:null, eng:null, id:null, slot:null, raf:0, spin:0, goal:0, v:0, drag:null, t:0, slow:0, off:false };
+const medalStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mountLiveMedal(){
+  const L = liveMedal, slot = document.querySelector("#badge-ov [data-medal-live]") || document.querySelector("[data-medal-live]");
+  if(!slot || L.off){ L.slot = null; return; }
+  if(L.slot === slot && L.cv && L.cv.parentNode === slot) return;
+  const m = MOUNTAINS.find(x => String(x.id) === slot.dataset.medalLive); if(!m) return;
+  L.slot = slot;
+  if(L.id === m.id && L.cv){ slot.appendChild(L.cv); slot.classList.add("is-live"); liveMedalStart(); return; }
+  setTimeout(async () => {                        // let the page paint first, the still picture is already there
+    try{ await document.fonts.load('700 40px "Barlow Condensed"'); }catch(e){}
+    if(L.slot !== slot || !slot.isConnected) return;
+    if(!L.cv){
+      L.cv = document.createElement("canvas"); L.eng = Medal3D.engine(L.cv, 2);
+      if(!L.eng){ L.off = true; return; }
+      L.cv.addEventListener("webglcontextlost", () => { L.off = true; liveMedalDrop(); });
+      liveMedalDrag(L.cv);
+    }
+    const px = Math.round(slot.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); L.cv.width = L.cv.height = px;
+    L.eng.load(m, 384, true); L.id = m.id; L.v = L.goal = L.slow = 0;
+    L.spin = medalStill() ? 0 : -Math.PI * 2 * (slot.closest("#badge-ov") ? 3 : 1);
+    slot.appendChild(L.cv); liveMedalPose(); slot.classList.add("is-live"); liveMedalStart();
+  }, 60);
+}
+function liveMedalDrop(){ const L = liveMedal; if(L.slot) L.slot.classList.remove("is-live"); if(L.cv) L.cv.remove(); cancelAnimationFrame(L.raf); L.raf = 0; }
+function liveMedalPose(){
+  const L = liveMedal, t = medalStill() ? 0 : performance.now() / 1000;
+  L.eng.draw(-0.30 + 0.34 * Math.sin(t * 0.8) + L.spin, 0.20 + 0.07 * Math.sin(t * 0.57));
+}
+function liveMedalStart(){ const L = liveMedal; if(!L.raf){ L.t = performance.now(); L.raf = requestAnimationFrame(liveMedalTick); } }
+function liveMedalTick(now){
+  const L = liveMedal; L.raf = 0;
+  if(!L.cv.isConnected){ mountLiveMedal(); return; }
+  const raw = now - L.t, dt = Math.min(raw, 50) / 1000; L.t = now;
+  // a phone that cannot keep up gets a smaller canvas, then the still picture
+  L.slow = raw > 45 && raw < 1000 ? L.slow + 1 : Math.max(0, L.slow - 0.5);
+  if(L.slow > 14){ if(L.cv.width > 170){ L.cv.width = L.cv.height = Math.round(L.cv.width * 0.62); L.slow = 0; } else { L.off = true; liveMedalDrop(); return; } }
+  if(!L.drag){
+    L.v += ((L.goal - L.spin) * 5 - L.v * 3.6) * dt; L.spin += L.v * dt;       // a soft spring back to face the reader
+  }
+  const r = L.cv.getBoundingClientRect(), seen = r.bottom > 0 && r.top < innerHeight;
+  if(seen) liveMedalPose();
+  if(!medalStill() || L.drag || Math.abs(L.v) > 0.01 || Math.abs(L.goal - L.spin) > 0.01) L.raf = requestAnimationFrame(liveMedalTick);
+}
+function liveMedalDrag(cv){
+  const L = liveMedal;
+  cv.addEventListener("pointerdown", e => { L.drag = { x:e.clientX, t:performance.now(), moved:0 }; L.v = 0; cv.setPointerCapture(e.pointerId); liveMedalStart(); });
+  cv.addEventListener("pointermove", e => { if(!L.drag) return; const dx = e.clientX - L.drag.x, n = performance.now(), a = dx / cv.clientWidth * Math.PI;
+    L.spin += a; L.v = L.v * 0.6 + 0.4 * a / Math.max(0.008, (n - L.drag.t) / 1000); L.drag.moved += Math.abs(dx); L.drag.x = e.clientX; L.drag.t = n; });
+  const up = () => { if(!L.drag) return; if(L.drag.moved < 4) L.v = 13; L.v = Math.max(-22, Math.min(22, L.v)); L.spin %= Math.PI * 2; L.goal = Math.round((L.spin + L.v * 0.45) / (Math.PI * 2)) * Math.PI * 2; L.drag = null; liveMedalStart(); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 }
 
 let state = { viewingMountain:null, mountainReturnView:"feed", view:"feed", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{}, reactPicker:null, mapPick:null, recentClimbs:[], peakClimbers:{} };
@@ -1996,10 +2386,17 @@ function CAT_HEX(diff){
 function truncateName(s, n){ return s.length > n ? s.slice(0, n-1)+"…" : s; }
 
 function exportBadgeGroup(m, cx, cy){
-  const sc = 2;
   return `
-  <g transform="translate(${cx - 32*sc},${cy - 41*sc}) scale(${sc})">${medalMarkup(m, 64)}</g>
   <text x="${cx}" y="${cy+70}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="13" font-weight="600" fill="${HEX.canvas}">${esc(truncateName(m.name,18))}</text>`;
+}
+// A medal ready to paint on a canvas: the baked picture, else one drawn here, else the flat drawing.
+async function medalImage(m, size){
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const flat = () => load("data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 18 46 46" width="${size}" height="${size}">${medalMarkup(m, size)}</svg>`));
+  const { src } = medalSrc(m, true);
+  if(src && size <= 320) try{ return await load(src); }catch(e){}
+  try{ const cv = Medal3D.picture(m, size, true); if(cv) return await load(cv.toDataURL()); }catch(e){}
+  return flat();
 }
 
 function buildWallExportSVG(){
@@ -2010,19 +2407,20 @@ function buildWallExportSVG(){
   const width = cols*cellW + padX*2;
   const height = padTop + rows*cellH + padBottom;
   const totalElev = done.reduce((s,m)=>s+m.maslNum,0);
-  let badges = "";
+  let badges = ""; const spots = [];
   done.forEach((m,i)=>{
     const col = i % cols, row = Math.floor(i/cols);
     const cx = padX + col*cellW + cellW/2;
     const cy = padTop + row*cellH + 50;
-    badges += exportBadgeGroup(m, cx, cy);
+    badges += exportBadgeGroup(m, cx, cy); spots.push([m, cx, cy]);
   });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
     <rect width="${width}" height="${height}" fill="${HEX.bg}"/>
     <text x="${padX}" y="52" font-family="Barlow Condensed, sans-serif" font-size="26" font-weight="700" fill="${HEX.canvas}" letter-spacing="1">SUMMIT LOG · ${esc(state.profile ? state.profile.display_name : "")}</text>
     <text x="${padX}" y="80" font-family="Barlow Condensed, sans-serif" font-size="14" fill="${HEX.canvasDim}">${done.length} peaks badged · ${totalElev.toLocaleString()} masl climbed</text>
     ${badges}
   </svg>`;
+  return { svg, spots };
 }
 
 function showToast(msg){
@@ -2069,7 +2467,7 @@ function checkMilestones(){
 // ---- badge earned: full-screen moment with the medal, confetti and a share image ----
 function closeBadgeEarned(){
   const ov = document.getElementById("badge-ov");
-  if(ov) ov.remove();
+  if(ov){ ov.remove(); mountLiveMedal(); }
   document.body.style.overflow = "";
 }
 function showBadgeEarned(m, milestone){
@@ -2089,7 +2487,7 @@ function showBadgeEarned(m, milestone){
   ov.dataset.mountain = m.id;
   ov.innerHTML = `<div class="be-rays"></div><div class="be-confetti">${bits}</div>
   <div class="be-card">
-    <div class="be-medal-wrap"><div class="be-burst"></div><div class="be-medal">${badgeSVG(m, 220)}<span class="be-shine"></span></div></div>
+    <div class="be-medal-wrap"><div class="be-burst"></div><div class="be-medal">${badgeSVG(m, 220, true)}</div></div>
     <p class="be-kicker">Badge earned</p>
     <h2 class="be-name">${esc(m.name)}</h2>
     <p class="be-meta">${esc(m.maslRaw)} masl · ${esc(m.place)}</p>
@@ -2100,35 +2498,34 @@ function showBadgeEarned(m, milestone){
   </div>`;
   document.body.appendChild(ov);
   document.body.style.overflow = "hidden";
+  mountLiveMedal();
   try{ if(navigator.vibrate) navigator.vibrate([40, 50, 40]); }catch(e){}
   const go = ov.querySelector(".be-go"); if(go) go.focus();
 }
 async function badgeShareImage(m){
   const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
   const g = cv.getContext("2d");
-  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#1a261d"); bg.addColorStop(1, "#0d1710");
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#16444a"); bg.addColorStop(1, "#0a2225");
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  const glow = g.createRadialGradient(W/2, 560, 40, W/2, 560, 620); glow.addColorStop(0, "rgba(201,162,39,0.38)"); glow.addColorStop(1, "rgba(201,162,39,0)");
+  const glow = g.createRadialGradient(W/2, 560, 40, W/2, 560, 620); glow.addColorStop(0, "rgba(245,179,53,0.34)"); glow.addColorStop(1, "rgba(245,179,53,0)");
   g.fillStyle = glow; g.fillRect(0, 0, W, H);
-  g.strokeStyle = "rgba(242,233,208,0.14)"; g.lineWidth = 2; g.strokeRect(40, 40, W-80, H-80);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 18 46 46" width="640" height="640">${medalMarkup(m, 640)}</svg>`;
-  const img = new Image();
-  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+  g.strokeStyle = "rgba(242,248,245,0.14)"; g.lineWidth = 2; g.strokeRect(40, 40, W-80, H-80);
+  const img = await medalImage(m, 720);
   g.shadowColor = "rgba(0,0,0,0.5)"; g.shadowBlur = 40; g.shadowOffsetY = 18;
-  g.drawImage(img, (W-640)/2, 200, 640, 640);
+  g.drawImage(img, (W-720)/2, 160, 720, 720);
   g.shadowColor = "transparent";
   g.textAlign = "center";
-  g.fillStyle = "#c9a227"; g.font = "600 34px Oswald, Impact, sans-serif"; if("letterSpacing" in g) g.letterSpacing = "10px";
+  g.fillStyle = "#f5b335"; g.font = '600 34px "Barlow Condensed", Impact, sans-serif'; if("letterSpacing" in g) g.letterSpacing = "10px";
   g.fillText("BADGE EARNED", W/2, 130);
-  g.fillStyle = "#f6eed7"; g.font = "700 96px Oswald, Impact, sans-serif"; if("letterSpacing" in g) g.letterSpacing = "2px";
-  let nm = m.name.toUpperCase(), sz = 96; while(g.measureText(nm).width > W - 140 && sz > 48){ sz -= 4; g.font = `700 ${sz}px Oswald, Impact, sans-serif`; }
+  g.fillStyle = "#f2f8f5"; g.font = '700 96px "Barlow Condensed", Impact, sans-serif'; if("letterSpacing" in g) g.letterSpacing = "2px";
+  let nm = m.name.toUpperCase(), sz = 96; while(g.measureText(nm).width > W - 140 && sz > 48){ sz -= 4; g.font = `700 ${sz}px "Barlow Condensed", Impact, sans-serif`; }
   g.fillText(nm, W/2, 960);
   if("letterSpacing" in g) g.letterSpacing = "0px";
-  g.fillStyle = "rgba(246,238,215,0.82)"; g.font = "400 40px Inter, Arial, sans-serif";
+  g.fillStyle = "rgba(242,248,245,0.82)"; g.font = "400 40px Barlow, Arial, sans-serif";
   g.fillText(`${m.maslRaw} masl · ${m.place}`.slice(0, 60), W/2, 1030);
-  g.fillStyle = "rgba(246,238,215,0.9)"; g.font = "600 36px Inter, Arial, sans-serif";
+  g.fillStyle = "rgba(242,248,245,0.9)"; g.font = "600 36px Barlow, Arial, sans-serif";
   g.fillText(`${state.profile ? state.profile.display_name : "A hiker"} · ${state.hiked.size} peaks badged`, W/2, 1130);
-  g.fillStyle = "#e8a27f"; g.font = "600 32px Inter, Arial, sans-serif";
+  g.fillStyle = "#ff9a6b"; g.font = "600 32px Barlow, Arial, sans-serif";
   g.fillText("Summit Log PH · summit-log-ph.vercel.app", W/2, 1240);
   return await new Promise(res => cv.toBlob(res, "image/png"));
 }
@@ -2303,11 +2700,11 @@ async function copySummary(){
 function downloadWallImage(){
   const done = MOUNTAINS.filter(m=>state.hiked.has(m.id));
   if(done.length === 0){ showToast("Badge a mountain first to make an image."); return; }
-  const svgStr = buildWallExportSVG();
+  const { svg:svgStr, spots } = buildWallExportSVG();
   const svgBlob = new Blob([svgStr], {type:"image/svg+xml;charset=utf-8"});
   const url = URL.createObjectURL(svgBlob);
   const img = new Image();
-  img.onload = ()=>{
+  img.onload = async ()=>{
     const scale = 2;
     const canvas = document.createElement("canvas");
     canvas.width = img.width * scale;
@@ -2315,6 +2712,7 @@ function downloadWallImage(){
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
     ctx.drawImage(img, 0, 0);
+    for(const [m, cx, cy] of spots) ctx.drawImage(await medalImage(m, 200), cx - 50, cy - 50, 100, 100);
     URL.revokeObjectURL(url);
     canvas.toBlob((blob)=>{
       const a = document.createElement("a");
@@ -3933,6 +4331,7 @@ function render(){
     }
   }
   updateChatFullscreenClass();
+  mountLiveMedal();
   flushChatImageRequests();
   document.documentElement.classList.toggle("gallery-open", !!state.gallery);
   const activeThumb = app.querySelector(".lb-thumbs img.active");
@@ -4553,10 +4952,10 @@ function renderAuthInner(){
 
 function authPatches(){
   const P = [
-    {id:"a1", name:"Mt. Batulao",  maslNum:811,  difficulty:"Beginner to moderate", r:-8},
-    {id:"a2", name:"Mt. Pinatubo", maslNum:1486, difficulty:"Beginner", r:5},
-    {id:"a3", name:"Mt. Pulag",    maslNum:2922, difficulty:"Moderate", legacyId:"m1", r:-4},
-    {id:"a4", name:"Mt. Apo",      maslNum:2954, difficulty:"Difficult", legacyId:"m0", r:7}
+    {id:"a1", name:"Mt. Batulao",  maslNum:811,  difficulty:"Beginner", legacyId:"m25", r:-8},
+    {id:"a2", name:"Mt. Pinatubo", maslNum:1486, difficulty:"Moderate", legacyId:"m17", r:5},
+    {id:"a3", name:"Mt. Pulag",    maslNum:2922, difficulty:"Moderate to difficult", legacyId:"m1", r:-4},
+    {id:"a4", name:"Mt. Apo",      maslNum:2956, difficulty:"Difficult", legacyId:"m0", r:7}
   ];
   return P.map(p => `<span class="auth-patch" style="transform:rotate(${p.r}deg)" role="img" aria-label="${p.name}">${badgeSVG(p, 104)}</span>`).join("");
 }
@@ -4682,7 +5081,7 @@ function renderMountain(){
   return `
   ${back}
   <div class="mt-hero">
-    <div class="mt-hero-medal">${badgeSVG(m, 148)}</div>
+    <div class="mt-hero-medal">${badgeSVG(m, 168, true)}</div>
     <div class="mt-hero-text">
       <h2>${esc(m.name)}</h2>
       <p class="mt-place">${icon("map-pin",14)} ${esc(m.place)}</p>
@@ -5687,16 +6086,7 @@ function renderRankings(){
   `;
 }
 
-function rankMedal(n, size){
-  const P = {1:["#fff4c2","#e2b73c","#7d5d0c"], 2:["#ffffff","#cfd6db","#6f7a81"], 3:["#f8d9bb","#cd8d5c","#704220"]}[n];
-  return `<svg class="rank-medal" width="${size}" height="${size}" viewBox="0 0 64 64" aria-label="Rank ${n}" role="img"><defs>
-    <linearGradient id="rmr${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient>
-    <radialGradient id="rmf${n}" cx=".33" cy=".28" r=".95"><stop offset="0" stop-color="${P[0]}"/><stop offset=".55" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></radialGradient></defs>
-    <circle cx="32" cy="32" r="30.5" fill="url(#rmr${n})"/><circle cx="32" cy="32" r="26" fill="url(#rmf${n})"/><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
-    <text x="32" y="44.8" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="31" fill="${P[0]}" opacity=".75">${n}</text>
-    <text x="32" y="43.4" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="31" fill="${P[2]}">${n}</text>
-    <ellipse cx="25" cy="17" rx="14" ry="7" fill="rgba(255,255,255,.32)" transform="rotate(-24 25 17)"/></svg>`;
-}
+function rankMedal(n, size){ return medalBox(size, { name:"rank-" + n }, n); }
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
