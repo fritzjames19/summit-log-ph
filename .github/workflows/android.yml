@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ["summit-log-web.html", "android/**", "capacitor.config.json", "package.json", ".github/workflows/android.yml"]
+    paths: ["summit-log-web.html", "badges/**", "android/**", "capacitor.config.json", "package.json", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p www
           cp summit-log-web.html www/index.html
+          cp -r badges www/badges
           npx cap sync android
 
       - name: Build debug APK
