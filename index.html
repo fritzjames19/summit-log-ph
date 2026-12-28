@@ -1395,6 +1395,14 @@ h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif; text-transfor
 .ps-t{min-width:0; flex:1; display:flex; flex-direction:column; font-size:13.5px; color:#bcd6d0; line-height:1.35;} .ps-t b{font:700 22px/1.05 'Barlow Condensed',sans-serif; color:#fff;}
 .ps-m{text-align:right; line-height:1;} .ps-m b{font:700 28px/1 'Barlow Condensed',sans-serif; display:block;} .ps-m span{font-size:13px; color:#bcd6d0;}
 .peak-strip:hover .ps-t b{text-decoration:underline; text-underline-offset:3px;}
+.peak-group{margin:0 -20px; background:var(--pine) var(--topo-d) 30% 40%/640px; color:#fff;}
+.post-content + .peak-group{margin-top:12px;}
+.pg-head{display:flex; align-items:center; gap:7px; padding:12px 20px 4px; font:700 17px/1.1 'Barlow Condensed',sans-serif;}
+.peak-group .peak-strip{margin:0; padding:8px 20px; background:none;} .peak-group .peak-strip + .peak-strip{border-top:1px solid rgba(255,255,255,0.14);}
+.tag-chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 10px;} .tag-chips > b{font:700 17px/1 'Barlow Condensed',sans-serif; color:var(--ink);}
+.tag-chip{display:inline-flex; align-items:center; gap:6px; max-width:100%; padding:3px 4px 3px 11px; border-radius:999px; background:var(--pine); color:#fff; font-size:14px; font-weight:600;}
+.tag-chip > span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.tag-chip button{display:flex; align-items:center; justify-content:center; flex:none; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,0.16); color:#fff; cursor:pointer;} .tag-chip button:hover{background:rgba(255,255,255,0.3);}
 .post-actions{border-top:0; align-items:center; gap:4px; padding-top:10px; flex-wrap:wrap;}
 .post-like-btn, .post-comment-btn, .report-link{min-height:40px; padding:6px 12px; font-size:14px; font-weight:600; display:inline-flex; align-items:center; gap:6px;}
 .report-link{margin-left:auto; font-weight:500;}
@@ -1428,7 +1436,7 @@ h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif; text-transfor
 .ph-hint{margin-top:auto; font-size:14px; color:var(--ink-soft);}
 .modal-box .share-climb{display:flex; gap:12px; align-items:flex-start; margin:4px 0 20px; padding:12px 14px; border-radius:12px; background:var(--canvas-dim); cursor:pointer;} .modal-box .share-climb input{width:20px; height:20px; margin:2px 0 0; padding:0; flex:none; accent-color:var(--rust);} .share-climb b, .share-climb small{display:block;} .share-climb small{font-size:13px; color:var(--ink-soft);}
 @media (max-width:760px){
-  .post-card{padding:16px 16px 10px;} .post-card .post-photos, .peak-strip{margin-left:-16px; margin-right:-16px;} .peak-strip{padding:12px 16px;}
+  .post-card{padding:16px 16px 10px;} .post-card .post-photos, .peak-strip, .peak-group{margin-left:-16px; margin-right:-16px;} .peak-strip{padding:12px 16px;} .peak-group .peak-strip{margin:0; padding:8px 16px;} .pg-head{padding:12px 16px 4px;}
   .fb-top-search input{font-size:16px;} .fb-top-left{min-width:0;}
   .peak-hero{grid-template-columns:minmax(0,1fr); padding:18px;} .ph-wrap{max-width:360px; margin:0 auto; width:100%; order:-1;} .ph-side{gap:14px;} .peak-hero .hero-num{font-size:60px;}
   .mt-hero h2{font-size:38px;} .report-link{padding:6px;} .react-pop button{width:60px;}
@@ -2365,7 +2373,7 @@ function liveMedalDrag(cv){
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 }
 
-let state = { viewingMountain:null, mountainReturnView:"feed", view:"feed", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountain:"", composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{}, reactPicker:null, mapPick:null, recentClimbs:[], peakClimbers:{} };
+let state = { viewingMountain:null, mountainReturnView:"feed", view:"feed", user:null, profile:null, authMode:"signin", authError:null, authLoading:false, hiked:new Set(), hikedDates:{}, hikedNotes:{}, hikedPhotos:{}, leaderboard:[], loading:true, editingId:null, search:"", sort:"groups", region:"all", status:"all", addingMountain:false, toast:null, rankRegion:"all", rankActive:"all", modal:null, celebration:null, lightboxUrl:null, expandedGroups:new Set(), visibleCounts:{}, feedPosts:[], expandedComments:new Set(), feedLoaded:false, viewingProfile:null, profileReturnView:"feed", notificationCount:0, lastSeenNotifications:null, reports:[], following:new Set(), feedFilter:"all", conversations:[], messenger:{open:false, search:"", showArchived:false}, chatWindows:[], unreadMessageCount:0, showBulkImport:false, people:[], peopleSearch:"", peopleLoaded:false, accountMenuOpen:false, globalSearch:"", composerText:"", composerMountains:[], composerPhotos:[], posting:false, postProgress:"", gallery:null, groups:[], groupComposer:null, unreadDm:0, unreadGroups:0, hiddenMsgs:new Set(), archived:new Set(), msgMenu:null, deleteDialog:null, forwardDraft:null, commentDrafts:{}, commentCompose:null, expandedThreads:new Set(), fullComments:new Set(), commentSending:false, commentErrors:{}, reactPicker:null, mapPick:null, recentClimbs:[], peakClimbers:{} };
 const app = document.getElementById("app");
 
 const HEX = {
@@ -2844,7 +2852,7 @@ async function uploadPostPhotos(clientId, files, onProgress){
 
 async function loadFeed(){
   const { data: postsData, error } = await sb.from("posts")
-    .select("id, user_id, content, photo_url, photo_urls, mountain_id, created_at, profiles(display_name, avatar_url)")
+    .select("id, user_id, content, photo_url, photo_urls, mountain_id, " + (tagsOk ? "mountain_ids, " : "") + "created_at, profiles(display_name, avatar_url)")
     .order("created_at", { ascending:false })
     .limit(50);
   if(error){ state.feedPosts = []; return; }
@@ -2879,7 +2887,6 @@ async function loadFeed(){
   state.feedPosts = (postsData||[]).map(p=>{
     const likes = likesData.filter(l=>l.post_id===p.id);
     const comments = commentsData.filter(c=>c.post_id===p.id);
-    const mountain = p.mountain_id ? MOUNTAINS.find(m=>m.id===p.mountain_id) : null;
     const photoUrls = (p.photo_urls && p.photo_urls.length) ? p.photo_urls : (p.photo_url ? [p.photo_url] : []);
     return {
       id: p.id,
@@ -2888,8 +2895,7 @@ async function loadFeed(){
       authorAvatar: p.profiles ? p.profiles.avatar_url : null,
       content: p.content,
       photoUrls: photoUrls,
-      mountainId: mountain ? mountain.id : null,
-      mountainName: mountain ? mountain.name : null,
+      mountainIds: postMountainIds(p),
       createdAt: p.created_at,
       likeCount: likes.length,
       likedByMe: likes.some(l=>l.user_id===state.user.id),
@@ -2935,19 +2941,18 @@ function removeComposerPhoto(i){
 
 function clearComposer(){
   state.composerPhotos.forEach(p => { try{ if(p.previewUrl) URL.revokeObjectURL(p.previewUrl); }catch(err){} });
-  state.composerText = ""; state.composerMountain = ""; state.composerPhotos = [];
+  state.composerText = ""; state.composerMountains = []; state.composerPhotos = [];
 }
 
 async function createPost(){
   if(state.posting) return;
   const textEl = document.getElementById("post-content");
   const content = (textEl ? textEl.value : state.composerText).trim();
-  const mountainSelect = document.getElementById("post-mountain");
-  const mountainId = (mountainSelect ? mountainSelect.value : state.composerMountain) || null;
+  const mountainIds = state.composerMountains.slice();
   const photos = state.composerPhotos.slice();
   if(!content && photos.length === 0){ showToast("Write something or attach a photo first."); return; }
 
-  state.composerText = content; state.composerMountain = mountainId || "";
+  state.composerText = content;
   state.posting = true;
   state.postProgress = photos.length ? `Uploading 1/${photos.length}…` : "Posting…";
   render();
@@ -2960,7 +2965,7 @@ async function createPost(){
     if(upload.error){ fail("Could not upload photo: " + upload.error.message + " Your text and photos are still here — try again."); return; }
     photoUrls = upload.urls;
   }
-  const { error } = await sb.from("posts").insert({ user_id: state.user.id, content: content || null, photo_urls: photoUrls.length ? photoUrls : null, mountain_id: mountainId });
+  const { error } = await sb.from("posts").insert({ user_id: state.user.id, content: content || null, photo_urls: photoUrls.length ? photoUrls : null, ...mountainFields(mountainIds) });
   if(error){ fail("Could not post: " + error.message + " Your text and photos are still here — try again."); return; }
   clearComposer();
   state.posting = false; state.postProgress = "";
@@ -5027,7 +5032,7 @@ async function openMountain(id){
   try{
     const { data: cl } = await sb.from("climbs").select("user_id, climbed_on").eq("mountain_id", id).order("climbed_on", { ascending:false, nullsFirst:false }).limit(200);
     let pr = null;
-    try{ const r = await sb.from("posts").select("id, user_id, content, created_at").eq("mountain_id", id).order("created_at", { ascending:false }).limit(5); pr = r.data || []; }catch(e){ pr = []; }
+    try{ const q = sb.from("posts").select("id, user_id, content, created_at"); const r = await (tagsOk ? q.or(`mountain_id.eq.${id},mountain_ids.cs.{${id}}`) : q.eq("mountain_id", id)).order("created_at", { ascending:false }).limit(5); pr = r.data || []; }catch(e){ pr = []; }
     const ids = Array.from(new Set([...(cl||[]).map(x => x.user_id), ...pr.map(x => x.user_id)]));
     const names = {};
     if(ids.length){
@@ -5077,7 +5082,7 @@ function renderMountain(){
       </div>`).join("")}</div>${climbers.length > 24 ? `<p class="mt-muted">and ${climbers.length - 24} more.</p>` : ``}`;
   const postsHtml = vm.loading ? `` : vm.posts.length === 0
     ? `<p class="mt-muted">No posts about this mountain yet. Tag it when you post from the feed.</p>`
-    : vm.posts.map(p => `<div class="mt-post"><div class="mt-post-h" data-view-profile="${esc(p.userId)}" data-profile-name="${esc(p.name)}">${renderAvatar(p.name, p.avatar, 28)}<b>${esc(p.name)}</b><span>${esc(timeAgo(p.createdAt))}</span></div><p>${esc(p.content)}</p></div>`).join("");
+    : vm.posts.map(p => `<div class="mt-post"><div class="mt-post-h" data-view-profile="${esc(p.userId)}" data-profile-name="${esc(p.name)}">${renderAvatar(p.name, p.avatar, 28)}<b>${esc(p.name)}</b><span>${esc(timeAgo(p.createdAt))}</span></div><p>${p.content ? esc(p.content) : "Shared photos from the hike."}</p></div>`).join("");
   return `
   ${back}
   <div class="mt-hero">
@@ -5162,6 +5167,51 @@ function renderPeakStrip(id){
     <div class="ps-t"><b>${esc(m.name)}</b><span>${esc(m.place)}, ${esc(m.difficulty.toLowerCase())}</span><span>${mine ? `${icon("check",13)} You climbed this${n > 1 ? `, with ${n - 1} other${n > 2 ? "s" : ""}` : ``}` : n ? `${n} hiker${n > 1 ? "s" : ""} badged it` : `No one has badged it yet`}</span></div>
     <div class="ps-m"><b>${m.maslNum.toLocaleString()}</b><span>masl</span></div>
   </div>`;
+}
+// ---- Several mountains in one post. Needs the optional posts.mountain_ids column
+//      (see summit-log-migration-multi-mountains.sql); without it a post tags one mountain. ----
+let tagsOk = false;
+async function probeMountainTags(){ const r = await sb.from("posts").select("mountain_ids").limit(1); tagsOk = !r.error; }
+function postMountainIds(p){
+  const ids = p.mountain_ids && p.mountain_ids.length ? p.mountain_ids : [p.mountain_id];
+  return [...new Set(ids)].filter(id => MOUNTAINS.some(m => m.id === id));
+}
+// mountain_id always holds the first tag, for older versions of the app
+function mountainFields(ids){
+  const f = { mountain_id: ids[0] || null };
+  if(tagsOk) f.mountain_ids = ids.length ? ids : null;
+  return f;
+}
+function hikeLabel(n){ return n === 2 ? "Twin hike" : n === 3 ? "Trilogy" : `${n} mountains`; }
+function renderPeakStrips(ids){
+  if(ids.length < 2) return renderPeakStrip(ids[0]);
+  return `<div class="peak-group"><div class="pg-head">${icon("mountain",15)} ${hikeLabel(ids.length)}</div>${ids.map(renderPeakStrip).join("")}</div>`;
+}
+function renderMountainPicker(){
+  const picked = state.composerMountains, off = state.posting ? "disabled" : "";
+  const list = MOUNTAINS.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  if(!tagsOk) return { chips:"", select:`<select id="post-mountain" aria-label="Tag a mountain" ${off}>
+        <option value="">No mountain tagged</option>
+        ${list.map(m=>`<option value="${m.id}" ${m.id===picked[0]?"selected":""}>${esc(m.name)}</option>`).join("")}
+      </select>` };
+  const chips = picked.map(id => MOUNTAINS.find(m => m.id === id)).filter(Boolean)
+    .map(m=>`<span class="tag-chip">${icon("mountain",14)}<span>${esc(m.name)}</span><button type="button" data-action="remove-composer-mountain" data-id="${m.id}" ${off} aria-label="Remove ${esc(m.name)}">${icon("x",13)}</button></span>`).join("");
+  return {
+    chips: chips ? `<div class="tag-chips">${picked.length > 1 ? `<b>${hikeLabel(picked.length)}</b>` : ``}${chips}</div>` : "",
+    select: `<select id="post-mountain" aria-label="${picked.length ? "Add another mountain" : "Tag mountains"}" ${off}>
+        <option value="">${picked.length ? "+ Add another mountain" : "Tag mountains"}</option>
+        ${list.filter(m=>!picked.includes(m.id)).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")}
+      </select>`
+  };
+}
+function pickComposerMountain(id){
+  if(state.posting) return;
+  if(!tagsOk){ state.composerMountains = id ? [id] : []; return; }
+  if(!id || state.composerMountains.includes(id)) return;
+  state.composerMountains.push(id);
+  render();
+  const el = document.getElementById("post-mountain");
+  if(el) el.focus({ preventScroll:true });
 }
 async function shareClimb(id, fields){
   const m = MOUNTAINS.find(x => x.id === id);
@@ -5893,18 +5943,15 @@ function renderPostPhotos(photoUrls, postId){
 }
 
 function renderFeed(){
-  const mountainOptions = MOUNTAINS.slice().sort((a,b)=>a.name.localeCompare(b.name))
-    .map(m=>`<option value="${m.id}" ${m.id===state.composerMountain?"selected":""}>${esc(m.name)}</option>`).join("");
+  const picker = renderMountainPicker();
   const nPhotos = state.composerPhotos.length;
   const previews = nPhotos ? `<div class="composer-previews">${state.composerPhotos.map((p,i)=>`<div class="composer-thumb"><img src="${esc(p.previewUrl)}" alt="Selected photo ${i+1}"><button type="button" class="composer-thumb-x" data-action="remove-composer-photo" data-index="${i}" ${state.posting?"disabled":""} title="Remove photo" aria-label="Remove photo ${i+1}">${icon("x",13)}</button></div>`).join("")}</div>` : ``;
   const composer = `<div class="post-composer">
     <textarea id="post-content" rows="2" placeholder="What's your next hike, ${esc((state.profile.display_name||"hiker").split(" ")[0])}?">${esc(state.composerText)}</textarea>
     ${previews}
+    ${picker.chips}
     <div class="composer-row">
-      <select id="post-mountain">
-        <option value="">No mountain tagged</option>
-        ${mountainOptions}
-      </select>
+      ${picker.select}
       <label class="composer-photo-btn ${state.posting ? "disabled" : ""}">${icon("image",16)}<span>${nPhotos ? "Add more photos" : "Add photos"}</span><input type="file" id="post-photo" accept="image/*" multiple></label>
     </div>
     <div class="composer-foot">
@@ -5942,7 +5989,7 @@ function renderFeed(){
       </div>
       ${p.content ? `<p class="post-content">${esc(p.content)}</p>` : ``}
       ${renderPostPhotos(p.photoUrls, p.id)}
-      ${renderPeakStrip(p.mountainId)}
+      ${renderPeakStrips(p.mountainIds)}
       <div class="post-actions">
         ${renderReactButton(p)}
         <button class="post-comment-btn" data-action="toggle-comments" data-post="${p.id}">${COMMENT_ICON()}${p.comments.length ? p.comments.length + (p.comments.length === 1 ? " comment" : " comments") : "Comment"}</button>
@@ -6342,7 +6389,7 @@ async function handleSignedIn(user){
   state.loading = false;
   render();
   const safe = (fn) => Promise.resolve().then(fn).catch(() => {});
-  const feed = safe(probeReactions).then(() => safe(loadFeed)).then(() => { state.feedLoaded = true; render(); });
+  const feed = Promise.all([safe(probeReactions), safe(probeMountainTags)]).then(() => safe(loadFeed)).then(() => { state.feedLoaded = true; render(); });
   const social = Promise.all([safe(loadLeaderboard), safe(loadFollowing), safe(loadPeople), safe(refreshNotificationCount)]).then(() => render());
   const chat = (async () => {
     await safe(loadMessageExtras);
@@ -6410,7 +6457,7 @@ app.addEventListener("change", (e)=>{
     if(!state.posting) addComposerPhotos(picked);
     return;
   }
-  if(e.target.id === "post-mountain"){ state.composerMountain = e.target.value; return; }
+  if(e.target.id === "post-mountain"){ pickComposerMountain(e.target.value); return; }
   if(e.target.id === "avatar-input"){
     uploadAvatarFromInput(e.target);
     return;
@@ -6624,6 +6671,8 @@ app.addEventListener("click", async (e)=>{
   if(gGo){ galleryGo(parseInt(gGo.dataset.index, 10)); return; }
   const rmComposerPhoto = e.target.closest('[data-action="remove-composer-photo"]');
   if(rmComposerPhoto){ removeComposerPhoto(parseInt(rmComposerPhoto.dataset.index, 10)); return; }
+  const rmComposerMountain = e.target.closest('[data-action="remove-composer-mountain"]');
+  if(rmComposerMountain){ if(!state.posting){ state.composerMountains = state.composerMountains.filter(id => id !== rmComposerMountain.dataset.id); render(); } return; }
 
   const cmReply = e.target.closest('[data-action="cm-reply"]');
   if(cmReply){ startCommentReply(cmReply.dataset.post, cmReply.dataset.root, cmReply.dataset.comment, cmReply.dataset.name); return; }
